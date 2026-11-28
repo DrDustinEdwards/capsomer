@@ -3,6 +3,12 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 0.164.12
+
+### Patch Changes
+
+- The hero's aside sits beside the words again on a viewport 56rem or wider. The two-column rule queried the hero's own container, which an element cannot do, so it never applied. HTML contract unchanged.
+
 ## 0.164.11
 
 ### Patch Changes
