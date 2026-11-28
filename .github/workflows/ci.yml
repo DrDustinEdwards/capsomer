@@ -58,7 +58,7 @@ jobs:
   # (playwright.dev/docs/test-sharding). Each shard repeats about a minute of setup (install, build, browser); the full
   # run took 15 to 22 minutes in one job. fullyParallel (playwright.config.ts) splits by test, so the shards are even.
   # Each writes a blob report, which `check` merges into the one results.json the site reads.
-  browser:
+  shards:
     needs: pick
     if: needs.pick.outputs.mode != 'none'
     runs-on: ubuntu-latest
@@ -122,10 +122,21 @@ jobs:
           retention-days: 1
           if-no-files-found: ignore
 
+  # The one check named `browser` that the ruleset requires; the shards report as `shards (1)` to `shards (4)`.
+  browser:
+    needs: shards
+    if: ${{ !cancelled() }} # codespell:ignore (GitHub Actions function name)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          SHARDS: ${{ needs.shards.result }}
+        run: '[ "$SHARDS" = success ] || [ "$SHARDS" = skipped ]'
+
   # The checks that need no browser, then the shards' reports merged into test-results/results.json. It fails when a
   # shard failed, so this one job stands for the whole run.
   check:
-    needs: [pick, browser]
+    needs: [pick, shards]
     # Runs when a shard failed or was skipped, to report and fail; not when the run was canceled (a newer push).
     if: ${{ !cancelled() }} # codespell:ignore (GitHub Actions function name)
     runs-on: ubuntu-latest
@@ -175,14 +186,14 @@ jobs:
         if: always()
         run: npm run token-check -- --strict
       - name: Fetch the shards' reports
-        if: always() && needs.browser.result != 'skipped'
+        if: always() && needs.shards.result != 'skipped'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: blob-report-*
           path: blob-reports/
           merge-multiple: true
       - name: Fetch the shards' forced-colors screenshots
-        if: always() && needs.browser.result != 'skipped'
+        if: always() && needs.shards.result != 'skipped'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: forced-colors-*
@@ -190,7 +201,7 @@ jobs:
           merge-multiple: true
       # The config's reporters (list, and json into test-results/results.json) over every shard's results.
       - name: Merge the shards' reports
-        if: always() && needs.browser.result != 'skipped'
+        if: always() && needs.shards.result != 'skipped'
         run: npx playwright merge-reports --config playwright.config.ts blob-reports/
       - name: Summarize the results
         if: always()
@@ -205,7 +216,7 @@ jobs:
       - name: Every browser shard passed
         env:
           PICK: ${{ needs.pick.result }}
-          BROWSER: ${{ needs.browser.result }}
+          BROWSER: ${{ needs.shards.result }}
         run: |
           echo "pick: $PICK, browser: $BROWSER"
           [ "$PICK" = success ] && { [ "$BROWSER" = success ] || [ "$BROWSER" = skipped ]; }
