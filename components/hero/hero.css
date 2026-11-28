@@ -6,12 +6,10 @@
    --hero-title-weight (unset, the heading's own), --hero-title-leading and --hero-title-tracking;
    the lead's --hero-lead-face, --hero-lead-size, --hero-lead-weight and --hero-lead-leading;
    --hero-gap; the card's --hero-card-bg, --hero-card-pad, --hero-card-radius, --hero-card-blur,
-   --hero-card-shadow and --hero-card-max. The aside moves beside the words where the section is
-   wide enough. */
+   --hero-card-shadow and --hero-card-max. The aside moves beside the words on a wide viewport. */
 @layer cap.components {
   .cap-hero {
     --_title: var(--hero-title, clamp(2.25rem, 1.6rem + 3vw, 4rem));
-    container: cap-hero / inline-size;
     position: relative;
     isolation: isolate;
     display: grid;
@@ -23,7 +21,7 @@
       text-align: center;
     }
   }
-  @container cap-hero (inline-size >= 56rem) {
+  @media (width >= 56rem) {
     .cap-hero[data-aside] {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       align-items: start;
