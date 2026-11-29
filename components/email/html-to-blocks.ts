@@ -1,5 +1,6 @@
 // htmlToBlocks: a body written as HTML (a sender's template, a model's draft) read into the email's Blocks.
 // Pure: no DOM, so it runs in a Worker.
+import { oneLine } from "../hooks/hooks.ts";
 import { htmlAttributes, unescapeHtml } from "@dustinedwards/site-runtime/html";
 import { checkUrl, type Block } from "./email.ts";
 
@@ -188,8 +189,6 @@ function feedHidden(
   return "skip";
 }
 
-const squash = (s: string): string => s.replace(/\s+/g, " ").trim();
-
 export function htmlToBlocks(html: string): Block[] {
   const source = html.replace(/<!--[\s\S]*?-->/g, "").replace(DROPPED_WITH_CONTENT, "");
   const blocks: Block[] = [];
@@ -237,9 +236,9 @@ export function htmlToBlocks(html: string): Block[] {
     const p = pending;
     pending = null;
     if (!p) return;
-    const text = squash(p.text);
+    const text = oneLine(p.text);
     const links = p.links
-      .map((l) => ({ label: squash(l.label), url: l.url }))
+      .map((l) => ({ label: oneLine(l.label), url: l.url }))
       .filter((l) => l.label);
     // A block that is nothing but one link is a button.
     const only = links.length === 1 ? links[0] : undefined;

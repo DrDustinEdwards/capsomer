@@ -137,8 +137,6 @@ export function countText(
     : plural(shown, noun, many);
 }
 
-// Posts.
-
 export type PostSort = "updated" | "published" | "title";
 
 export interface PostsQuery {
@@ -241,8 +239,6 @@ export interface ScheduledUpdateView {
   editorHref: string;
   can: ContentCan;
 }
-
-// Media.
 
 export interface MediaQuery {
   q?: string;
@@ -359,8 +355,6 @@ export interface PickedMedia {
   url: string;
   alt: string;
 }
-
-// Mentions.
 
 export type MentionStatus = ModState;
 

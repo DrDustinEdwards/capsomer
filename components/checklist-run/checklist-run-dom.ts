@@ -1,18 +1,10 @@
 // The checklist run's small helpers: element builders, the download of a record, the timer's beep and the screen wake
 // lock (checklist-run.ts owns the run and says when).
 
-export const el = <K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  props: Record<string, string> = {},
-  ...kids: Array<Node | string>
-) => {
-  const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) node.setAttribute(k, v);
-  node.append(...kids);
-  return node;
-};
+import { h } from "../hooks/hooks.ts";
+
 export const button = (label: string, variant: string, part: string, onClick: () => void) => {
-  const b = el(
+  const b = h(
     "button",
     { type: "button", class: "cap-btn", "data-variant": variant, "data-run": part },
     label,
@@ -23,7 +15,7 @@ export const button = (label: string, variant: string, part: string, onClick: ()
 
 export function download(name: string, text: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = el("a", { href: url, download: name });
+  const a = h("a", { href: url, download: name });
   document.body.append(a);
   a.click();
   a.remove();

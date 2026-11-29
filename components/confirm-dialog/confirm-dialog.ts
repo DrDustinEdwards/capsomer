@@ -1,6 +1,7 @@
 // The confirm dialog: preview, then perform, for an action that cannot be undone. An alert dialog on
 // the shared dialog (focus starts on Cancel; a click outside does nothing, so a typed reason is never lost).
 
+import { part } from "../hooks/hooks.ts";
 import { isImeEnter } from "../shortcuts/shortcuts.ts";
 import { errorText, isBusy, openDialog, setDialogBusy, wireDialog } from "../dialog/dialog.ts";
 
@@ -25,9 +26,6 @@ export function wordPattern(word: string): string {
 type Perform = (reason: string) => Promise<void>;
 const performs = new WeakMap<HTMLDialogElement, Perform>();
 const performedFlags = new WeakSet<HTMLDialogElement>();
-
-const part = <T extends HTMLElement = HTMLElement>(dialog: HTMLDialogElement, name: string) =>
-  dialog.querySelector<T>(`[data-cap-part='${name}']`);
 
 // Read from the field itself, so text filled in without an input event still counts.
 export function reasonOf(dialog: HTMLDialogElement): string {

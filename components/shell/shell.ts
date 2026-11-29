@@ -1,7 +1,7 @@
 // The shell's behavior: the rail's collapse button, the remembered choice, the More sheet, the
 // density choice, and Esc to dismiss a collapsed rail's label (WCAG 1.4.13). No framework.
 import { closeDialog, openDialog, wireDialog } from "../dialog/dialog.ts";
-import { readStored, writeStored } from "../hooks/hooks.ts";
+import { enhanceEach, readStored, writeStored } from "../hooks/hooks.ts";
 
 export const DEFAULT_PREF = "cap-rail";
 
@@ -66,11 +66,7 @@ export function applyStoredDensity(key = DENSITY_PREF): Density | null {
 }
 
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const shell of root.querySelectorAll<HTMLElement>(
-    "[data-cap='shell']:not([data-cap-ready])",
-  )) {
-    shell.dataset.capReady = "";
+  return enhanceEach(root, "shell", (shell) => {
     const pref = readStored(shell.dataset.capPref ?? DEFAULT_PREF);
     if (pref) setRail(shell, pref === "collapsed", false);
 
@@ -104,15 +100,13 @@ export function enhance(root: ParentNode = document): () => void {
     document.addEventListener("keydown", onKey);
     shell.addEventListener("mouseout", reset);
     shell.addEventListener("focusout", reset);
-    undo.push(() => {
+    return () => {
       shell.removeEventListener("click", onClick);
       more?.removeEventListener("close", onMoreClose);
       unwireMore?.();
       document.removeEventListener("keydown", onKey);
       shell.removeEventListener("mouseout", reset);
       shell.removeEventListener("focusout", reset);
-      delete shell.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }

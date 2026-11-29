@@ -3,6 +3,7 @@
 // Node and in a test. Every value that reaches the HTML is escaped here, and a template
 // author never writes markup. Colors are literal hexes from the family generator
 // (colors.ts), because mail clients ignore custom properties.
+import { oneLine } from "../hooks/hooks.ts";
 import { emailColors, type EmailColors, type EmailFamily } from "./colors.ts";
 
 export type { EmailFamily };
@@ -75,8 +76,6 @@ export interface Rendered {
 import { escapeHtml } from "@dustinedwards/site-runtime/html";
 
 /** One line: line breaks and runs of space become one space, so a value cannot add a header or a line. */
-const oneLine = (value: string): string => value.replace(/\s+/g, " ").trim();
-
 /** Line breaks as written, whichever way a platform ended them. */
 const crlf = (value: string): string => value.replace(/\r\n?/g, "\n");
 

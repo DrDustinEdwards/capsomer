@@ -1,6 +1,7 @@
 // The approval sheet: several waiting gates approved together in one modal dialog (the shared
 // dialog does the opening and focus); this adds the Approve count, pending and error states, and the event.
 
+import { part } from "../hooks/hooks.ts";
 import { plural } from "@drdustinedwards/site-helpers/text";
 import { isBusy, openDialog, setDialogBusy, wireDialog } from "../dialog/dialog.ts";
 
@@ -16,9 +17,6 @@ export interface GateChoice {
   id: string;
   comment: string;
 }
-
-const part = <T extends Element = HTMLElement>(dialog: Element, name: string) =>
-  dialog.querySelector<T>(`[data-cap-part='${name}']`);
 
 export function selection(dialog: Element): GateChoice[] {
   return [...dialog.querySelectorAll<HTMLInputElement>("input[data-cap-part='include']")]

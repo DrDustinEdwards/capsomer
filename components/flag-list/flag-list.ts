@@ -3,6 +3,7 @@
 // question for the owner, never a decision; an open flag holds publish until fixed or dismissed.
 // A result is said in a polite region, a refusal in an alert.
 
+import { part } from "../hooks/hooks.ts";
 import { plural } from "@drdustinedwards/site-helpers/text";
 import { confirm } from "../confirm-dialog/confirm-dialog.ts";
 import { type SayOptions, fail, say } from "../message/message.ts";
@@ -18,7 +19,7 @@ import {
   revertSuggestion,
   summaryLine,
 } from "./flag-list-model.ts";
-import { part, readFlag, flagRows, readFlags, type Ctx, renderFlag } from "./flag-list-rows.ts";
+import { readFlag, flagRows, readFlags, type Ctx, renderFlag } from "./flag-list-rows.ts";
 export { readFlag, flagRows, readFlags, renderFlag } from "./flag-list-rows.ts";
 
 export {

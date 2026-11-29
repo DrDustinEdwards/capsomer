@@ -26,6 +26,49 @@ export function clamp(n: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(n, Math.max(lo, hi)));
 }
 
+/** The `[data-cap-part="name"]` inside `root`. */
+export const part = <T extends Element = HTMLElement>(root: ParentNode, name: string) =>
+  root.querySelector<T>(`[data-cap-part='${name}']`);
+
+/** A new element: its attributes (true sets an empty one, false and undefined leave it off), then its children. */
+export function h<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  attrs: Record<string, string | boolean | undefined> = {},
+  ...kids: Array<Node | string | null | undefined>
+): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs))
+    if (v !== undefined && v !== false) node.setAttribute(k, v === true ? "" : v);
+  for (const kid of kids) if (kid != null) node.append(kid);
+  return node;
+}
+
+/** Every run of white space as one space, the ends trimmed. */
+export const oneLine = (s: string): string => s.replace(/\s+/g, " ").trim();
+
+/** Where an arrow key, Home or End moves among `count` items from `at` (-1: none yet), or null for any other key.
+The ends wrap; Left and Right swap in right to left; "both" takes either pair of arrows. */
+export function rovingIndex(
+  key: string,
+  at: number,
+  count: number,
+  axis: "horizontal" | "vertical" | "both" = "horizontal",
+  rtl = false,
+): number | null {
+  if (count <= 0) return null;
+  const right = rtl ? "ArrowLeft" : "ArrowRight";
+  const left = rtl ? "ArrowRight" : "ArrowLeft";
+  const vertical = axis !== "horizontal";
+  const horizontal = axis !== "vertical";
+  if ((vertical && key === "ArrowDown") || (horizontal && key === right))
+    return at < 0 ? 0 : (at + 1) % count;
+  if ((vertical && key === "ArrowUp") || (horizontal && key === left))
+    return at < 0 ? count - 1 : (at - 1 + count) % count;
+  if (key === "Home") return 0;
+  if (key === "End") return count - 1;
+  return null;
+}
+
 /** Runs `attach` on every `[data-cap="name"]` under `root` (or `root`) not yet marked `data-cap-ready`; returns one detach function.
 The root is the union type, not ParentNode: under @cloudflare/workers-types an HTMLFormElement is not a ParentNode. */
 export function enhanceEach(

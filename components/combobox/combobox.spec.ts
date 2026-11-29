@@ -1,31 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
   eachTheme,
+  enforceCsp,
   expectContrast,
   expectNoAxeViolations,
   visitStates,
 } from "../../test/helpers.ts";
-
-// Serves the states page with style-src 'self' (no inline styles), as the apps do, and
-// records every violation. Base UI writes positions and visually-hidden styles as React
-// style props; on the client React applies them through the CSSOM, which CSP allows. A
-// violation here means something wrote a style attribute or a <style> element.
-async function strictStyles(page: Page): Promise<void> {
-  await page.route(/states\.html/, async (route) => {
-    const response = await route.fetch();
-    await route.fulfill({
-      response,
-      headers: { ...response.headers(), "content-security-policy": "style-src 'self'" },
-    });
-  });
-  await page.addInitScript(() => {
-    const w = window as unknown as { __csp: string[] };
-    w.__csp = [];
-    document.addEventListener("securitypolicyviolation", (e) =>
-      w.__csp.push(`${e.violatedDirective}: ${e.sample || e.blockedURI}`),
-    );
-  });
-}
 
 const site = (page: Page) => page.getByRole("combobox", { name: "Site", exact: true });
 
@@ -276,13 +256,12 @@ eachTheme((theme) => {
   });
 
   test("behavior: works under style-src 'self' with no violation", async ({ page }) => {
-    await strictStyles(page);
+    const violations = await enforceCsp(page, "combobox", "style-src 'self'");
     await visitStates(page, "combobox", theme);
     await site(page).focus();
     await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("listbox")).toBeVisible();
     await expect(page.locator(".cap-combobox-positioner")).toHaveCSS("position", "absolute");
-    const violations = await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
     expect(violations).toEqual([]);
   });
   test("accessibility: the tag field, open, has no axe violations", async ({ page }) => {

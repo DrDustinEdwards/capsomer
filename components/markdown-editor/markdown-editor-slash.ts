@@ -1,7 +1,7 @@
 // The markdown editor's slash menu: a "/" alone on a line opens a list of block scaffolds under
 // the caret, chosen with the arrow keys or the pointer.
-import { rovingIndex } from "../toolbar/toolbar.ts";
-import { type EditorContext, dismiss, el, floating } from "./markdown-editor-dom.ts";
+import { h, rovingIndex } from "../hooks/hooks.ts";
+import { type EditorContext, dismiss, floating } from "./markdown-editor-dom.ts";
 import type { Scaffold } from "./markdown-editor-edits.ts";
 
 export function createSlashMenu(c: EditorContext, choose: (s: Scaffold) => void) {
@@ -23,7 +23,7 @@ export function createSlashMenu(c: EditorContext, choose: (s: Scaffold) => void)
     const at = surface.caret();
     if (at.lineText !== "/" || at.head !== at.lineTo) return close();
     if (!slash) {
-      const menu = el("ul", {
+      const menu = h("ul", {
         class: "cap-popover cap-md-slash",
         popover: "manual",
         role: "list",
@@ -34,15 +34,15 @@ export function createSlashMenu(c: EditorContext, choose: (s: Scaffold) => void)
         "data-align": "start",
       });
       for (const s of o.scaffolds) {
-        const b = el(
+        const b = h(
           "button",
           { type: "button", class: "cap-md-slash-item" },
-          el("strong", {}, s.label),
-          el("span", { class: "cap-md-slash-hint" }, s.hint),
+          h("strong", {}, s.label),
+          h("span", { class: "cap-md-slash-hint" }, s.hint),
         );
         b.tabIndex = -1;
         b.addEventListener("click", () => choose(s));
-        menu.append(el("li", {}, b));
+        menu.append(h("li", {}, b));
       }
       menu.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {

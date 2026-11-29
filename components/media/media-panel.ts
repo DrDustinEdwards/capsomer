@@ -3,6 +3,7 @@
 // the copy buttons, and answers its own keys. The controller owns the tiles and says which one is
 // active; this owns what the inspector shows and does.
 
+import { part } from "../hooks/hooks.ts";
 import { COPIED_MS, COPY_FAILED_MS, copyText } from "../copy/copy.ts";
 import { openDialog, wireDialog } from "../dialog/dialog.ts";
 import { fail } from "../message/message.ts";
@@ -14,7 +15,7 @@ import type { Direction } from "./media-grid.ts";
 import { fillInspector, readFields, renderSave, renderTags } from "./media-inspector.ts";
 import type { MediaOptions } from "./media-bulk.ts";
 import { altStateOf, parseTags, type MediaFields } from "./media-record.ts";
-import { part, recordOf, syncTile, writeRecord } from "./media-tile.ts";
+import { recordOf, syncTile, writeRecord } from "./media-tile.ts";
 
 export interface PanelHost {
   root: HTMLElement;

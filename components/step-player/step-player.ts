@@ -2,7 +2,7 @@
 // when the tab is hidden and whenever the person moves themselves (WCAG 2.2.2). Under reduced motion it
 // waits half as long again. The page owns the steps; the player only calls go(n).
 
-import { clamp, reducedMotion } from "../hooks/hooks.ts";
+import { clamp, enhanceEach, reducedMotion } from "../hooks/hooks.ts";
 
 export interface StepPlayerOptions {
   button: HTMLButtonElement | null;
@@ -90,11 +90,7 @@ export function stepPlayer(options: StepPlayerOptions): StepPlayer {
 // Its steps are the [data-step] children, its button [data-step-play]. A key in the root or a click on a
 // [data-step-go] link stops it: the person has taken over.
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const host of root.querySelectorAll<HTMLElement>(
-    '[data-cap="step-player"]:not([data-cap-ready])',
-  )) {
-    host.dataset.capReady = "";
+  return enhanceEach(root, "step-player", (host) => {
     const steps = [...host.querySelectorAll<HTMLElement>("[data-step]")];
     let at = Math.max(1, steps.findIndex((s) => !s.hidden) + 1);
     const show = (n: number) => {
@@ -122,12 +118,10 @@ export function enhance(root: ParentNode = document): () => void {
     };
     host.addEventListener("keydown", onKey);
     host.addEventListener("click", onGo);
-    undo.push(() => {
+    return () => {
       player.destroy();
       host.removeEventListener("keydown", onKey);
       host.removeEventListener("click", onGo);
-      delete host.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }

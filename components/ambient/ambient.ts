@@ -1,6 +1,8 @@
 // The ambient layer's behavior: draws the hex field's hexagons once per view and pauses every ambient layer
 // while off screen. Values go through the CSSOM (style.setProperty), never a style attribute, so a page keeps `style-src 'self'`.
 
+import { enhanceEach } from "../hooks/hooks.ts";
+
 export interface HexOptions {
   count?: number;
   phoneCount?: number;
@@ -46,15 +48,8 @@ export function pauseOffscreen(layer: HTMLElement): () => void {
 }
 
 export function enhance(root: ParentNode = document, options: HexOptions = {}): () => void {
-  const stops: (() => void)[] = [];
-  for (const layer of root.querySelectorAll<HTMLElement>(
-    '[data-cap="ambient"]:not([data-cap-ready])',
-  )) {
-    layer.dataset.capReady = "";
+  return enhanceEach(root, "ambient", (layer) => {
     if (layer.dataset.variant === "hex-field") drawHexes(layer, options);
-    stops.push(pauseOffscreen(layer));
-  }
-  return () => {
-    for (const stop of stops) stop();
-  };
+    return pauseOffscreen(layer);
+  });
 }

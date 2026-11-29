@@ -4,7 +4,7 @@
 // Esc and focus return.
 
 import { openDialog, wireDialog } from "../dialog/dialog.ts";
-import { uid } from "../hooks/hooks.ts";
+import { enhanceEach, h, uid } from "../hooks/hooks.ts";
 import { dateFrom, setValue } from "../field/field.ts";
 import {
   iconChevronLeft,
@@ -73,27 +73,15 @@ const NAMES = {
   "next-year": "Next year",
 };
 
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  props: Partial<HTMLElementTagNameMap[K]> = {},
-  attrs: Record<string, string> = {},
-): HTMLElementTagNameMap[K] {
-  const node = Object.assign(document.createElement(tag), props);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  return node;
-}
-
 function navButton(part: keyof typeof ICONS): HTMLButtonElement {
-  const b = el(
-    "button",
-    { type: "button", className: "cap-btn" },
-    {
-      "data-variant": "quiet",
-      "data-icon-only": "",
-      "data-cap-part": part,
-      "aria-label": NAMES[part],
-    },
-  );
+  const b = h("button", {
+    type: "button",
+    class: "cap-btn",
+    "data-variant": "quiet",
+    "data-icon-only": "",
+    "data-cap-part": part,
+    "aria-label": NAMES[part],
+  });
   b.append(iconSvg(ICONS[part]));
   return b;
 }
@@ -103,17 +91,17 @@ function build(lang: string): {
   heading: HTMLElement;
   body: HTMLTableSectionElement;
 } {
-  const dialog = el(
-    "dialog",
-    { className: "cap-dialog cap-date-picker-dialog" },
-    { "data-size": "sm", "aria-label": "Choose a date" },
-  );
-  const head = el("div", { className: "cap-dialog-header cap-date-picker-head" });
-  const heading = el(
-    "h2",
-    { className: "cap-dialog-title", id: uid("cap-date-month") },
-    { "aria-live": "polite" },
-  );
+  const dialog = h("dialog", {
+    class: "cap-dialog cap-date-picker-dialog",
+    "data-size": "sm",
+    "aria-label": "Choose a date",
+  });
+  const head = h("div", { class: "cap-dialog-header cap-date-picker-head" });
+  const heading = h("h2", {
+    class: "cap-dialog-title",
+    id: uid("cap-date-month"),
+    "aria-live": "polite",
+  });
   head.append(
     navButton("prev-year"),
     navButton("prev-month"),
@@ -121,34 +109,30 @@ function build(lang: string): {
     navButton("next-month"),
     navButton("next-year"),
   );
-  const grid = el(
-    "table",
-    { className: "cap-date-picker-grid" },
-    { role: "grid", "aria-labelledby": heading.id },
-  );
-  const row = el("tr");
+  const grid = h("table", {
+    class: "cap-date-picker-grid",
+    role: "grid",
+    "aria-labelledby": heading.id,
+  });
+  const row = h("tr");
   const long = new Intl.DateTimeFormat(lang, { weekday: "long", timeZone: "UTC" });
   const short = new Intl.DateTimeFormat(lang, { weekday: "short", timeZone: "UTC" });
   for (let i = 0; i < 7; i++) {
     const d = new Date(Date.UTC(2026, 10, 1 + i));
-    row.append(el("th", { scope: "col", abbr: long.format(d), textContent: short.format(d) }));
+    row.append(h("th", { scope: "col", abbr: long.format(d) }, short.format(d)));
   }
-  const body = el("tbody");
-  grid.append(el("thead"), body);
+  const body = h("tbody");
+  grid.append(h("thead"), body);
   grid.tHead?.append(row);
-  const main = el("div", { className: "cap-dialog-body" });
+  const main = h("div", { class: "cap-dialog-body" });
   main.append(grid);
-  const foot = el("div", { className: "cap-dialog-footer" });
+  const foot = h("div", { class: "cap-dialog-footer" });
   foot.append(
-    el(
+    h("button", { type: "button", class: "cap-btn", "data-cap-part": "cancel" }, "Cancel"),
+    h(
       "button",
-      { type: "button", className: "cap-btn", textContent: "Cancel" },
-      { "data-cap-part": "cancel" },
-    ),
-    el(
-      "button",
-      { type: "button", className: "cap-btn", textContent: "Choose" },
-      { "data-variant": "primary", "data-cap-part": "choose" },
+      { type: "button", class: "cap-btn", "data-variant": "primary", "data-cap-part": "choose" },
+      "Choose",
     ),
   );
   dialog.append(head, main, foot);
@@ -193,10 +177,10 @@ export function wirePicker(group: HTMLElement): () => void {
     if (parts.heading.textContent !== label) parts.heading.textContent = label;
     const rows: HTMLTableRowElement[] = [];
     for (let w = 0; w < 6; w++) {
-      const tr = el("tr");
+      const tr = h("tr");
       for (let i = 0; i < 7; i++) {
         const d = new Date(first.getTime() + (w * 7 + i - first.getUTCDay()) * DAY);
-        const td = el("td");
+        const td = h("td");
         if (d.getUTCMonth() === first.getUTCMonth()) {
           const iso = isoDate(d);
           td.textContent = String(d.getUTCDate());
@@ -278,16 +262,7 @@ export function wirePicker(group: HTMLElement): () => void {
 }
 
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const group of root.querySelectorAll<HTMLElement>(
-    "[data-cap='date-picker']:not([data-cap-ready])",
-  )) {
-    group.dataset.capReady = "";
-    const off = wirePicker(group);
-    undo.push(() => {
-      off();
-      delete group.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+  return enhanceEach(root, "date-picker", (group) => {
+    return wirePicker(group);
+  });
 }

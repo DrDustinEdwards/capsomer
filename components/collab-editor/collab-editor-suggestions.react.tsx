@@ -3,6 +3,7 @@
 // may only suggest sees the same list and withdraws their own. A save leaves every pending suggestion
 // out (collab-editor-suggest.ts `settle`), so a suggestion reaches a site or Git only once accepted.
 
+import { oneLine } from "../hooks/hooks.ts";
 import {
   applySuggestion,
   applySuggestions,
@@ -28,7 +29,7 @@ function direct(editor: Editor, command: Command) {
 }
 
 function clip(text: string, n = 120) {
-  const t = text.replace(/\s+/g, " ").trim();
+  const t = oneLine(text);
   return t.length > n ? `${t.slice(0, n - 1)}…` : t;
 }
 

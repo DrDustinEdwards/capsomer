@@ -2,7 +2,7 @@
 // A tooltip is hoverable and dismissible (WCAG 1.4.13). Placement is CSS anchor positioning where
 // available, else `place` (flip and shift). Dynamic values go through the CSSOM (style-src 'self').
 
-import { listenInto } from "../hooks/hooks.ts";
+import { enhanceEach, listenInto } from "../hooks/hooks.ts";
 import {
   type PlaceOptions,
   supportsAnchor,
@@ -353,19 +353,10 @@ function triggerOf(root: HTMLElement, popup: HTMLElement): HTMLElement | null {
 }
 
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const el of root.querySelectorAll<HTMLElement>(
-    "[data-cap='popover']:not([data-cap-ready])",
-  )) {
+  return enhanceEach(root, "popover", (el) => {
     const popup = el.querySelector<HTMLElement>(":scope > .cap-popover");
     const trigger = popup && triggerOf(el, popup);
-    if (!popup || !trigger) continue;
-    el.dataset.capReady = "";
-    const detach = attach(trigger, popup);
-    undo.push(() => {
-      detach();
-      delete el.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    if (!popup || !trigger) return;
+    return attach(trigger, popup);
+  });
 }

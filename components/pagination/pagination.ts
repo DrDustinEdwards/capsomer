@@ -2,7 +2,7 @@
 // A server-rendered pager of links needs no script. A click draws the list again, updates the live
 // "Showing 21 to 40 of 312" line and fires `cap:page-change` so the app can load that page.
 
-import { clamp } from "../hooks/hooks.ts";
+import { clamp, h } from "../hooks/hooks.ts";
 
 const READY = "data-cap-ready";
 
@@ -119,17 +119,6 @@ export function pageRelLinks(
   return links;
 }
 
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className?: string,
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
 function numberOf(value: string | undefined, fallback: number): number {
   const n = Number(value);
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
@@ -147,16 +136,16 @@ export function render(nav: HTMLElement): void {
   let status = nav.querySelector<HTMLElement>(":scope > .cap-pagination-status");
   if (perPage > 0 && Number.isFinite(total)) {
     if (!status) {
-      status = el("p", "cap-pagination-status");
+      status = h("p", { class: "cap-pagination-status" });
       status.setAttribute("role", "status");
       nav.prepend(status);
     }
     status.textContent = statusText(page, perPage, total, noun);
   }
-  const list = el("ul", "cap-pagination-list");
+  const list = h("ul", { class: "cap-pagination-list" });
   const end = (kind: "prev" | "next", label: string, to: number) => {
-    const item = el("li");
-    const b = el("button", "cap-page", label);
+    const item = h("li");
+    const b = h("button", { class: "cap-page" }, label);
     b.type = "button";
     b.dataset.kind = kind;
     if (to < 1 || to > count) b.setAttribute("aria-disabled", "true");
@@ -166,24 +155,24 @@ export function render(nav: HTMLElement): void {
   };
   list.append(end("prev", nav.dataset.prevLabel || "Previous", page - 1));
   for (const it of pageItems(page, count)) {
-    const item = el("li", "cap-pagination-num");
+    const item = h("li", { class: "cap-pagination-num" });
     if (typeof it === "number") {
-      const b = el("button", "cap-page", String(it));
+      const b = h("button", { class: "cap-page" }, String(it));
       b.type = "button";
       b.dataset.page = String(it);
       b.setAttribute("aria-label", `Page ${it}`);
       if (it === page) b.setAttribute("aria-current", "page");
       item.append(b);
     } else {
-      const gap = el("span", "cap-page-gap");
-      const dots = el("span", undefined, "…");
+      const gap = h("span", { class: "cap-page-gap" });
+      const dots = h("span", {}, "…");
       dots.setAttribute("aria-hidden", "true");
-      gap.append(dots, el("span", "cap-sr-only", "More pages"));
+      gap.append(dots, h("span", { class: "cap-sr-only" }, "More pages"));
       item.append(gap);
     }
     list.append(item);
   }
-  list.append(el("li", "cap-pagination-where", `Page ${page} of ${count}`));
+  list.append(h("li", { class: "cap-pagination-where" }, `Page ${page} of ${count}`));
   list.append(end("next", nav.dataset.nextLabel || "Next", page + 1));
   const old = nav.querySelector(":scope > .cap-pagination-list");
   if (old) old.replaceWith(list);

@@ -1,7 +1,7 @@
 // The formatted editor's toolbar (rich-editor.react.tsx): the tools it offers and the bar that shows them.
+import { rovingIndex } from "../hooks/hooks.ts";
 import type { Editor } from "@tiptap/core";
 import { GLYPH } from "../markdown-editor/markdown-editor.ts";
-import { rovingIndex } from "../toolbar/toolbar.ts";
 import { focusSourceBlock } from "./rich-editor-dom.ts";
 
 export type Tool = {

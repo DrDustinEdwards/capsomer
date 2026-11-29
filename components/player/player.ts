@@ -8,8 +8,6 @@ import { clamp, readStored, writeStored } from "../hooks/hooks.ts";
 import { ratio } from "../meter/meter.ts";
 import { SEC, duration, timecode } from "../time/time.ts";
 
-// The track.
-
 export interface PlayerChapter {
   title: string;
   // Seconds from the start.
@@ -111,8 +109,6 @@ export function playerStorage(prefix = "cap-player-"): PlayerStorage {
     saveResume: (id, seconds) => writeStored(key(`resume-${id}`), String(Math.floor(seconds))),
   };
 }
-
-// Time and labels.
 
 // "1:02:03" or "4:05".
 export const formatTime = (seconds?: number | null): string => timecode(Number(seconds) * SEC);
@@ -306,7 +302,6 @@ export function startTrack(
   return true;
 }
 
-// The waveform's peaks are in player-peaks.ts.
 export * from "./player-peaks.ts";
 
 // Transcript. The cues come parsed and grouped into paragraphs by Prelum (./vtt); these follow them.
@@ -336,22 +331,24 @@ export function playheadCue(cues: readonly { start: number }[], t: number): numb
 export const TRANSCRIPT_TRACK_LABEL = "cap-player-transcript";
 
 // The inline audio button: a small play button inside running text that plays a short clip (a
-// pronunciation). The server writes a plain link to the clip, which works with no script; this
-// shows the button in its place, which plays in place on a press (a native button: click, Enter,
-// Space). Nothing is fetched before the first press. aria-pressed carries the playing state; a
-// second press stops it. A clip that cannot load or play brings the link back.
-
-export function wireClip(root: HTMLElement): () => void {
-  const button = root.querySelector<HTMLButtonElement>(".cap-player-clip-button");
-  const link = root.querySelector<HTMLAnchorElement>(".cap-player-clip-link");
-  const src = button?.dataset.src ?? link?.getAttribute("href") ?? "";
-  if (!button || !link || !src) return () => {};
+// pronunciation, a dictionary entry's speaker). The server writes a plain link to the clip, which
+// works with no script; this shows the button in its place, which plays in place on a press.
+// Nothing is fetched before the first press. aria-pressed carries the playing state; a second press
+// stops it. A clip that cannot load or play brings the link back, with focus if the button had it.
+export function wireClip(button: HTMLButtonElement, link: HTMLAnchorElement): () => void {
+  const src = button.dataset.src || link.getAttribute("href") || "";
   let audio: HTMLAudioElement | null = null;
-  const paint = (playing: boolean) => button.setAttribute("aria-pressed", String(playing));
+  let playing = false;
+  const paint = (on: boolean) => {
+    playing = on;
+    button.setAttribute("aria-pressed", String(on));
+  };
   const fallBack = () => {
     paint(false);
+    const hadFocus = document.activeElement === button;
     button.hidden = true;
     link.hidden = false;
+    if (hadFocus) link.focus();
   };
   const clip = () => {
     if (audio) return audio;
@@ -367,21 +364,21 @@ export function wireClip(root: HTMLElement): () => void {
   };
   const onClick = () => {
     const player = clip();
-    if (!player.paused) {
-      player.pause();
-      player.currentTime = 0;
-      return;
-    }
     player.currentTime = 0;
+    if (playing) {
+      player.pause();
+      return paint(false);
+    }
+    paint(true);
     player.play().catch((error: unknown) => {
       paint(false);
       // A second press while the first play was still starting: the reader stopped it.
       if (error instanceof DOMException && error.name === "AbortError") return;
-      // A refused play is reported, not swallowed; the link stays one press away.
       fallBack();
       reportError(error);
     });
   };
+  if (!src) return () => {};
   button.addEventListener("click", onClick);
   link.hidden = true;
   button.hidden = false;
@@ -404,9 +401,12 @@ export function enhance(root: ParentNode = document): () => void {
     ...root.querySelectorAll<HTMLElement>('[data-cap="player"][data-kind="clip"]'),
   ];
   for (const el of found) {
-    if (el.dataset.kind !== "clip" || el.hasAttribute("data-cap-ready")) continue;
+    const button = el.querySelector<HTMLButtonElement>(".cap-player-clip-button");
+    const link = el.querySelector<HTMLAnchorElement>(".cap-player-clip-link");
+    if (el.dataset.kind !== "clip" || el.hasAttribute("data-cap-ready") || !button || !link)
+      continue;
     el.setAttribute("data-cap-ready", "");
-    const off = wireClip(el);
+    const off = wireClip(button, link);
     undo.push(() => {
       off();
       el.removeAttribute("data-cap-ready");

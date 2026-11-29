@@ -4,9 +4,8 @@
 import { copySnippets, parseTags, type MediaFields, type MediaRecord } from "./media-record.ts";
 import { SAVE_TEXT, type SaveState } from "./media-autosave.ts";
 import { glyphEl } from "../status/status.ts";
-import { part } from "./media-tile.ts";
 import { formatBytes } from "../format/format.ts";
-import { linkable } from "../hooks/hooks.ts";
+import { linkable, part } from "../hooks/hooks.ts";
 
 export function readFields(inspector: ParentNode | null): MediaFields {
   const ins = <T extends HTMLElement = HTMLElement>(name: string) =>

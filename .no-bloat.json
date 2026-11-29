@@ -1,11 +1,11 @@
 {
   "baseline": {
-    "measured_at": "4bd7c5c",
+    "measured_at": "7f21e10",
     "knip": {},
     "jscpd": {
-      "clones": 36,
-      "lines": 473,
-      "percentage": 0.23,
+      "clones": 33,
+      "lines": 428,
+      "percentage": 0.21,
       "unread": 24
     },
     "shared copies": {
@@ -21,9 +21,9 @@
       "cases": 1670
     },
     "comments": {
-      "lines": 10353,
-      "code": 154104,
-      "percentage": 6.3
+      "lines": 10328,
+      "code": 153742,
+      "percentage": 6.29
     }
   }
 }

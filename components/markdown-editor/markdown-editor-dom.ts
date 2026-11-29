@@ -6,17 +6,6 @@ import type { Surface } from "./markdown-editor.view.ts";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-export function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  props: Record<string, string> = {},
-  ...kids: Array<Node | string>
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) node.setAttribute(k, v);
-  node.append(...kids);
-  return node;
-}
-
 export function icon(paths: string[]): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, "svg");
   for (const [k, v] of Object.entries({

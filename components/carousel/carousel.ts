@@ -5,6 +5,8 @@
 // sibling-count() support) Previous and Next loop by parking an end slide beside the current one with
 // CSS `order` (carousel.css reads --current), never moving a slide in the DOM; else the buttons disable at the ends.
 
+import { enhanceEach } from "../hooks/hooks.ts";
+
 export interface CarouselParts {
   root: HTMLElement;
   track: HTMLElement;
@@ -189,18 +191,8 @@ export function attach(parts: CarouselParts): () => void {
 }
 
 export function enhance(root: ParentNode = document): () => void {
-  const undo: (() => void)[] = [];
-  for (const el of root.querySelectorAll<HTMLElement>(
-    '[data-cap="carousel"]:not([data-cap-ready])',
-  )) {
+  return enhanceEach(root, "carousel", (el) => {
     const parts = partsOf(el);
-    if (!parts) continue;
-    el.setAttribute("data-cap-ready", "");
-    const detach = attach(parts);
-    undo.push(() => {
-      detach();
-      el.removeAttribute("data-cap-ready");
-    });
-  }
-  return () => undo.forEach((u) => u());
+    return parts ? attach(parts) : undefined;
+  });
 }

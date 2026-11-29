@@ -2,16 +2,10 @@
 // script it closes on Esc (focus back on the summary) and on a press or focus outside, and arrow
 // keys move between buttons; ArrowDown on the summary opens it. The Base UI menu is React only.
 
-import { enhanceEach } from "../hooks/hooks.ts";
+import { enhanceEach, rovingIndex } from "../hooks/hooks.ts";
 
 const buttonsOf = (d: HTMLElement) =>
   Array.from(d.querySelectorAll<HTMLElement>(".cap-menu > :is(button:not(:disabled), a[href])"));
-
-export function stepIndex(count: number, from: number, dir: 1 | -1): number {
-  if (count === 0) return -1;
-  if (from < 0) return dir === 1 ? 0 : count - 1;
-  return (from + dir + count) % count;
-}
 
 export function enhance(root: ParentNode | Element = document): () => void {
   return enhanceEach(root, "menu-form", (el) => {
@@ -32,7 +26,7 @@ export function enhance(root: ParentNode | Element = document): () => void {
         items[0]?.focus();
       } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && d.open) {
         const at = items.indexOf(document.activeElement as HTMLElement);
-        const next = items[stepIndex(items.length, at, e.key === "ArrowDown" ? 1 : -1)];
+        const next = items[rovingIndex(e.key, at, items.length, "vertical") ?? -1];
         if (next) {
           e.preventDefault();
           next.focus();

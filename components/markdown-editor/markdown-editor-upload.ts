@@ -2,8 +2,9 @@
 // browser (ATAG 2.0 B.2.3: the authoring tool prompts for the text alternative; the server
 // refuses an undescribed upload anyway), so the file is sent once, with its alt text or its
 // decorative choice, and nothing is uploaded for an image they cancel.
+import { h } from "../hooks/hooks.ts";
 import { isImeEnter } from "../shortcuts/shortcuts.ts";
-import { type EditorContext, el } from "./markdown-editor-dom.ts";
+import { type EditorContext } from "./markdown-editor-dom.ts";
 import { blockEdit, defaultImageMarkdown } from "./markdown-editor-edits.ts";
 
 function messageOf(e: unknown): string {
@@ -38,7 +39,7 @@ export function createUploader(c: EditorContext) {
     cancel(false);
     clearError();
     const token = ++uploadToken;
-    const panel = el("div", {
+    const panel = h("div", {
       class: "cap-md-upload",
       role: "group",
       "aria-label": "Describe the image",
@@ -50,7 +51,7 @@ export function createUploader(c: EditorContext) {
 
   function showDescribeStep(panel: HTMLElement, f: File, token: number) {
     const name = f.name;
-    const alt = el("input", {
+    const alt = h("input", {
       type: "text",
       class: "cap-input",
       id: `${uid}-alt`,
@@ -59,43 +60,43 @@ export function createUploader(c: EditorContext) {
       "aria-describedby": `${uid}-alt-help`,
     });
     // A data: URL, not blob:, so the preview needs nothing a site's img-src does not already allow.
-    const thumb = el("img", { class: "cap-md-upload-thumb", alt: "" });
+    const thumb = h("img", { class: "cap-md-upload-thumb", alt: "" });
     const reader = new FileReader();
     reader.addEventListener("load", () => {
       if (typeof reader.result === "string") thumb.src = reader.result;
     });
     reader.readAsDataURL(f);
-    const help = el(
+    const help = h(
       "p",
       { class: "cap-field-help", id: `${uid}-alt-help` },
       `Describe ${name}, or insert it as decorative.`,
     );
-    const wait = el("p", { class: "cap-md-upload-wait", hidden: "" }, `Uploading ${name}`);
-    const insert = el(
+    const wait = h("p", { class: "cap-md-upload-wait", hidden: "" }, `Uploading ${name}`);
+    const insert = h(
       "button",
       { type: "button", class: "cap-btn", "data-variant": "primary" },
       "Insert image",
     );
     insert.disabled = true;
-    const decorative = el("button", { type: "button", class: "cap-btn" }, "Insert as decorative");
-    const cancelButton = el(
+    const decorative = h("button", { type: "button", class: "cap-btn" }, "Insert as decorative");
+    const cancelButton = h(
       "button",
       { type: "button", class: "cap-btn", "data-variant": "quiet" },
       "Cancel",
     );
-    const fields = el(
+    const fields = h(
       "div",
       { class: "cap-md-upload-fields" },
-      el(
+      h(
         "label",
         { class: "cap-field-label", for: alt.id },
         "Alt text ",
-        el("span", { class: "cap-field-required", "aria-hidden": "true" }, "Required"),
+        h("span", { class: "cap-field-required", "aria-hidden": "true" }, "Required"),
       ),
       alt,
       help,
       wait,
-      el("div", { class: "cap-md-upload-actions" }, insert, decorative, cancelButton),
+      h("div", { class: "cap-md-upload-actions" }, insert, decorative, cancelButton),
     );
     panel.replaceChildren(thumb, fields);
     const busy = (on: boolean) => {
@@ -141,7 +142,7 @@ export function createUploader(c: EditorContext) {
         busy(false);
         // The step stays, with what was typed, so a retry is one press.
         fields.append(
-          el("p", { class: "cap-field-error cap-md-upload-error", role: "alert" }, messageOf(e)),
+          h("p", { class: "cap-field-error cap-md-upload-error", role: "alert" }, messageOf(e)),
         );
         c.say("");
         (isDecorative ? decorative : insert.disabled ? alt : insert).focus();

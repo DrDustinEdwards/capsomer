@@ -4,7 +4,7 @@
 // server, in site-runtime's `./members`; this only shows what the server decided.
 
 import { plural } from "@drdustinedwards/site-helpers/text";
-import { listText } from "../hooks/hooks.ts";
+import { enhanceEach, listText } from "../hooks/hooks.ts";
 import { confirm } from "../confirm-dialog/confirm-dialog.ts";
 import { enhance as enhanceFields } from "../field/field.ts";
 import { enhance as enhanceMenus } from "../menu/menu.ts";
@@ -241,11 +241,7 @@ export function updateTally(form: HTMLFormElement): void {
 }
 
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const el of root.querySelectorAll<HTMLElement>(
-    "[data-cap='people-roles']:not([data-cap-ready])",
-  )) {
-    el.dataset.capReady = "";
+  return enhanceEach(root, "people-roles", (el) => {
     const fieldsOff = enhanceFields(el);
     const menusOff = enhanceMenus(el);
     for (const form of el.querySelectorAll<HTMLFormElement>("form.cap-people-add"))
@@ -268,15 +264,13 @@ export function enhance(root: ParentNode = document): () => void {
     };
     el.addEventListener("submit", onSubmit);
     el.addEventListener("change", onChange);
-    undo.push(() => {
+    return () => {
       el.removeEventListener("submit", onSubmit);
       el.removeEventListener("change", onChange);
       fieldsOff();
       menusOff();
-      delete el.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }
 
 // "Lab worker" is "Lab workers"; a title already plural stays.

@@ -1,3 +1,4 @@
+import { h } from "../hooks/hooks.ts";
 import { initials } from "../avatar/avatar.ts";
 import { statusEl, type GlyphName, type Tone } from "../status/status.ts";
 import { setStaticHtml } from "../trusted-html/trusted-html.ts";
@@ -14,22 +15,6 @@ import {
   runTitle,
   stamp,
 } from "./history-list-model.ts";
-
-type Attrs = Record<string, string | boolean | undefined>;
-
-export function h<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  attrs: Attrs = {},
-  ...kids: Array<Node | string | null>
-): HTMLElementTagNameMap[K] {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v === undefined || v === false) continue;
-    el.setAttribute(k, v === true ? "" : v);
-  }
-  el.append(...kids.filter((k): k is Node | string => k !== null));
-  return el;
-}
 
 export const SIGN_GLYPH: Record<Sign, string> = {
   plus: '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 3v10M3 8h10"/>',

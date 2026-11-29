@@ -4,6 +4,7 @@
 // switch moves at once, or after the promise passed to waitUntil resolves. The app writes its audit
 // row and offers Undo there.
 
+import { enhanceEach } from "../hooks/hooks.ts";
 import { clearError, showError } from "../field/field.ts";
 import { setBusy as setSwitchBusy, setSwitch } from "../switch/switch.ts";
 
@@ -65,13 +66,9 @@ function partsOf(root: HTMLElement): Parts | null {
 // Attaches to every [data-cap="switch-reason"] under root not yet attached. data-name on the root is
 // the thing switched, as it reads in the label; without it the switch's label is used. Returns a detach function.
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const el of root.querySelectorAll<HTMLElement>(
-    "[data-cap='switch-reason']:not([data-cap-ready])",
-  )) {
+  return enhanceEach(root, "switch-reason", (el) => {
     const p = partsOf(el);
-    if (!p) continue;
-    el.dataset.capReady = "";
+    if (!p) return;
     const { sw, label, form, reason, ask, apply, cancel } = p;
     const name =
       el.dataset.name ?? label.textContent?.replace(/\s+(On|Off)\s*$/, "").trim() ?? "this";
@@ -173,13 +170,11 @@ export function enhance(root: ParentNode = document): () => void {
     form.addEventListener("keydown", onKey);
     form.addEventListener("submit", onSubmit);
     cancel?.addEventListener("click", onCancel);
-    undo.push(() => {
+    return () => {
       sw.removeEventListener("click", onSwitchClick);
       form.removeEventListener("keydown", onKey);
       form.removeEventListener("submit", onSubmit);
       cancel?.removeEventListener("click", onCancel);
-      delete el.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }

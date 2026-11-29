@@ -18,8 +18,6 @@ import { formatDate } from "../time/time.ts";
 
 export * from "./media-library-kit.ts";
 
-// Addresses.
-
 const QUERY_ORDER: ReadonlyArray<keyof MediaQuery> = [
   "q",
   "tag",
@@ -109,8 +107,6 @@ export function withMedia(q: MediaQuery, change: Partial<MediaQuery>): MediaQuer
   return next;
 }
 
-// What is offered.
-
 // The content kit's names (site-api runMediaIntent), so a host passes the form straight on.
 export type MediaIntent = "tag-add" | "tag-remove" | "trash" | "restore" | "delete";
 
@@ -194,8 +190,6 @@ export function inspectorOffers(data: Pick<MediaData, "offers" | "can">): {
     replace: can.deleteMedia && !!offers.replace && !!offers.upload,
   };
 }
-
-// Words.
 
 // "24 files", "Showing 48 of 210 files", "3 files in Trash".
 export function countLine(

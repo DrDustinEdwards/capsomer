@@ -35,8 +35,6 @@ function useTarget(track?: PlayerTrack) {
   return { p, isThis };
 }
 
-// Transport.
-
 // Play and pause: the name changes with the state and there is no aria-pressed (APG Button: one,
 // not both).
 export function PlayPauseButton({

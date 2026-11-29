@@ -8,7 +8,7 @@
 // keyboard focus moves to its first item, and Esc returns focus to the button.
 import { closeDialog, openDialog, wireDialog } from "../dialog/dialog.ts";
 import { escapeHtml } from "@dustinedwards/site-runtime/html";
-import { listenInto } from "../hooks/hooks.ts";
+import { listenInto, rovingIndex } from "../hooks/hooks.ts";
 import { place } from "../popover/popover.ts";
 import { registerKey } from "../shortcuts/shortcuts.ts";
 import { attach as attachTip, hideTip } from "../tooltip/tooltip.ts";
@@ -21,17 +21,6 @@ export const HOVER_GRACE_MS = 150;
 
 // The phone layout: under 768px.
 export const PHONE_QUERY = "(max-width: 767.98px)";
-
-// The next item for a key in a panel of `count` items with `at` focused (-1: none yet); null for a
-// key that does not move. Up and Down wrap.
-export function stepIndex(count: number, at: number, key: string): number | null {
-  if (count === 0) return null;
-  if (key === "Home") return 0;
-  if (key === "End") return count - 1;
-  if (key === "ArrowDown") return at < 0 ? 0 : (at + 1) % count;
-  if (key === "ArrowUp") return at < 0 ? count - 1 : (at - 1 + count) % count;
-  return null;
-}
 
 // The reachable items: links and enabled buttons that are drawn.
 export function panelItems(panel: HTMLElement): HTMLElement[] {
@@ -191,10 +180,11 @@ export function wirePanel(trigger: HTMLElement, panel: HTMLElement): () => void 
   on(panel, "pointerleave", leave);
   on(panel, "keydown", (e: KeyboardEvent) => {
     const items = panelItems(panel);
-    const next = stepIndex(
-      items.length,
-      items.indexOf(document.activeElement as HTMLElement),
+    const next = rovingIndex(
       e.key,
+      items.indexOf(document.activeElement as HTMLElement),
+      items.length,
+      "vertical",
     );
     if (next === null) return;
     e.preventDefault();

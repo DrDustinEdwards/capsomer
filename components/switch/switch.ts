@@ -1,6 +1,8 @@
 // The switch's behavior: keeps the state word beside it true. The word is "On" and "Off"
 // unless the .cap-switch-state element sets its own in data-on and data-off.
 
+import { enhanceEach } from "../hooks/hooks.ts";
+
 export function stateWord(checked: boolean, on = "On", off = "Off"): string {
   return checked ? on : off;
 }
@@ -32,18 +34,12 @@ export function setBusy(label: Element, busy: boolean): void {
 }
 
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const label of root.querySelectorAll<HTMLElement>(
-    "[data-cap='switch']:not([data-cap-ready])",
-  )) {
-    label.dataset.capReady = "";
+  return enhanceEach(root, "switch", (label) => {
     syncWord(label);
     const onChange = () => syncWord(label);
     label.addEventListener("change", onChange);
-    undo.push(() => {
+    return () => {
       label.removeEventListener("change", onChange);
-      delete label.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }

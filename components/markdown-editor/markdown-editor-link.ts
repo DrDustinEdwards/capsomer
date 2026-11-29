@@ -1,9 +1,10 @@
 // The markdown editor's link palette: a popover with a search box and a listbox of pages, opened
 // by the Link tool or Ctrl or Cmd + K. Enter on a typed address links it; a page links its URL.
+import { h } from "../hooks/hooks.ts";
 import { plural } from "@drdustinedwards/site-helpers/text";
 import { type Listbox, createListbox } from "../listbox/listbox.ts";
 import { isImeEnter } from "../shortcuts/shortcuts.ts";
-import { type EditorContext, dismiss, el, floating } from "./markdown-editor-dom.ts";
+import { type EditorContext, dismiss, floating } from "./markdown-editor-dom.ts";
 import {
   LINK_RESULT_LIMIT,
   type LinkTarget,
@@ -43,19 +44,19 @@ export function createLinkPalette(c: EditorContext, beforeOpen: () => void) {
     const url = looksLikeUrl(typed);
     l.list.replaceChildren(
       ...l.matches.map((t) => {
-        const opt = el("div", {
+        const opt = h("div", {
           class: "cap-option",
           role: "option",
           "data-value": t.href,
           "data-label": t.title,
         });
         opt.append(
-          el("span", { class: "cap-option-label" }, t.title),
-          el(
+          h("span", { class: "cap-option-label" }, t.title),
+          h(
             "span",
             { class: "cap-md-option-hint" },
             t.hint ?? t.href,
-            t.note ? el("span", { class: "cap-md-option-note" }, ` ${t.note}`) : "",
+            t.note ? h("span", { class: "cap-md-option-note" }, ` ${t.note}`) : "",
           ),
         );
         return opt;
@@ -90,7 +91,7 @@ export function createLinkPalette(c: EditorContext, beforeOpen: () => void) {
     beforeOpen();
     const { from, to } = surface.selection();
     const selected = c.doc().slice(from, to);
-    const panel = el("div", {
+    const panel = h("div", {
       class: "cap-popover cap-md-palette",
       popover: "manual",
       role: "group",
@@ -99,7 +100,7 @@ export function createLinkPalette(c: EditorContext, beforeOpen: () => void) {
       "data-side": "bottom",
       "data-align": "start",
     });
-    const input = el("input", {
+    const input = h("input", {
       type: "text",
       class: "cap-input",
       id: `${uid}-link`,
@@ -112,15 +113,15 @@ export function createLinkPalette(c: EditorContext, beforeOpen: () => void) {
       placeholder: "Search pages, or type a URL",
     });
     input.value = selected;
-    const label = el("label", { class: "cap-md-palette-label", for: input.id }, "Link to");
-    const list = el("div", {
+    const label = h("label", { class: "cap-md-palette-label", for: input.id }, "Link to");
+    const list = h("div", {
       class: "cap-listbox",
       role: "listbox",
       id: `${uid}-list`,
       "aria-label": "Pages",
       "data-wrap": "",
     });
-    const note = el("p", { class: "cap-md-palette-note", role: "status" });
+    const note = h("p", { class: "cap-md-palette-note", role: "status" });
     panel.append(label, input, list, note);
     host.append(panel);
     // Enter on a typed address is the palette's own; the listbox must not also act on it, and
