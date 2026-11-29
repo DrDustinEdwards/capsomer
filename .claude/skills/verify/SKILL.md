@@ -31,9 +31,7 @@ spec drives.
 
 ## 2. Drive the changed component
 
-Write a short script in the session's scratchpad, never in the repo. Name each step the
-way a person would say it, act through roles and labels, and assert what the person
-should see afterward. The doc page's keyboard table in `components/<name>/<name>.md`
+Write the driver as devkit docs/verify.md says. The doc page's keyboard table in `components/<name>/<name>.md`
 lists the keys to try.
 
 ```js
