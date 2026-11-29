@@ -2,7 +2,7 @@
 // sections taller than two screens (or data-always), measured again as the window or content resizes. The bar's own height does
 // not count toward the rule, or mounting it could tip the rule it was mounted by (learned in the Portal's anchors.tsx).
 
-import { hashId, reducedMotion } from "../hooks/hooks.ts";
+import { enhanceEach, hashId, reducedMotion } from "../hooks/hooks.ts";
 
 export function scrollParent(el: Element | null | undefined): HTMLElement | null {
   for (
@@ -118,11 +118,7 @@ export function markSections(headings: HTMLElement[]): void {
 
 // Attaches to every [data-cap="anchor-bar"] under root; an empty list is filled from the sections in its scope and kept in step.
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const nav of root.querySelectorAll<HTMLElement>(
-    "[data-cap='anchor-bar']:not([data-cap-ready])",
-  )) {
-    nav.dataset.capReady = "";
+  return enhanceEach(root, "anchor-bar", (nav) => {
     const scope =
       (nav.dataset.capScope ? document.querySelector(nav.dataset.capScope) : nav.closest("main")) ??
       document.body;
@@ -217,14 +213,12 @@ export function enhance(root: ParentNode = document): () => void {
       goToSection(pair.h);
     };
     nav.addEventListener("click", onClick);
-    undo.push(() => {
+    return () => {
       halt();
       ro.disconnect();
       mo.disconnect();
       nav.removeEventListener("click", onClick);
       nav.hidden = false;
-      delete nav.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }

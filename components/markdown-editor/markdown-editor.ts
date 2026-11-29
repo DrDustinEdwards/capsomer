@@ -8,8 +8,9 @@
 // editor is its own chunk. The pure helpers (edits, counting, filtering, roving) are
 // exported so the React wrapper and a node test can use them without the browser.
 
+import { h } from "../hooks/hooks.ts";
 import { plural, readingMinutes, wordCount } from "@drdustinedwards/site-helpers/text";
-import { type EditorContext, el } from "./markdown-editor-dom.ts";
+import { type EditorContext } from "./markdown-editor-dom.ts";
 import {
   type Edit,
   type MarkdownEditorHandle,
@@ -25,7 +26,6 @@ import { createSlashMenu } from "./markdown-editor-slash.ts";
 import { createUploader } from "./markdown-editor-upload.ts";
 import type { Surface } from "./markdown-editor.view.ts";
 
-export { rovingIndex } from "../toolbar/toolbar.ts";
 export { GLYPH } from "./markdown-editor-dom.ts";
 export {
   looksLikeUrl,
@@ -115,19 +115,19 @@ export async function mountMarkdownEditor(
     return a;
   };
 
-  const frame = el("div", { class: "cap-md-frame" });
-  const toolbar = el("div", {
+  const frame = h("div", { class: "cap-md-frame" });
+  const toolbar = h("div", {
     class: "cap-md-toolbar",
     role: "toolbar",
     "aria-label": "Markdown formatting",
   });
-  const surfaceEl = el("div", { class: "cap-md-surface" });
-  const foot = el("div", { class: "cap-md-foot" });
-  const stats = el("p", { class: "cap-md-stats" });
-  const statsCount = el("span", { class: "cap-md-count" });
-  const statsLimit = el("span", { class: "cap-md-limit" });
-  const status = el("p", { class: "cap-sr-only", role: "status" });
-  const file = el("input", { type: "file", hidden: "" });
+  const surfaceEl = h("div", { class: "cap-md-surface" });
+  const foot = h("div", { class: "cap-md-foot" });
+  const stats = h("p", { class: "cap-md-stats" });
+  const statsCount = h("span", { class: "cap-md-count" });
+  const statsLimit = h("span", { class: "cap-md-limit" });
+  const status = h("p", { class: "cap-sr-only", role: "status" });
+  const file = h("input", { type: "file", hidden: "" });
   file.tabIndex = -1;
   stats.append(statsCount, statsLimit);
   foot.append(stats);
@@ -250,7 +250,7 @@ export async function mountMarkdownEditor(
   listen(ta, "invalid", (e: Event) => {
     e.preventDefault();
     if (!requiredMessage) {
-      requiredMessage = el(
+      requiredMessage = h(
         "p",
         { class: "cap-field-error", id: `${uid}-required`, role: "alert" },
         ta.dataset.errorValueMissing ?? "Write something before saving.",

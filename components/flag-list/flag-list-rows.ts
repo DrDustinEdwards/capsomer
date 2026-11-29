@@ -1,22 +1,9 @@
 // The flag list's rows as the DOM shows them: read a flag back from its row and draw a row from its data
 // (flag-list.ts decides when).
+import { h, part } from "../hooks/hooks.ts";
 import { statusEl } from "../status/status.ts";
 import { enhance as enhanceTime, parse as parseTime, text as timeText } from "../time/time.ts";
 import { type Flag, type Resolution, anchorStatus } from "./flag-list-model.ts";
-
-export const part = <T extends HTMLElement = HTMLElement>(el: ParentNode, name: string) =>
-  el.querySelector<T>(`[data-cap-part='${name}']`);
-
-export function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className?: string,
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  if (className) e.className = className;
-  if (text !== undefined) e.textContent = text;
-  return e;
-}
 
 export function readFlag(li: HTMLElement): Flag {
   const quote = li.querySelector(".cap-flag-quote-text")?.textContent ?? "";
@@ -63,12 +50,12 @@ function actionButton(
   message: string,
   variant?: string,
 ): HTMLButtonElement {
-  const b = el("button", "cap-btn");
+  const b = h("button", { class: "cap-btn" });
   b.type = "button";
   b.dataset.size = "sm";
   if (variant) b.dataset.variant = variant;
   b.dataset.capPart = kind;
-  b.append(label, Object.assign(el("span", "cap-sr-only"), { textContent: ` flag: ${message}` }));
+  b.append(label, h("span", { class: "cap-sr-only" }, ` flag: ${message}`));
   return b;
 }
 
@@ -90,15 +77,19 @@ export function renderFlag(li: HTMLElement, ctx: Ctx): void {
     const describedby =
       li.querySelector(".cap-row-title [aria-describedby]")?.getAttribute("aria-describedby") ??
       `${li.id}-s ${li.id}-d`;
-    const message = el("span", "cap-flag-message", flag.message);
+    const message = h("span", { class: "cap-flag-message" }, flag.message);
     if (status === "found") {
-      const a = el("a");
+      const a = h("a");
       a.href = `#${flag.anchor.id}`;
       a.setAttribute("aria-describedby", describedby);
-      a.append(message, " ", el("span", "cap-flag-goto", flag.anchor.label ?? "Go to passage"));
+      a.append(
+        message,
+        " ",
+        h("span", { class: "cap-flag-goto" }, flag.anchor.label ?? "Go to passage"),
+      );
       title.replaceChildren(a);
     } else {
-      const span = el("span", "cap-flag-title");
+      const span = h("span", { class: "cap-flag-title" });
       span.append(message, " ", statusEl("nodata", "Anchor lost"));
       title.replaceChildren(span);
     }
@@ -141,28 +132,25 @@ export function renderFlag(li: HTMLElement, ctx: Ctx): void {
       if (applied || flag.state === "resolved") {
       } else if (status !== "found")
         foot.append(
-          el(
+          h(
             "p",
-            "cap-flag-note",
+            { class: "cap-flag-note" },
             "Cannot be applied: the passage it replaces has changed or gone.",
           ),
         );
       else if (ctx.owner) {
-        const b = el("button", "cap-btn");
+        const b = h("button", { class: "cap-btn" });
         b.type = "button";
         b.dataset.size = "sm";
         b.dataset.variant = "primary";
         b.dataset.capPart = "apply";
-        b.append(
-          "Apply",
-          Object.assign(el("span", "cap-sr-only"), { textContent: ` suggestion: ${flag.message}` }),
-        );
+        b.append("Apply", h("span", { class: "cap-sr-only" }, ` suggestion: ${flag.message}`));
         foot.append(b);
       } else
         foot.append(
-          el(
+          h(
             "p",
-            "cap-flag-note",
+            { class: "cap-flag-note" },
             `Only the owner${ctx.ownerName ? `, ${ctx.ownerName},` : ""} can apply this. The draft stays as it is until they do.`,
           ),
         );
@@ -172,12 +160,12 @@ export function renderFlag(li: HTMLElement, ctx: Ctx): void {
   const body = li.querySelector<HTMLElement>(".cap-flag-body");
   body?.querySelector(".cap-flag-resolution")?.remove();
   if (body && flag.state === "resolved") {
-    const p = el("p", "cap-flag-resolution");
+    const p = h("p", { class: "cap-flag-resolution" });
     p.append(
       `${WORDS[flag.resolution ?? "resolved"]}${flag.resolvedBy ? ` by ${flag.resolvedBy}` : ""}`,
     );
     if (flag.resolvedAt) {
-      const t = el("time", "cap-time");
+      const t = h("time", { class: "cap-time" });
       t.dataset.cap = "time";
       t.dateTime = flag.resolvedAt;
       t.textContent = timeText(parseTime(flag.resolvedAt), "relative");

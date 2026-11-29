@@ -2,6 +2,8 @@
 // values go into the address (?status=blocked,running) so a shared link keeps the filter, and each
 // change fires `cap:filter-change` ({ param, values }). The app filters, then writes the count with setCount.
 
+import { enhanceEach, rovingIndex } from "../hooks/hooks.ts";
+
 export const EVENT = "cap:filter-change";
 
 export interface FilterChangeDetail {
@@ -103,11 +105,7 @@ export function clearAll(group: HTMLElement): void {
 
 // With data-param, the group reads its starting state from the address and writes it back.
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const group of root.querySelectorAll<HTMLElement>(
-    "[data-cap='chips']:not([data-cap-ready])",
-  )) {
-    group.dataset.capReady = "";
+  return enhanceEach(root, "chips", (group) => {
     const param = group.dataset.param;
     const fromAddress = param ? readParam(location.search, param) : null;
     if (fromAddress) {
@@ -131,27 +129,16 @@ export function enhance(root: ParentNode = document): () => void {
       const all = chips(group).filter((c) => !c.matches(":disabled, [aria-disabled='true']"));
       const at = all.indexOf(document.activeElement as HTMLButtonElement);
       if (at < 0) return;
-      const next =
-        e.key === "ArrowRight" || e.key === "ArrowDown"
-          ? all[(at + 1) % all.length]
-          : e.key === "ArrowLeft" || e.key === "ArrowUp"
-            ? all[(at - 1 + all.length) % all.length]
-            : e.key === "Home"
-              ? all[0]
-              : e.key === "End"
-                ? all.at(-1)
-                : undefined;
+      const next = all[rovingIndex(e.key, at, all.length, "both") ?? -1];
       if (!next) return;
       e.preventDefault();
       next.focus();
     };
     group.addEventListener("click", onClick);
     group.addEventListener("keydown", onKey);
-    undo.push(() => {
+    return () => {
       group.removeEventListener("click", onClick);
       group.removeEventListener("keydown", onKey);
-      delete group.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }

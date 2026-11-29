@@ -2,6 +2,7 @@
 // one-pointer way WCAG 2.5.7 asks for, and a form post with no script). The list owns no storage: each
 // finished move is a `cap:sortable-change` event and the host saves it.
 
+import { oneLine } from "../hooks/hooks.ts";
 import {
   type SortMove,
   type Box,
@@ -75,14 +76,12 @@ const itemsOf = (el: HTMLElement) =>
   Array.from(el.querySelectorAll<HTMLElement>(":scope > .cap-sortable-item"));
 const idOf = (item: HTMLElement) => item.dataset.value ?? "";
 const labelOf = (item: HTMLElement) =>
-  (
+  oneLine(
     item.dataset.label ??
-    item.querySelector(".cap-sortable-label")?.textContent ??
-    item.textContent ??
-    ""
-  )
-    .trim()
-    .replace(/\s+/g, " ");
+      item.querySelector(".cap-sortable-label")?.textContent ??
+      item.textContent ??
+      "",
+  );
 const listId = (list: HTMLElement) => list.dataset.list ?? list.id;
 const listWords = (list: HTMLElement) => list.getAttribute("aria-label") ?? listId(list);
 

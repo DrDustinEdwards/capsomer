@@ -1,6 +1,7 @@
 // A step's tools in a run: its done box, its note and its timers (checklist-run.ts owns the run and gives each of
 // these the host it works through).
-import { button, download, el } from "./checklist-run-dom.ts";
+import { h, oneLine } from "../hooks/hooks.ts";
+import { button, download } from "./checklist-run-dom.ts";
 import {
   clock,
   pauseTimer,
@@ -47,19 +48,19 @@ function timerBox(
   const key = timerKey(host.keyOf(li), index);
   host.timerStep.set(key, String(step));
   const ms = timerMs(timer);
-  const box: Drawn = el("div", { class: "cap-run-timer", "data-timer": key });
+  const box: Drawn = h("div", { class: "cap-run-timer", "data-timer": key });
   if (ms === null) {
-    box.append(el("span", {}, `${timer.text} (not a timer this page can run)`));
+    box.append(h("span", {}, `${timer.text} (not a timer this page can run)`));
     return box;
   }
-  const clockEl = el("span", { class: "cap-run-clock", role: "timer" }, "");
-  const act = el("button", {
+  const clockEl = h("span", { class: "cap-run-clock", role: "timer" }, "");
+  const act = h("button", {
     type: "button",
     class: "cap-btn",
     "data-variant": "secondary",
     "data-run": "timer",
   });
-  const reset = el(
+  const reset = h(
     "button",
     { type: "button", class: "cap-btn", "data-variant": "quiet", "data-run": "reset" },
     "Reset",
@@ -81,7 +82,7 @@ function timerBox(
           : t.state === "paused"
             ? "Resume"
             : "Done: start again",
-      el("span", { class: "cap-sr-only" }, `(step ${step})`),
+      h("span", { class: "cap-sr-only" }, `(step ${step})`),
     );
     reset.hidden = !t;
   };
@@ -115,7 +116,7 @@ export function buildTools(host: RunHost, li: HTMLElement) {
   const step = Number(li.dataset.step);
   const key = host.keyOf(li);
   const timers: StepTimer[] = li.dataset.timers ? JSON.parse(li.dataset.timers) : [];
-  const done = el("input", { type: "checkbox", id: `cap-run-done-${key}` });
+  const done = h("input", { type: "checkbox", id: `cap-run-done-${key}` });
   done.checked = host.run()?.steps[key]?.done === true;
   done.addEventListener("change", () => {
     const run = host.run();
@@ -123,7 +124,7 @@ export function buildTools(host: RunHost, li: HTMLElement) {
     host.update(toggleDone(run, key, Date.now()));
     host.say(done.checked ? `Step ${step} done.` : `Step ${step} not done.`);
   });
-  const note = el("textarea", {
+  const note = h("textarea", {
     class: "cap-input",
     rows: "2",
     id: `cap-run-note-${key}`,
@@ -143,15 +144,15 @@ export function buildTools(host: RunHost, li: HTMLElement) {
     pending = window.setTimeout(flush, 400);
   });
   note.addEventListener("blur", flush);
-  const tools = el(
+  const tools = h(
     "div",
     { class: "cap-run-tools" },
-    el("label", { class: "cap-run-done", for: done.id }, done, el("span", {}, `Step ${step} done`)),
+    h("label", { class: "cap-run-done", for: done.id }, done, h("span", {}, `Step ${step} done`)),
     ...timers.map((t, i) => timerBox(host, li, step, i, t)),
-    el(
+    h(
       "details",
       { class: "cap-run-note" },
-      el("summary", {}, note.value.trim() ? "Note (written)" : "Add a note"),
+      h("summary", {}, note.value.trim() ? "Note (written)" : "Add a note"),
       note,
     ),
   );
@@ -166,7 +167,7 @@ export function stepRecordsOf(
   textSelector: string,
   keyOf: (li: HTMLElement) => string,
 ): StepInfo[] {
-  const clean = (text: string | null | undefined) => text?.replace(/\s+/g, " ").trim() ?? "";
+  const clean = (text: string | null | undefined) => oneLine(text ?? "");
   return items.map((li) => {
     const id = li.closest("section[aria-labelledby]")?.getAttribute("aria-labelledby");
     return {
@@ -179,10 +180,10 @@ export function stepRecordsOf(
 }
 
 export function roll(host: RunHost, items: HTMLElement[], lit: HTMLElement | undefined) {
-  const blocks = el("ol", { class: "cap-roll cap-run-roll", "aria-hidden": "true" });
+  const blocks = h("ol", { class: "cap-roll cap-run-roll", "aria-hidden": "true" });
   for (const li of items) {
     const state = host.run()?.steps[host.keyOf(li)]?.done ? "done" : li === lit ? "now" : "ahead";
-    blocks.append(el("li", { "data-state": state }));
+    blocks.append(h("li", { "data-state": state }));
   }
   return blocks;
 }
@@ -206,11 +207,11 @@ export function applyView(
     li.querySelector(":scope > .cap-cue-strip")?.remove();
     if (shown)
       li.prepend(
-        el(
+        h(
           "p",
           { class: "cap-cue-strip", "aria-hidden": "true" },
-          el("span", {}, title),
-          el(
+          h("span", {}, title),
+          h(
             "span",
             {},
             `Step ${li.dataset.step}, card ${keys.indexOf(host.keyOf(li)) + 1} of ${keys.length}`,
@@ -238,7 +239,7 @@ export function drawSummary(
   if (!current) return;
   const slug = p.path.split("/").filter(Boolean).pop() ?? "run";
   const stamp = new Date(current.finishedAt ?? Date.now()).toISOString().slice(0, 10);
-  const runNote = el("textarea", {
+  const runNote = h("textarea", {
     class: "cap-input",
     rows: "3",
     id: ids.noteId,
@@ -255,15 +256,15 @@ export function drawSummary(
     if (run) download(`${slug}-${stamp}.${name}`, text(run), type);
   };
   summary.replaceChildren(
-    el("h2", { id: ids.headingId }, "Run record"),
-    el(
+    h("h2", { id: ids.headingId }, "Run record"),
+    h(
       "p",
       {},
       `${done} of ${total} steps done${current.scale !== null ? `, at scale ${current.scale}` : ""}. Saved on this device only; nothing was sent anywhere.`,
     ),
-    el("label", { for: runNote.id }, "Note on the whole run"),
+    h("label", { for: runNote.id }, "Note on the whole run"),
     runNote,
-    el(
+    h(
       "p",
       { class: "cap-run-actions" },
       button("Download as text", "secondary", "download", save("md", "text/markdown", p.markdown)),

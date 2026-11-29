@@ -2,6 +2,7 @@
 // (localStorage) and never reaches a server. Nothing here touches the DOM, a clock or storage; the browser module passes `now`.
 // A timer's remaining time is computed from when it ends, not counted down, so a sleeping phone or a reload still knows.
 
+import { oneLine } from "../hooks/hooks.ts";
 import { parseVersioned } from "../state-hooks/state-hooks.ts";
 import { DAY, HOUR, MIN, SEC, timecode } from "../time/time.ts";
 
@@ -253,7 +254,7 @@ export function runMarkdown(run: Run, steps: StepInfo[], label = "Checklist"): s
     }
     const st = stepOf(run, s.key ?? s.number);
     lines.push(
-      `- [${st.done ? "x" : " "}] ${s.number}. ${s.text.replace(/\s+/g, " ").trim()}${st.done && st.doneAt ? ` (${when(st.doneAt)})` : ""}`,
+      `- [${st.done ? "x" : " "}] ${s.number}. ${oneLine(s.text)}${st.done && st.doneAt ? ` (${when(st.doneAt)})` : ""}`,
     );
     if (st.note.trim()) lines.push(`  - Note: ${st.note.trim().replace(/\n+/g, " ")}`);
   }

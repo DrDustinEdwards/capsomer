@@ -1,3 +1,4 @@
+import { oneLine } from "../hooks/hooks.ts";
 import { Autocomplete as Free } from "@base-ui/react/autocomplete";
 import { Combobox as Base } from "@base-ui/react/combobox";
 import { Fragment, useId, useMemo, useRef, useState } from "react";
@@ -5,7 +6,6 @@ import { Spinner } from "../skeleton/skeleton.react.tsx";
 import {
   type Group,
   MAKE,
-  tidy,
   Cross,
   defaultEmpty,
   grouped,
@@ -200,7 +200,7 @@ export function ComboboxMultiple(props: ComboboxMultipleProps) {
   );
   const [query, setQuery] = useState(defaultInputValue ?? "");
 
-  const typed = tidy(query);
+  const typed = oneLine(query);
   const makeable =
     creatable && typed !== "" && !known.some((i) => i.label.toLowerCase() === typed.toLowerCase());
   const options = useMemo(

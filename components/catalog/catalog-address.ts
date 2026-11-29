@@ -1,5 +1,6 @@
 // The catalog's address: the query string read into a state, a state written back to its one address, the redirect to
 // it, and the same reading for a page's own options. catalog-core.ts re-exports it.
+import { oneLine } from "../hooks/hooks.ts";
 import type {
   CatalogDefinition,
   CatalogField,
@@ -57,7 +58,7 @@ export function parseCatalogParams<T>(
   const sortable = def.fields.some((f) => f.key === sortKey && f.sort);
   const page = Number.parseInt(params.get("page") ?? "1", 10);
   return {
-    q: (params.get("q") ?? "").trim().replace(/\s+/g, " ").slice(0, 200),
+    q: oneLine(params.get("q") ?? "").slice(0, 200),
     filters,
     sort: sortable ? rawSort : "",
     page: Number.isFinite(page) && page > 1 ? page : 1,

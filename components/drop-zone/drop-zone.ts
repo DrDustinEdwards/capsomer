@@ -4,7 +4,7 @@
 import { formatBytes } from "../format/format.ts";
 
 import { plural } from "@drdustinedwards/site-helpers/text";
-import { listText } from "../hooks/hooks.ts";
+import { listText, part } from "../hooks/hooks.ts";
 import { glyphEl } from "../status/status.ts";
 
 const READY = "data-cap-ready";
@@ -142,9 +142,6 @@ export interface DropDetail {
   accepted: File[];
   rejected: Array<Rejection>;
 }
-
-const part = <T extends HTMLElement = HTMLElement>(zone: HTMLElement, name: string) =>
-  zone.querySelector<T>(`[data-cap-part='${name}']`);
 
 export function rulesOf(zone: HTMLElement): DropRules {
   const input = part<HTMLInputElement>(zone, "input");

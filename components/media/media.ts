@@ -29,8 +29,6 @@ const READY = "data-cap-ready";
 const TILE_CONTROLS =
   ".cap-media-open, .cap-media-check > input, [data-cap-part='retry'], [data-cap-part='restore']";
 
-// The controller.
-
 export interface MediaController {
   open(key: string): void;
   close(): void;

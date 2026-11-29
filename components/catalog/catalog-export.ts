@@ -1,4 +1,5 @@
 // A catalog's state as a download: the records for a CSV or JSON, the Markdown twin and the downloads' addresses.
+import { oneLine } from "../hooks/hooks.ts";
 import { asList, parseCatalogParams } from "./catalog-address.ts";
 import { queryCatalog } from "./catalog-core.ts";
 import type { CatalogDefinition, CatalogResult, CatalogState } from "./catalog-types.ts";
@@ -45,10 +46,7 @@ export function catalogRecords<T>(
 
 // A Markdown table cell: pipes escaped (link text: brackets and backslashes too), whitespace collapsed.
 const markdownCell = (value: unknown, link = false): string =>
-  String(value ?? "")
-    .replace(link ? /[|[\]\\]/g : /\|/g, "\\$&")
-    .replace(/\s+/g, " ")
-    .trim();
+  oneLine(String(value ?? "").replace(link ? /[|[\]\\]/g : /\|/g, "\\$&"));
 
 export interface MarkdownOptions<T> {
   // The site's address, before each item's link.

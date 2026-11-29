@@ -2,6 +2,7 @@
 // site's pattern, bin/docs.mjs): each React component's props from its types, with the comment over each prop, and each
 // exported function of its behavior module with its signature. Props a component takes from React's own element types
 // (ButtonHTMLAttributes and the like) are not listed; the table says which element's it also takes.
+import { oneLine } from "../components/hooks/hooks.ts";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { ts } from "@dustinedwards/devkit/node/syntax";
@@ -32,21 +33,19 @@ export interface Api {
 function commentOver(node: ts.Node): string {
   const sf = node.getSourceFile();
   const ranges = ts.getLeadingCommentRanges(sf.text, node.getFullStart()) ?? [];
-  return ranges
-    .map((r) =>
-      sf.text
-        .slice(r.pos, r.end)
-        .replace(/^\/\*\*?|\*\/$/g, "")
-        .split("\n")
-        .map((l) => l.replace(/^\s*(\/\/+|\*)\s?/, "").trim())
-        .join(" "),
-    )
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return oneLine(
+    ranges
+      .map((r) =>
+        sf.text
+          .slice(r.pos, r.end)
+          .replace(/^\/\*\*?|\*\/$/g, "")
+          .split("\n")
+          .map((l) => l.replace(/^\s*(\/\/+|\*)\s?/, "").trim())
+          .join(" "),
+      )
+      .join(" "),
+  );
 }
-
-const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** Every component's API, by name, for the names given: those with a React wrapper or a behavior module. */
 export function apiOf(root: string, names: string[]): Map<string, Api> {

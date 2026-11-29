@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import {
   eachTheme,
-  enforceTrustedTypes,
+  TRUSTED_TYPES,
+  enforceCsp,
   expectContrast,
   expectNoAxeViolations,
   visitStates,
@@ -10,7 +11,7 @@ import {
 test("behavior: under enforced Trusted Types RichText renders through the capsomer policy, with no violation", async ({
   page,
 }) => {
-  const violations = await enforceTrustedTypes(page, "trusted-html");
+  const violations = await enforceCsp(page, "trusted-html", TRUSTED_TYPES);
   await visitStates(page, "trusted-html", "light");
   await expect(page.getByRole("link", { name: "access@example.com" })).toBeVisible();
   await expect(page.locator("#sample-titles em")).toHaveText("Quercus alba");

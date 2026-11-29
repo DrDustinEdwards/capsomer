@@ -1,6 +1,7 @@
 // The page's one status region: results said where the person is looking, never taking focus.
 // A message with Undo stays until dismissed (`z` runs it). A warning, a failed Undo or a failure
 // stays too, since a missing audit row cannot be found later.
+import { enhanceEach } from "../hooks/hooks.ts";
 import { isTyping, singleKeysOff } from "../shortcuts/shortcuts.ts";
 import { glyphParts, type GlyphName } from "../status/status.ts";
 import { setStaticHtml } from "../trusted-html/trusted-html.ts";
@@ -378,11 +379,7 @@ export function ensureRegion(after: Element): void {
 
 // `z` is off while single-key shortcuts are, or for a region with data-cap-undo-key="off".
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const el of root.querySelectorAll<HTMLElement>(
-    "[data-cap='message']:not([data-cap-ready])",
-  )) {
-    el.dataset.capReady = "";
+  return enhanceEach(root, "message", (el) => {
     if (!el.getAttribute("role")) el.setAttribute("role", "status");
     if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", "Results and failures");
     // A new message is read by itself; the ones before it are not read again.
@@ -407,13 +404,11 @@ export function enhance(root: ParentNode = document): () => void {
     };
     el.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
-    undo.push(() => {
+    return () => {
       el.removeEventListener("click", onClick);
       document.removeEventListener("keydown", onKey);
       for (const t of r.timers.values()) window.clearTimeout(t);
       r.timers.clear();
-      delete el.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }

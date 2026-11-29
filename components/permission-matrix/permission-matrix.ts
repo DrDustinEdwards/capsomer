@@ -1,5 +1,7 @@
 // The permission matrix's behavior: the view switch (By agent, By permission) and the pure helpers that build each view's sentences.
 
+import { enhanceEach } from "../hooks/hooks.ts";
+
 export type PermView = "agent" | "permission";
 
 export interface PermAgent {
@@ -60,11 +62,7 @@ function isView(v: string): v is PermView {
 }
 
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const matrix of root.querySelectorAll<HTMLElement>(
-    "[data-cap='permission-matrix']:not([data-cap-ready])",
-  )) {
-    matrix.dataset.capReady = "";
+  return enhanceEach(root, "permission-matrix", (matrix) => {
     const checked = matrix.querySelector<HTMLInputElement>(
       ".cap-perms-bar input[type='radio']:checked",
     );
@@ -77,10 +75,8 @@ export function enhance(root: ParentNode = document): () => void {
       showView(matrix, input.value);
     };
     matrix.addEventListener("change", onChange);
-    undo.push(() => {
+    return () => {
       matrix.removeEventListener("change", onChange);
-      delete matrix.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }

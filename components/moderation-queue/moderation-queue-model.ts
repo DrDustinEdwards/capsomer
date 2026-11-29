@@ -1,5 +1,6 @@
 // The moderation queue's data, its pure helpers and the markup builders (moderation-queue.ts).
 
+import { h } from "../hooks/hooks.ts";
 import { statusEl as toneStatusEl, type GlyphName, type Tone } from "../status/status.ts";
 
 // A mention's state in the contract's words (site-api MentionStatus). Only pending, approved and rejected can be decided.
@@ -211,22 +212,6 @@ export const EMPTY_TITLE: Record<ModView, string> = {
   rejected: "Nothing rejected",
   all: "No mentions yet",
 };
-
-type Attrs = Record<string, string | boolean | undefined>;
-
-export function h<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  attrs: Attrs = {},
-  ...kids: Array<Node | string>
-): HTMLElementTagNameMap[K] {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v === undefined || v === false) continue;
-    el.setAttribute(k, v === true ? "" : v);
-  }
-  el.append(...kids);
-  return el;
-}
 
 export function statusEl(state: ModState): HTMLElement {
   const s = statusOf(state);

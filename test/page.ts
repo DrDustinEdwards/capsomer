@@ -1,8 +1,6 @@
 // The page helpers: each runs one function inside the page through `evaluate`, so they need no
 // test runner and take a Playwright or a Puppeteer page alike (capsomer/testing/page). A site whose
 // browser checks run on Puppeteer imports these; capsomer/testing re-exports them beside the
-// Playwright helpers.
-
 /** A browser page that runs a function inside it: Playwright's Page or Puppeteer's. */
 export interface PageLike {
   evaluate(...args: never[]): Promise<unknown>;

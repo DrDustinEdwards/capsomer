@@ -3,6 +3,7 @@
 // destructive one previews every item in the confirm dialog, focus on Cancel. The React wrapper
 // calls the same functions.
 
+import { part } from "../hooks/hooks.ts";
 import { confirm } from "../confirm-dialog/confirm-dialog.ts";
 import { fail, say } from "../message/message.ts";
 import { statusEl } from "../status/status.ts";
@@ -160,9 +161,6 @@ export function setAllInView(list: ParentNode, on: boolean): void {
     fire(box);
   }
 }
-
-const part = <T extends HTMLElement = HTMLElement>(bar: HTMLElement, name: string) =>
-  bar.querySelector<T>(`[data-cap-part='${name}']`);
 
 // True while the bar lists outcomes: it stays in view with nothing selected so they can be read.
 function hasOutcomes(bar: HTMLElement): boolean {

@@ -4,7 +4,7 @@
 import { answerDelta } from "@dustinedwards/site-runtime/ai-ask";
 import { isSameOriginPath } from "@dustinedwards/site-runtime/url";
 
-import { uid } from "../hooks/hooks.ts";
+import { h, uid } from "../hooks/hooks.ts";
 import { jsonData, readSse, type SseEvent } from "../sse/sse.ts";
 
 export interface AskSource {
@@ -64,17 +64,6 @@ export interface AskHandle {
 
 const defaultRead = (e: SseEvent): AskRead => ({ delta: answerDelta(jsonData(e)) });
 
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className?: string,
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text) node.textContent = text;
-  return node;
-}
-
 export function ask(container: HTMLElement, options: AskOptions): AskHandle {
   const w = { ...ASK_WORDS, ...options.words };
   const read = options.read ?? defaultRead;
@@ -85,30 +74,33 @@ export function ask(container: HTMLElement, options: AskOptions): AskHandle {
   container.replaceChildren();
   container.hidden = false;
 
-  const panel = el("div", "cap-ask");
+  const panel = h("div", { class: "cap-ask" });
   panel.setAttribute("role", "region");
   panel.setAttribute("aria-label", w.label);
   // Focusable but not a Tab stop, so focus has somewhere to go when a trigger hides itself.
   panel.tabIndex = -1;
-  const header = el("div", "cap-ask-header");
-  header.append(el("span", "cap-ask-badge", w.badge), el("span", "cap-ask-note", w.note));
-  const status = el("p", "cap-ask-status", w.working);
+  const header = h("div", { class: "cap-ask-header" });
+  header.append(
+    h("span", { class: "cap-ask-badge" }, w.badge),
+    h("span", { class: "cap-ask-note" }, w.note),
+  );
+  const status = h("p", { class: "cap-ask-status" }, w.working);
   // Not live: rewritten on every token it would be read over and over. The announcer speaks once with the whole answer or failure.
-  const body = el("p", "cap-ask-body");
+  const body = h("p", { class: "cap-ask-body" });
   body.setAttribute("aria-busy", "true");
-  const cutNote = el("p", "cap-ask-cut", w.cut);
+  const cutNote = h("p", { class: "cap-ask-cut" }, w.cut);
   cutNote.hidden = true;
   // A list named by its heading: a heading inside the list would be read as one more source.
-  const sources = el("div", "cap-ask-sources");
+  const sources = h("div", { class: "cap-ask-sources" });
   sources.hidden = true;
-  const sourcesHeading = el("p", "cap-ask-sources-heading", w.sources);
+  const sourcesHeading = h("p", { class: "cap-ask-sources-heading" }, w.sources);
   sourcesHeading.id = uid("cap-ask-sources");
-  const sourceList = el("ol");
+  const sourceList = h("ol");
   sourceList.setAttribute("aria-labelledby", sourcesHeading.id);
   sources.append(sourcesHeading, sourceList);
-  const followUp = el("p", "cap-ask-followup");
+  const followUp = h("p", { class: "cap-ask-followup" });
   followUp.hidden = true;
-  const announcer = el("p", "cap-sr-only");
+  const announcer = h("p", { class: "cap-sr-only" });
   announcer.setAttribute("aria-live", "polite");
   panel.append(header, status, body, cutNote, sources, followUp, announcer);
   container.append(panel);
@@ -122,12 +114,12 @@ export function ask(container: HTMLElement, options: AskOptions): AskHandle {
     for (const s of list) {
       if (!allow(s.url) || seen.has(s.url)) continue;
       seen.add(s.url);
-      const li = el("li");
-      const a = el("a");
+      const li = h("li");
+      const a = h("a");
       a.href = s.url;
       a.textContent = s.title;
       li.append(a);
-      if (s.kind) li.append(el("span", "cap-ask-source-kind", ` ${s.kind}`));
+      if (s.kind) li.append(h("span", { class: "cap-ask-source-kind" }, ` ${s.kind}`));
       items.push(li);
     }
     sourceList.replaceChildren(...items);
@@ -146,7 +138,7 @@ export function ask(container: HTMLElement, options: AskOptions): AskHandle {
     body.textContent = parts.answer;
     // Rebuilt only when it changed, so the link is not replaced under a reader.
     if (parts.followUp && options.followUpHref && parts.followUp !== followUp.textContent) {
-      const link = el("a", undefined, parts.followUp);
+      const link = h("a", {}, parts.followUp);
       link.href = options.followUpHref(parts.followUp);
       followUp.replaceChildren(link);
       followUp.hidden = false;

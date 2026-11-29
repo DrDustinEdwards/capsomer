@@ -1,6 +1,6 @@
 // The admin shell's behavior: collapse the menu (remembered), attach each control's name tip, and
 // jump between apps with G and 1 to 9. The header's behavior is the site header's, attached by enhance().
-import { readStored, reducedMotion, writeStored } from "../hooks/hooks.ts";
+import { enhanceEach, readStored, reducedMotion, writeStored } from "../hooks/hooks.ts";
 import { DEFAULT_PREF } from "../shell/shell.ts";
 import { isTyping, singleKeysOff } from "../shortcuts/shortcuts.ts";
 import { enhance as enhanceHeader } from "../site-header/site-header.ts";
@@ -129,11 +129,7 @@ export function currentEntryId(
 export const ACCESS_LOGOUT = "/cdn-cgi/access/logout";
 
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const shell of root.querySelectorAll<HTMLElement>(
-    "[data-cap='admin-shell']:not([data-cap-ready])",
-  )) {
-    shell.dataset.capReady = "";
+  return enhanceEach(root, "admin-shell", (shell) => {
     const pref = readStored(shell.dataset.capPref ?? ADMIN_PREF);
     if (pref) setMenu(shell, pref === "collapsed", false);
 
@@ -177,13 +173,11 @@ export function enhance(root: ParentNode = document): () => void {
     };
     shell.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
-    undo.push(() => {
+    return () => {
       shell.removeEventListener("click", onClick);
       detachTips.forEach((f) => f());
       document.removeEventListener("keydown", onKey);
       detachHeader();
-      delete shell.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }

@@ -1,7 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
   eachTheme,
-  enforceTrustedTypes,
+  TRUSTED_TYPES,
+  enforceCsp,
   expectNoAxeViolations,
   visitStates,
 } from "../../test/helpers.ts";
@@ -32,7 +33,7 @@ test("behavior: a server-rendered block hydrates under enforced Trusted Types, w
   page,
 }) => {
   // The site's staged policy, enforced: innerHTML takes TrustedHTML only, and only the capsomer policy may make it.
-  const violations = await enforceTrustedTypes(page, "json-ld");
+  const violations = await enforceCsp(page, "json-ld", TRUSTED_TYPES);
   await visitStates(page, "json-ld", "light");
   const { node, errors } = await rendered(page);
   expect(await parsed(page, "node")).toEqual(node.value);

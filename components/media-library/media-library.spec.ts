@@ -155,23 +155,24 @@ test("behavior: a sort runs its own way unless told, a display change keeps the 
   ]);
 });
 
+const rec = (key: string, over: object = {}) => ({
+  key,
+  name: key,
+  url: `/m/${key}`,
+  kind: "image" as const,
+  type: "image/png",
+  bytes: 1,
+  alt: "",
+  altState: "missing" as const,
+  title: "",
+  caption: "",
+  tags: [],
+  used: [],
+  state: "ready" as const,
+  ...over,
+});
+
 test("behavior: the count, the empty state, the upload rules and the picker's files", () => {
-  const rec = (key: string, over: object = {}) => ({
-    key,
-    name: key,
-    url: `/m/${key}`,
-    kind: "image" as const,
-    type: "image/png",
-    bytes: 1,
-    alt: "",
-    altState: "missing" as const,
-    title: "",
-    caption: "",
-    tags: [],
-    used: [],
-    state: "ready" as const,
-    ...over,
-  });
   const rows = [
     rec("a"),
     rec("b", { kind: "document", type: "application/pdf" }),
@@ -204,29 +205,14 @@ test("behavior: the count, the empty state, the upload rules and the picker's fi
 });
 
 test("behavior: others' changes replace a tile, leave the view they no longer match, and are counted when not on the page; an upload's outcome links the file", () => {
-  const rec = (key: string, over: object = {}) => ({
-    key,
-    name: key,
-    url: `/m/${key}`,
-    kind: "image" as const,
-    type: "image/png",
-    bytes: 1,
-    alt: "",
-    altState: "missing" as const,
-    title: "",
-    caption: "",
-    tags: ["river"],
-    used: [],
-    state: "ready" as const,
-    ...over,
-  });
-  const rows = [rec("a"), rec("b"), rec("c")];
+  const river = (key: string, over: object = {}) => rec(key, { tags: ["river"], ...over });
+  const rows = [river("a"), river("b"), river("c")];
   const changed = new Map([
-    ["a", rec("a", { alt: "Now described", version: "v9" })],
-    ["b", rec("b", { state: "binned" as const })],
+    ["a", river("a", { alt: "Now described", version: "v9" })],
+    ["b", river("b", { state: "binned" as const })],
     ["c", null],
-    ["d", rec("d")],
-    ["e", rec("e", { tags: [] })],
+    ["d", river("d")],
+    ["e", river("e", { tags: [] })],
   ]);
   const out = applyChanges(rows, changed, { tag: "river" });
   expect(out.rows.map((r) => [r.key, r.alt])).toEqual([["a", "Now described"]]);

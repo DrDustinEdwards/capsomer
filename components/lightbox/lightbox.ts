@@ -4,7 +4,7 @@
 // The click is delegated, so pictures added later work with no second call. The modal <dialog> is
 // built here and removed on close; the grow is a same-document View Transition, skipped under
 // reduced motion and where the API is missing.
-import { reducedMotion } from "../hooks/hooks.ts";
+import { enhanceEach, reducedMotion } from "../hooks/hooks.ts";
 import { closeDialog, openDialog, wireDialog } from "../dialog/dialog.ts";
 
 const GROW_NAME = "cap-lightbox-figure";
@@ -140,11 +140,7 @@ function open(target: HTMLElement, root: HTMLElement): boolean {
 }
 
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const el of root.querySelectorAll<HTMLElement>(
-    "[data-cap='lightbox']:not([data-cap-ready])",
-  )) {
-    el.dataset.capReady = "";
+  return enhanceEach(root, "lightbox", (el) => {
     // A diagram image has no link: make it a button to the keyboard and assistive technology too.
     const diagrams = [...el.querySelectorAll<HTMLImageElement>("img.diagram-image")];
     for (const image of diagrams) {
@@ -166,7 +162,7 @@ export function enhance(root: ParentNode = document): () => void {
     };
     el.addEventListener("click", onClick);
     el.addEventListener("keydown", onKey);
-    undo.push(() => {
+    return () => {
       el.removeEventListener("click", onClick);
       el.removeEventListener("keydown", onKey);
       for (const image of diagrams) {
@@ -174,8 +170,6 @@ export function enhance(root: ParentNode = document): () => void {
         image.removeAttribute("role");
         image.removeAttribute("aria-label");
       }
-      delete el.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }

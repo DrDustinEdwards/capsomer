@@ -1,5 +1,6 @@
 // The publish gate's rows as the DOM shows them: read a row's data, draw a check's row and a destination's
 // buttons (publish-gate.ts decides when).
+import { h } from "../hooks/hooks.ts";
 import { statusEl } from "../status/status.ts";
 import {
   type GateCheck,
@@ -8,20 +9,6 @@ import {
   WORD,
   checkState,
 } from "./publish-gate-model.ts";
-
-export const part = <T extends HTMLElement = HTMLElement>(el: ParentNode, name: string) =>
-  el.querySelector<T>(`[data-cap-part='${name}']`);
-
-export function h<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className?: string,
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  if (className) e.className = className;
-  if (text !== undefined) e.textContent = text;
-  return e;
-}
 
 export const TONE: Record<GateState, "crit" | "info" | "ok"> = {
   blocked: "crit",
@@ -76,19 +63,16 @@ export function renderCheck(li: HTMLElement, sites: HTMLElement[]): void {
   const title = li.querySelector<HTMLElement>(".cap-row-title");
   if (title) {
     if (c.href) {
-      const a = h("a", undefined, words);
+      const a = h("a", {}, words);
       a.href = c.href;
       a.setAttribute("aria-describedby", `${li.id}-s ${li.id}-d`);
       title.replaceChildren(a);
-    } else
-      title.replaceChildren(
-        Object.assign(h("span", "cap-gate-title-text"), { textContent: words }),
-      );
+    } else title.replaceChildren(h("span", { class: "cap-gate-title-text" }, words));
   }
   const detail = li.querySelector<HTMLElement>(".cap-row-detail");
   if (detail) {
-    detail.replaceChildren(h("span", "cap-check-name", c.name));
-    if (!c.ok && c.fix) detail.append(". ", h("span", "cap-check-fix", `Fix: ${c.fix}`));
+    detail.replaceChildren(h("span", { class: "cap-check-name" }, c.name));
+    if (!c.ok && c.fix) detail.append(". ", h("span", { class: "cap-check-fix" }, `Fix: ${c.fix}`));
   }
   const meta = li.querySelector<HTMLElement>(".cap-row-meta");
   if (meta) {
@@ -115,14 +99,14 @@ export function renderActions(
       const view = box.querySelector<HTMLAnchorElement>("a[data-cap-part='view']");
       const un = box.querySelector<HTMLButtonElement>("button[data-cap-part='unpublish']");
       if (!view || !un || box.querySelector("[data-cap-part='publish']")) {
-        const a = h("a", "cap-btn");
+        const a = h("a", { class: "cap-btn" });
         a.dataset.capPart = "view";
         if (size) a.dataset.size = size;
         a.href = site.published?.url ?? "#";
         a.textContent = "View";
         // With several destinations the name says which one; the visible word starts it.
         if (suffix) a.setAttribute("aria-label", `View live page${suffix}`);
-        const b = h("button", "cap-btn");
+        const b = h("button", { class: "cap-btn" });
         b.type = "button";
         b.dataset.capPart = "unpublish";
         if (size) b.dataset.size = size;
@@ -136,7 +120,7 @@ export function renderActions(
     }
     let b = box.querySelector<HTMLButtonElement>("button[data-cap-part='publish']");
     if (!b) {
-      b = h("button", "cap-btn");
+      b = h("button", { class: "cap-btn" });
       b.type = "submit";
       b.name = "intent";
       b.value = "publish";

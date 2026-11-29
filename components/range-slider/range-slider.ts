@@ -3,6 +3,8 @@
 // track between them, writes the span into the output, and fires `cap:range-commit` a quarter
 // second after a handle stops, so a list filters once, not on every pixel.
 
+import { enhanceEach } from "../hooks/hooks.ts";
+
 export const COMMIT_DELAY_MS = 250;
 export const COMMIT_EVENT = "cap:range-commit";
 
@@ -77,12 +79,9 @@ export function paint(root: HTMLElement): void {
 }
 
 export function enhance(root: ParentNode = document): () => void {
-  const off: Array<() => void> = [];
-  for (const el of root.querySelectorAll<HTMLElement>(
-    '[data-cap="range-slider"]:not([data-cap-ready])',
-  )) {
+  return enhanceEach(root, "range-slider", (el) => {
     const { low, high } = parts(el);
-    if (!low || !high) continue;
+    if (!low || !high) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const bounds = () => ({
       min: Number(low.min),
@@ -126,15 +125,12 @@ export function enhance(root: ParentNode = document): () => void {
     low.addEventListener("input", input);
     high.addEventListener("input", input);
     track?.addEventListener("pointerdown", press);
-    el.dataset.capReady = "";
     paint(el);
-    off.push(() => {
+    return () => {
       clearTimeout(timer);
       low.removeEventListener("input", input);
       high.removeEventListener("input", input);
       track?.removeEventListener("pointerdown", press);
-      delete el.dataset.capReady;
-    });
-  }
-  return () => off.forEach((f) => f());
+    };
+  });
 }

@@ -1,3 +1,4 @@
+import { oneLine } from "../hooks/hooks.ts";
 import { plural, wordCount } from "@drdustinedwards/site-helpers/text";
 import { dayKey } from "@dustinedwards/site-runtime/time";
 import { formatDate, parse } from "../time/time.ts";
@@ -235,11 +236,7 @@ const VERBS: Record<string, string> = {
 export function messageSummary(message: string, path?: string): string {
   let m = message.split("\n")[0] ?? "";
   if (path) m = m.split(path).join(" ");
-  m = m
-    .replace(UUID, " ")
-    .replace(/[[(]\s*[\])]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  m = oneLine(m.replace(UUID, " ").replace(/[[(]\s*[\])]/g, " "));
   return VERBS[m.toLowerCase()] ?? (m || "Saved");
 }
 

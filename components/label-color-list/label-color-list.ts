@@ -1,5 +1,7 @@
 // The label color list's pure logic: an ordered list of labels, each with one of the eight series colors. A value the list does not carry is shown as written, never refused.
 
+import { oneLine } from "../hooks/hooks.ts";
+
 export type ColorLabel = { label: string; color: number };
 
 export const COLOR_NAMES = [
@@ -42,7 +44,7 @@ export function cleanLabels(
   const labels: ColorLabel[] = [];
   const seen = new Set<string>();
   for (const row of rows) {
-    const label = row.label.trim().replace(/\s+/g, " ");
+    const label = oneLine(row.label);
     if (!label) continue;
     if (label.length > maxLength)
       return {

@@ -1,10 +1,10 @@
 // The formatted editor's three panels (rich-editor.react.tsx): the image description step, the link
 // palette and the block menu.
+import { rovingIndex } from "../hooks/hooks.ts";
 import { plural } from "@drdustinedwards/site-helpers/text";
 import type { Editor } from "@tiptap/core";
 import type { LinkTarget, Scaffold } from "../markdown-editor/markdown-editor.ts";
 import { isImeEnter } from "../shortcuts/shortcuts.ts";
-import { rovingIndex } from "../toolbar/toolbar.ts";
 import type { Palette, Upload } from "./rich-editor-types.ts";
 
 export function ImageStep(props: {

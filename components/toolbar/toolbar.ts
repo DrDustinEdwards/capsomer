@@ -2,22 +2,7 @@
 // controls (swapped right to left; Up and Down in a vertical bar), Home and End go to the ends, and
 // the ends wrap. The control last focused keeps the stop.
 
-export function rovingIndex(
-  key: string,
-  at: number,
-  count: number,
-  axis: "horizontal" | "vertical" = "horizontal",
-  rtl = false,
-): number | null {
-  if (count <= 0) return null;
-  const next = axis === "vertical" ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
-  const prev = axis === "vertical" ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
-  if (key === next) return (at + 1) % count;
-  if (key === prev) return (at - 1 + count) % count;
-  if (key === "Home") return 0;
-  if (key === "End") return count - 1;
-  return null;
-}
+import { enhanceEach, rovingIndex } from "../hooks/hooks.ts";
 
 // The controls a bar's arrows move between. A text field keeps its own arrows, so it does not belong in a toolbar.
 const TOOLBAR_ITEMS = ":is(button, a[href]):not(:disabled, [hidden])";
@@ -108,16 +93,7 @@ export function attachToolbar(
 }
 
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const bar of root.querySelectorAll<HTMLElement>(
-    "[data-cap='toolbar']:not([data-cap-ready])",
-  )) {
-    bar.dataset.capReady = "";
-    const detach = attachToolbar(bar);
-    undo.push(() => {
-      detach();
-      delete bar.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+  return enhanceEach(root, "toolbar", (bar) => {
+    return attachToolbar(bar);
+  });
 }

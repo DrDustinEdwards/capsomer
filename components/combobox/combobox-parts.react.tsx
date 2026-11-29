@@ -1,3 +1,4 @@
+import { oneLine } from "../hooks/hooks.ts";
 import { Combobox as Base } from "@base-ui/react/combobox";
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Spinner } from "../skeleton/skeleton.react.tsx";
@@ -10,8 +11,6 @@ export interface Group {
 
 // A made value's id in the list, before it becomes a value: the prefix plus its text.
 export const MAKE = "\u0001make:";
-export const tidy = (text: string) => text.trim().replace(/\s+/g, " ");
-
 const Check = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
     <path
@@ -185,7 +184,7 @@ export function useOptionSearch(
       if (!search) return;
       clearTimeout(timer.current);
       request.current?.abort();
-      const q = tidy(query);
+      const q = oneLine(query);
       if (q.length < min) {
         setFound(NOTHING);
         return;

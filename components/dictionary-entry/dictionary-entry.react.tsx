@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { listenLabel, wireListen } from "./dictionary-entry.ts";
+import { wireClip } from "../player/player.ts";
+import { listenLabel } from "./dictionary-entry.ts";
 
 export type EtymologyPart = string | [lang: string, word: string];
 
@@ -47,14 +48,14 @@ export function SpeakerIcon() {
   );
 }
 
-// The speaker pair: the link on the server and with script off; once mounted, wireListen (the
+// The speaker pair: the link on the server and with script off; once mounted, wireClip (the
 // behavior module's) swaps in the button and plays the clip, and brings the link back if it cannot
 // load or play. The DOM it changes (hidden, aria-pressed) is not React state, so React leaves it.
 function Listen({ src, label }: { src: string; label: string }) {
   const link = useRef<HTMLAnchorElement>(null);
   const speaker = useRef<HTMLButtonElement>(null);
   useEffect(
-    () => (speaker.current && link.current ? wireListen(speaker.current, link.current) : undefined),
+    () => (speaker.current && link.current ? wireClip(speaker.current, link.current) : undefined),
     [src],
   );
   return (
@@ -85,7 +86,7 @@ function Listen({ src, label }: { src: string; label: string }) {
 }
 
 // The HTML contract in dictionary-entry.md. A React page needs no enhance() call: each speaker
-// wires itself with wireListen. Once hydrated the section carries data-cap-ready, set in an effect, so a later
+// wires itself with wireClip. Once hydrated the section carries data-cap-ready, set in an effect, so a later
 // enhance() call skips it; server HTML that is never hydrated (an islands page) has none, so
 // enhance() wires its speaker.
 export function DictionaryEntry(props: DictionaryEntryProps) {

@@ -1,4 +1,6 @@
 // One edit to the document, in the document's own positions (every change refers to the text as it was before any of them), and where the cursor goes after.
+
+import { oneLine } from "../hooks/hooks.ts";
 export interface Edit {
   changes: Array<{ from: number; to?: number; insert: string }>;
   anchor: number;
@@ -196,9 +198,6 @@ export function linkEdit(
 
 // The markdown for an image when the app does not say. An empty alt is a decorative pick: Prelum reads ![""](x) as decorative and refuses ![](x) as missing.
 export function defaultImageMarkdown({ url, alt }: { url: string; alt: string }): string {
-  const text = alt
-    .replace(/[[\]\n]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  const text = oneLine(alt.replace(/[[\]]/g, " "));
   return `![${text || '""'}](${url})`;
 }

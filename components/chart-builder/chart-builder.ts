@@ -1,6 +1,7 @@
 // Chart builder's pure core: the CSV's columns, default column choice, file check and the inserted block. `chartDirective`
 // writes Prelum's `:::chart{...}` syntax; a site with another syntax passes its own writer. No DOM.
 
+import { oneLine } from "../hooks/hooks.ts";
 import { csvColumns } from "@drdustinedwards/site-helpers/source";
 import { escapeHtml } from "@dustinedwards/site-runtime/html";
 
@@ -57,7 +58,7 @@ export function chartReady(f: Pick<ChartFields, "x" | "y" | "csv">): boolean {
 export const MAX_CSV_BYTES = 200 * 1024;
 
 // A directive attribute is double-quoted on one line; a quote or ampersand is written as a character reference.
-const attr = (value: string) => escapeHtml(value.replace(/\s+/g, " ").trim());
+const attr = (value: string) => escapeHtml(oneLine(value));
 
 // The alt is always written, so a blank one is flagged by Prelum's required-alt rule rather than silently missing.
 export function chartDirective(f: ChartFields): string {

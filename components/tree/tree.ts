@@ -16,7 +16,7 @@ import {
   visibleRows,
   zoneAt,
 } from "./tree-model.ts";
-import { uid } from "../hooks/hooks.ts";
+import { oneLine, uid } from "../hooks/hooks.ts";
 import { iconChevronRight, iconSvg } from "../icons/icons.ts";
 
 export {
@@ -84,9 +84,7 @@ const itemsIn = (ul: Element) =>
     li.querySelector(":scope > .cap-tree-row"),
   );
 const rowLabel = (row: HTMLElement) =>
-  (row.querySelector(".cap-tree-label")?.textContent ?? row.textContent ?? "")
-    .trim()
-    .replace(/\s+/g, " ");
+  oneLine(row.querySelector(".cap-tree-label")?.textContent ?? row.textContent ?? "");
 
 export function createTree(el: HTMLElement): Tree {
   const selection: TreeSelection = (el.dataset.selection as TreeSelection | undefined) ?? "single";

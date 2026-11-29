@@ -1,8 +1,8 @@
 // The markdown editor's toolbar: the formatting tools, the block scaffolds after them, and the
 // commands the keyboard shortcuts share with the buttons.
-import { clamp } from "../hooks/hooks.ts";
+import { clamp, h } from "../hooks/hooks.ts";
 import { attachToolbar } from "../toolbar/toolbar.ts";
-import { GLYPH, type EditorContext, el, icon } from "./markdown-editor-dom.ts";
+import { GLYPH, type EditorContext, icon } from "./markdown-editor-dom.ts";
 import { type Scaffold, footnoteEdit, headingEdit, wrapEdit } from "./markdown-editor-edits.ts";
 
 interface Tool {
@@ -113,8 +113,8 @@ export function createToolbar(
     const nodes: Node[] = [];
     all.forEach((t, i) => {
       if (i === main.length && blocks.length > 0)
-        nodes.push(el("span", { class: "cap-md-sep", "aria-hidden": "true" }));
-      const b = el("button", {
+        nodes.push(h("span", { class: "cap-md-sep", "aria-hidden": "true" }));
+      const b = h("button", {
         type: "button",
         class: "cap-md-tool",
         "aria-label": t.label,
@@ -126,7 +126,7 @@ export function createToolbar(
       b.append(
         t.paths.length > 0
           ? icon(t.paths)
-          : el("span", { class: "cap-md-tool-glyph", "aria-hidden": "true" }, t.glyph ?? ""),
+          : h("span", { class: "cap-md-tool-glyph", "aria-hidden": "true" }, t.glyph ?? ""),
       );
       b.addEventListener("click", () => t.run());
       nodes.push(b);

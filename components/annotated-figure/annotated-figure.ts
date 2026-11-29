@@ -1,7 +1,7 @@
 // The annotated figure: a drawing with numbered callouts on leader lines and a key pairing each number with
 // its name. A callout and its key entry light together; a tap pins one. Leaders can draw in once in view.
 
-import { reducedMotion } from "../hooks/hooks.ts";
+import { enhanceEach, reducedMotion } from "../hooks/hooks.ts";
 
 export type Point = [x: number, y: number];
 export type Segment = [x1: number, y1: number, x2: number, y2: number];
@@ -169,16 +169,7 @@ export function attach(figure: HTMLElement): () => void {
 // The root is Element | Document | DocumentFragment, not ParentNode: under @cloudflare/workers-types
 // an HTMLFormElement does not type as a ParentNode, so a site could not pass its form.
 export function enhance(root: Element | Document | DocumentFragment = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const figure of root.querySelectorAll<HTMLElement>(
-    "[data-cap='annotated-figure']:not([data-cap-ready])",
-  )) {
-    figure.dataset.capReady = "";
-    const off = attach(figure);
-    undo.push(() => {
-      off();
-      delete figure.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+  return enhanceEach(root, "annotated-figure", (figure) => {
+    return attach(figure);
+  });
 }

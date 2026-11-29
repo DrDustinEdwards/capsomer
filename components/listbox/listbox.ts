@@ -47,8 +47,6 @@ export type {
   Selection,
 } from "./listbox-types.ts";
 
-// The controller.
-
 const isDisabled = (o: HTMLElement) =>
   o.getAttribute("aria-disabled") === "true" || o.hasAttribute("data-disabled");
 

@@ -1,30 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
   eachTheme,
+  enforceCsp,
   expectContrast,
   expectNoAxeViolations,
   visitStates,
 } from "../../test/helpers.ts";
-
-// Serves the states page with style-src 'self' (no inline styles), as the apps do, and
-// records every violation. See the doc page: Base UI's style props reach the DOM through
-// the CSSOM on the client, which CSP allows.
-async function strictStyles(page: Page): Promise<void> {
-  await page.route(/states\.html/, async (route) => {
-    const response = await route.fetch();
-    await route.fulfill({
-      response,
-      headers: { ...response.headers(), "content-security-policy": "style-src 'self'" },
-    });
-  });
-  await page.addInitScript(() => {
-    const w = window as unknown as { __csp: string[] };
-    w.__csp = [];
-    document.addEventListener("securitypolicyviolation", (e) =>
-      w.__csp.push(`${e.violatedDirective}: ${e.sample || e.blockedURI}`),
-    );
-  });
-}
 
 const trigger = (page: Page) => page.getByRole("button", { name: "Actions for example.org" });
 const chosen = (page: Page) => page.locator("[data-chosen]").first();
@@ -307,13 +288,12 @@ eachTheme((theme) => {
   });
 
   test("behavior: works under style-src 'self' with no violation", async ({ page }) => {
-    await strictStyles(page);
+    const violations = await enforceCsp(page, "menu", "style-src 'self'");
     await visitStates(page, "menu", theme);
     await trigger(page).focus();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("menu")).toBeVisible();
     await expect(page.locator(".cap-menu-positioner")).toHaveCSS("position", "absolute");
-    const violations = await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
     expect(violations).toEqual([]);
   });
   test("accessibility: the form menu, open, has no axe violations", async ({ page }) => {

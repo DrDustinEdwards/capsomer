@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { eachTheme, expectNoAxeViolations, visitStates } from "../../test/helpers.ts";
+import { eachTheme, enforceCsp, expectNoAxeViolations, visitStates } from "../../test/helpers.ts";
 
 const opening = `## Release notes
 
@@ -11,21 +11,6 @@ The **spring update** moves the checks to the edge, so one _slow_ network no lon
 
 const surface = (page: Page) => page.getByRole("textbox", { name: "Body, formatted" });
 const markdown = (page: Page) => page.locator("#rich-md");
-
-/** The states page under an enforced Trusted Types policy, as a site sends it once staged. */
-async function enforceTrustedTypes(page: Page) {
-  await page.route("**/components/rich-editor/states.html*", async (route) => {
-    const response = await route.fetch();
-    await route.fulfill({
-      response,
-      headers: {
-        ...response.headers(),
-        "content-security-policy":
-          "require-trusted-types-for 'script'; trusted-types default capsomer enarratio turnstile",
-      },
-    });
-  });
-}
 
 eachTheme((theme) => {
   test("accessibility: no axe violations", async ({ page }) => {
@@ -71,11 +56,11 @@ eachTheme((theme) => {
   });
 
   test("behavior: pasted HTML arrives formatted under enforced Trusted Types", async ({ page }) => {
-    await enforceTrustedTypes(page);
-    const violations: string[] = [];
-    page.on("console", (m) => {
-      if (/Trusted Type|TrustedHTML/i.test(m.text())) violations.push(m.text());
-    });
+    const violations = await enforceCsp(
+      page,
+      "rich-editor",
+      "require-trusted-types-for 'script'; trusted-types default capsomer enarratio turnstile",
+    );
     await visitStates(page, "rich-editor", theme);
     await surface(page).getByText("A quiet hour is the default").click();
     await page.keyboard.press("End");

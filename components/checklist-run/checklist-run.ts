@@ -3,7 +3,7 @@
 // computed: a new scale is fetched as that page and every [data-run-swap] region swapped in; if the fetch fails the browser navigates.
 
 import { confirm } from "../confirm-dialog/confirm-dialog.ts";
-import { readStored, uid, writeStored } from "../hooks/hooks.ts";
+import { h, readStored, uid, writeStored } from "../hooks/hooks.ts";
 import { copyChildren, inertDocument } from "../trusted-html/trusted-html.ts";
 import {
   finishRun,
@@ -20,7 +20,7 @@ import {
   type StepInfo,
 } from "./checklist-run-model.ts";
 import { reducedMotion } from "../hooks/hooks.ts";
-import { beeper, button, el, screenLock } from "./checklist-run-dom.ts";
+import { beeper, button, screenLock } from "./checklist-run-dom.ts";
 import {
   applyView,
   buildTools,
@@ -120,27 +120,27 @@ export function start(root: HTMLElement, options: RunOptions = {}): () => void {
     end();
   }
 
-  const live = el("div", { class: "cap-sr-only", role: "status", "aria-live": "polite" });
-  const alertRegion = el("div", { class: "cap-sr-only", role: "alert" });
-  const bar = el("section", { class: "cap-run-bar", "aria-label": "Run", hidden: "" });
+  const live = h("div", { class: "cap-sr-only", role: "status", "aria-live": "polite" });
+  const alertRegion = h("div", { class: "cap-sr-only", role: "alert" });
+  const bar = h("section", { class: "cap-run-bar", "aria-label": "Run", hidden: "" });
   const sound = beeper();
   const awake = screenLock(() =>
     bar.append(
-      el(
+      h(
         "p",
         { class: "cap-run-warning", role: "note" },
         "This browser would not keep the screen on; it may sleep between steps.",
       ),
     ),
   );
-  const startButton = el(
+  const startButton = h(
     "button",
     { type: "button", class: "cap-btn cap-run-start", "data-variant": "primary" },
     `Run this ${o.noun}`,
   );
   const summaryHeadingId = uid("cap-run-summary-h");
   const summaryNoteId = uid("cap-run-summary-note");
-  const summary = el("section", {
+  const summary = h("section", {
     class: "cap-run-summary",
     "aria-labelledby": summaryHeadingId,
     hidden: "",
@@ -175,7 +175,7 @@ export function start(root: HTMLElement, options: RunOptions = {}): () => void {
       if (!before) prev.disabled = true;
       if (!after) next.disabled = true;
       bar.replaceChildren(
-        el(
+        h(
           "p",
           { class: "cap-run-progress" },
           `Step ${shown?.dataset.step ?? ""}, ${stepKeys.indexOf(shownKey ?? "") + 1} of ${total}; ${done} done`,
@@ -189,18 +189,18 @@ export function start(root: HTMLElement, options: RunOptions = {}): () => void {
       );
     } else {
       bar.replaceChildren(
-        el("p", { class: "cap-run-progress" }, `${done} of ${total} steps done`),
+        h("p", { class: "cap-run-progress" }, `${done} of ${total} steps done`),
         roll(host, stepItems, current),
         current
           ? button(`Go to step ${current.dataset.step}`, "primary", "go", () => focusStep(current))
-          : el("span", { class: "cap-run-all" }, "Every step is done."),
+          : h("span", { class: "cap-run-all" }, "Every step is done."),
         toggle,
         finishButton,
         stopButton,
       );
     }
     applyView(root, host, stepItems, stepKeys, checklist.title, oneAtATime, shownKey);
-    if (storageNote) bar.append(el("p", { class: "cap-run-warning", role: "note" }, storageNote));
+    if (storageNote) bar.append(h("p", { class: "cap-run-warning", role: "note" }, storageNote));
     for (const li of stepItems) {
       if (li === current) li.setAttribute("aria-current", "step");
       else li.removeAttribute("aria-current");
@@ -427,7 +427,7 @@ export function start(root: HTMLElement, options: RunOptions = {}): () => void {
     const { done, total } = runProgress(existing, stepKeys);
     startButton.textContent = `Resume your run (${done} of ${total} done)`;
   } else if (storageNote) {
-    startNote = el("span", { class: "cap-run-warning", role: "note" }, storageNote);
+    startNote = h("span", { class: "cap-run-warning", role: "note" }, storageNote);
     startButton.after(startNote);
   }
 

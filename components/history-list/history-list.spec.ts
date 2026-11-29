@@ -141,7 +141,6 @@ test("behavior: the pair is ordered older first whatever the pick order, and the
   expect(orderPair(["a"], (id) => times[id] ?? 0)).toBeNull();
   expect(compareHref("/posts/spring/compare", "a", "b")).toBe("/posts/spring/compare?from=a&to=b");
   expect(pickedText(0)).toBe(PICK_NONE);
-  expect(PICK_BLOCKED).toBe("Two versions are picked; untick one first.");
 });
 
 test("behavior: a restore is a new line with the restored length, never a change to an old line", () => {

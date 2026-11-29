@@ -1,5 +1,6 @@
 // Draft compare's diff: by sentence, then by word, and the counts (draft-compare.ts).
 
+import { oneLine } from "../hooks/hooks.ts";
 import { plural, wordCount } from "@drdustinedwards/site-helpers/text";
 
 export type Op = "same" | "ins" | "del";
@@ -251,8 +252,6 @@ export type Entry =
   | { op: "del"; a: Sentence; b?: undefined }
   | { op: "ins"; b: Sentence; a?: undefined };
 
-const squash = (s: string) => s.replace(/\s+/g, " ").trim();
-
 function similarity(a: string, b: string): number {
   const ka = tokenize(a).map((t) => t.text);
   const kb = tokenize(b).map((t) => t.text);
@@ -341,8 +340,8 @@ export function diffSentences(a: string, b: string, options: SentenceOptions = {
   const threshold = options.similarity ?? 0.4;
   const pairs =
     commonSubsequence(
-      A.map((s) => squash(s.text)),
-      B.map((s) => squash(s.text)),
+      A.map((s) => oneLine(s.text)),
+      B.map((s) => oneLine(s.text)),
       options.maxEdits,
     ) ?? [];
   const out: Entry[] = [];

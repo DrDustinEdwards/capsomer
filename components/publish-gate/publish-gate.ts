@@ -3,6 +3,7 @@
 // per destination carries its own state and button. Every row renders from data attributes, so the server's
 // markup and this module's redraw are the same. Transitions and intents are in publish-transition.ts.
 
+import { h, part } from "../hooks/hooks.ts";
 import { confirm } from "../confirm-dialog/confirm-dialog.ts";
 import { fail, say } from "../message/message.ts";
 import { attachRowList } from "../row-list/row-list.ts";
@@ -25,8 +26,6 @@ import {
   siteState,
 } from "./publish-gate-model.ts";
 import {
-  h,
-  part,
   readCheck,
   readSite,
   renderActions,
@@ -173,7 +172,7 @@ export function attachPublishGate(region: HTMLElement, hooks: GateHooks = {}): G
       if (meta) {
         meta.replaceChildren();
         if (state === "published" && site.published) {
-          const t = h("time", "cap-time");
+          const t = h("time", { class: "cap-time" });
           t.dataset.cap = "time";
           t.dataset.format = "exact";
           t.dateTime = site.published.at;

@@ -2,6 +2,7 @@
 // Delete, Backspace, Enter or Space removes the focused one. Focus then goes to the next tag, the one before,
 // the element named by data-cap-then, else the group, so it is never lost. A removal is reversible, so it
 // happens at once and the page's message region offers Undo.
+import { enhanceEach } from "../hooks/hooks.ts";
 import { say } from "../message/message.ts";
 import { attachToolbar } from "../toolbar/toolbar.ts";
 
@@ -61,11 +62,7 @@ export function removeTag(group: HTMLElement, tag: HTMLElement): boolean {
 }
 
 export function enhance(root: ParentNode = document): () => void {
-  const undo: Array<() => void> = [];
-  for (const group of root.querySelectorAll<HTMLElement>(
-    "[data-cap='tag-group']:not([data-cap-ready])",
-  )) {
-    group.dataset.capReady = "";
+  return enhanceEach(root, "tag-group", (group) => {
     const detachRoving = attachToolbar(group, REMOVE);
     const act = (e: Event) => {
       const tag = (e.target as Element).closest<HTMLElement>(".cap-tag");
@@ -78,12 +75,10 @@ export function enhance(root: ParentNode = document): () => void {
     };
     group.addEventListener("click", act);
     group.addEventListener("keydown", onKey);
-    undo.push(() => {
+    return () => {
       detachRoving();
       group.removeEventListener("click", act);
       group.removeEventListener("keydown", onKey);
-      delete group.dataset.capReady;
-    });
-  }
-  return () => undo.forEach((f) => f());
+    };
+  });
 }

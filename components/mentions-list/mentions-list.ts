@@ -19,8 +19,6 @@ import {
   type ModView,
 } from "../moderation-queue/moderation-queue.ts";
 
-// Addresses.
-
 const QUERY_ORDER: ReadonlyArray<keyof MentionsQuery> = ["view", "cursor", "open"];
 
 export function mentionsHref(base: string, q: MentionsQuery): string {
@@ -46,8 +44,6 @@ export function currentView(data: Pick<MentionsData, "query" | "counts">): ModVi
   if (v && (VIEWS as readonly string[]).includes(v)) return v;
   return data.counts.pending > 0 ? "pending" : "all";
 }
-
-// What is offered.
 
 export type MentionIntent = ModAction | "delete";
 
@@ -87,8 +83,6 @@ export function mentionActions(data: Pick<MentionsData, "offers" | "can" | "quer
   }
   return { bulk, withheld };
 }
-
-// Words.
 
 export function countLine(data: Pick<MentionsData, "rows" | "query" | "counts">): string {
   const n = data.rows.length;
