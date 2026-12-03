@@ -46,6 +46,7 @@ export function indeterminate(some: boolean): (el: HTMLInputElement | null) => v
 export function useSinceLastVisit(key: string, now: number, fallbackMs = 86_400_000): string {
   const [since, setSince] = useState(() => sinceOf(null, now, fallbackMs));
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- localStorage is read after hydration, so server and first render agree
     setSince(sinceOf(readStored(key), now, fallbackMs));
     writeStored(key, new Date(now).toISOString());
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- once after hydration: a later `now` must not rewrite the visit

@@ -84,7 +84,7 @@ export function report(button: HTMLElement, outcome: CopyOutcome | ShareOutcome)
   if (tip) tip.textContent = "";
   const message = messageFor(outcome, button);
   if (!message) return;
-  void button.offsetWidth; // restarts the CSS animation
+  button.getBoundingClientRect(); // a layout read restarts the CSS animation
   button.dataset.state = outcome === "failed" ? "failed" : "done";
   requestAnimationFrame(() => {
     if (tip) tip.textContent = distinct(message);

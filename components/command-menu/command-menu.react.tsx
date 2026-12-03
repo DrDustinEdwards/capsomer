@@ -107,7 +107,10 @@ export function CommandMenu({
   const [found, setFound] = useState<Command[]>([]);
   const [busy, setBusy] = useState(false);
   const [recent, setRecent] = useState<string[]>([]);
-  useEffect(() => setRecent(recentKey && open ? readRecent(recentKey) : []), [recentKey, open]);
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- localStorage is outside React: read again each time the menu opens
+    setRecent(recentKey && open ? readRecent(recentKey) : []);
+  }, [recentKey, open]);
   const shown = useMemo(() => {
     const typed = query.trim();
     const recents = typed
@@ -147,6 +150,7 @@ export function CommandMenu({
   // A fresh menu each time it opens: nothing typed, the first command active.
   useEffect(() => {
     if (!open) return;
+    // oxlint-disable-next-line react/set-state-in-effect -- the menu stays mounted while closed: each opening starts over
     setQuery("");
     setActive(0);
   }, [open]);

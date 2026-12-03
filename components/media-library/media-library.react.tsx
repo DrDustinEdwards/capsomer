@@ -136,7 +136,6 @@ export function MediaLibrary(props: MediaLibraryProps) {
         />
       ) : null}
 
-      {/* oxlint-disable-next-line react/refs -- intents holds the root ref for its handlers; rendering reads none of it */}
       {intents.resultBox}
       {toOpen.length > 0 ? (
         <ul className="cap-media-lib-opened" aria-label="Files to open">

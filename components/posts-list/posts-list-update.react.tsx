@@ -113,7 +113,6 @@ export function PostScheduledUpdate({
       data-cap="posts-list"
       aria-labelledby={`${uid}-h`}
       ref={intents.setRoot}
-      // oxlint-disable-next-line react/refs -- intents holds the root ref for its handlers; rendering reads none of it
       onSubmit={intents.onSubmit}
     >
       <PageHead
