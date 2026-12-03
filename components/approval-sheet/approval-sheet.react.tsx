@@ -52,6 +52,7 @@ export function ApprovalSheet({
   // A fresh sheet each time it opens: every gate's starting choice, no comments, no error.
   useEffect(() => {
     if (!open) return;
+    // oxlint-disable-next-line react/set-state-in-effect -- the sheet stays mounted while closed: each opening starts over
     setChecked(Object.fromEntries(gates.map((g) => [g.id, g.include ?? true])));
     setComments({});
     setError(null);

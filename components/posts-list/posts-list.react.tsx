@@ -284,7 +284,6 @@ export function PostsList({
         </ul>
       ) : null}
 
-      {/* oxlint-disable-next-line react/refs -- intents holds the root ref for its handlers; rendering reads none of it */}
       {intents.resultBox}
       {offers.previewLinks ? (
         <PreviewLinkBox

@@ -235,6 +235,7 @@ export function RichEditor(props: RichEditorProps) {
   // room, a replacement arrives through the room itself, and the value is only counted.
   useEffect(() => {
     const editor = editorRef.current;
+    // oxlint-disable-next-line react/set-state-in-effect -- the count follows a value the editor itself does not hold in a room
     if (room) setWords(wordCount(value));
     else if (editor && value !== origin.current.last) load(editor, value);
     // oxlint-disable-next-line react/exhaustive-deps -- a new value only: the room and load are read as they are when it comes
@@ -255,7 +256,9 @@ export function RichEditor(props: RichEditorProps) {
   useLayoutEffect(() => {
     propsRef.current = props;
     readOnlyRef.current = readOnly;
+    // oxlint-disable-next-line react/immutability -- a latest-value ref: the effects above read it when they run, not as a dependency
     roomRef.current = room;
+    // oxlint-disable-next-line react/immutability -- a latest-value ref, read by handlers
     slashOpen.current = slash !== null;
   });
   function syncSlash(editor: Editor) {
@@ -351,6 +354,7 @@ export function RichEditor(props: RichEditorProps) {
     editor.commands.unsetMark("link", { extendEmptyMarkRange: false });
   }
 
+  // oxlint-disable-next-line react/refs -- `editor` reads the ref when a tool runs, never while rendering
   const tools = formattingTools({
     editor: () => editorRef.current,
     markdown,
