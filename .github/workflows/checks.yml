@@ -36,10 +36,10 @@ jobs:
       pull-requests: write
       id-token: write
       checks: write
-    uses: DrDustinEdwards/devkit/.github/workflows/pr.yml@e20c18f6c773858720edbf0bdf1405ac677a334e # v0.70.1
+    uses: DrDustinEdwards/devkit/.github/workflows/pr.yml@5a13bb72b403ebb51008bbef0db0d7f4875149e9 # v0.71.0
     with:
       review: true
       node-version-file: .node-version
       install: npm ci --ignore-scripts
-      # The site's Worker serves static assets only and has no bundle budget.
-      worker-size: false
+      # The site's Worker serves static assets only.
+      deploy-install: false
