@@ -7,7 +7,7 @@ parts: [css, react]
 tool: native
 states: [a policy with contents]
 added: 0.125.0
-updated: 0.125.0
+updated: 0.165.1
 source: Foxhound components/legal-page.tsx (privacy, terms), Foxing routes/terms.tsx and privacy.tsx
 replaces:
   - 'LegalSection|LegalBody|LegalContents'

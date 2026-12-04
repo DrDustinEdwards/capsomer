@@ -35,7 +35,10 @@
       list-style: none;
       counter-reset: cap-legal;
     }
+    /* The number and its link sit side by side, so a long title wraps under itself, not under its number. */
     & li {
+      display: flex;
+      gap: 0.35em;
       counter-increment: cap-legal;
     }
     /* A list of links is not inline text: each reaches the target size (WCAG 2.5.8). */
@@ -45,7 +48,11 @@
       min-block-size: var(--target);
     }
     & li::before {
-      content: counter(cap-legal) ". ";
+      content: counter(cap-legal) ".";
+      flex: none;
+      min-block-size: var(--target);
+      display: inline-flex;
+      align-items: center;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
@@ -74,6 +81,9 @@
   .cap-legal-num {
     font-variant-numeric: tabular-nums;
   }
+  /* The intro, the sections and the closing read as prose: spaced paragraphs, and lists with their
+     markers back (a site's element reset removes them). A list with a class of its own keeps its own look. */
+  .cap-legal-intro,
   .cap-legal-body,
   .cap-legal-outro {
     & > :first-child {
@@ -82,8 +92,17 @@
     & :is(p, ul, ol) {
       margin-block: 0 var(--space-4);
     }
-    & :is(ul, ol) {
+    & :is(ul, ol):not([class]) {
       padding-inline-start: 1.5em;
+    }
+    & ul:not([class]) {
+      list-style: disc;
+    }
+    & ol:not([class]) {
+      list-style: decimal;
+    }
+    & :is(ul, ol):not([class]) > li + li {
+      margin-block-start: var(--space-2);
     }
     & h3,
     & h4 {
