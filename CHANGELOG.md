@@ -3,6 +3,13 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 0.165.1
+
+### Patch Changes
+
+- Legal page: lists in the intro, the sections and the closing show their bullets or numbers again and space their items, and intro paragraphs are spaced like the sections' (a site's element reset had removed both). A list with a class of its own keeps its own look. A long contents title now wraps beside its number instead of dropping below it. No class, token or HTML contract changed.
+- No change for sites: the lint comments in the command menu, approval sheet, schedule dialog, rich editor and last-visit hook now name why each effect sets state, and the copy button restarts its animation with a layout read instead of a `void` statement.
+
 ## 0.165.0
 
 ### Minor Changes
