@@ -69,14 +69,8 @@ try {
 }
 ```
 
-Run it from the scratchpad, so `fail.png` and `after.png` land there:
-`cd <scratchpad> && REPO=<repo> PW_CHROMIUM=/opt/pw-browsers/chromium node drive.mjs "<url>"`.
-
-Drive the whole flow (every key in the keyboard table, a pointer click, the states the
-doc page lists); repeat the end state at 390 px and with
-`page.emulateMedia({ colorScheme: "dark" })`, and with `reducedMotion: "reduce"` when
-the component animates. A component that must work with scripts off: run it again with
-`browser.newContext({ javaScriptEnabled: false })`.
+Drive every key in the keyboard table, a pointer click and the states the doc page
+lists.
 
 A change to a token or a shared CSS file moves many components: drive the three or four
 that use it most, and look at the showcase home (`/`) in light and dark.
@@ -94,29 +88,7 @@ npx playwright test components/dialog/dialog.spec.ts
 npx playwright test components/dialog -g "keyboard"   # only the tests named keyboard:
 ```
 
-In a cloud session, run it through a wrapper config in the scratchpad that launches the
-container's Chromium and starts the web server from the repo:
-
-```js
-// <scratchpad>/cloud.config.mjs
-const repo = process.env.REPO;
-const { default: base } = await import(`${repo}/playwright.config.ts`);
-const launchOptions = { executablePath: process.env.PW_CHROMIUM };
-export default {
-  ...base,
-  testDir: repo,
-  outputDir: `${process.env.OUT}/test-results`,
-  reporter: [["list"]],
-  use: { ...base.use, launchOptions },
-  projects: base.projects.map((p) => ({ ...p, use: { ...p.use, launchOptions } })),
-  webServer: { ...base.webServer, cwd: repo },
-};
-```
-
-```sh
-REPO=$PWD OUT=<scratchpad> PW_CHROMIUM=/opt/pw-browsers/chromium \
-  npx playwright test -c <scratchpad>/cloud.config.mjs components/dialog/dialog.spec.ts
-```
+In a cloud session, run it through the wrapper config in devkit docs/verify.md.
 
 If the changed component has no spec yet, add one the way `components/README.md`, The
 spec, describes. Also run `npm run check` before the commit.
