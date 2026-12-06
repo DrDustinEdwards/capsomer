@@ -12,7 +12,7 @@ It began as the shared parts of Dustin Edwards's sites and still runs them, from
 
 ## Install
 
-Capsomer installs from a release tag on GitHub; it is not on the npm registry. It needs Node.js 24.14.1 or later. Pick the newest tag from the [releases](https://github.com/DrDustinEdwards/capsomer/releases):
+Capsomer installs from a release tag on GitHub; it is not on the npm registry. It needs Node.js 24.14.1 or later (`engines` is a range because this is a library; `.nvmrc` pins 26.13.1, the version CI runs). Pick the newest tag from the [releases](https://github.com/DrDustinEdwards/capsomer/releases):
 
 ```sh
 npm install github:DrDustinEdwards/capsomer#vX.Y.Z
