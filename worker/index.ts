@@ -28,6 +28,8 @@ const site = staticSite({
   headers: TDM_RESERVATION_HEADERS,
   preload: preload.header,
   canonical: false,
+  // No edge rewriting of a page, which dropped its ETag: the build writes the beacon and the search lines (site/seo.ts).
+  untransformedPages: true,
 });
 const NETWORK_PATH = "/network.json";
 const HOLD_SECONDS = 60;

@@ -26,7 +26,19 @@ export default defineConfig({
     // about 30% slower. Rerun a failure locally, or with --trace on, to get one.
     trace: process.env.CI ? "off" : "retain-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // Every built page carries the Web Analytics beacon (site/seo.ts). The tests never fetch it: its host does not
+  // resolve here, so a run makes no request outside this machine.
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        launchOptions: {
+          args: ["--host-resolver-rules=MAP static.cloudflareinsights.com ~NOTFOUND"],
+        },
+      },
+    },
+  ],
   webServer: {
     command: `node bin/capsomer.mjs states && npx vite preview --config site/vite.config.ts --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}/`,

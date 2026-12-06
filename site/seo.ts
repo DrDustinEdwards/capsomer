@@ -12,6 +12,7 @@ import { llmsDocument } from "@drdustinedwards/site-helpers/llms";
 import { aiTxt, robotsDocument } from "@drdustinedwards/site-helpers/robots";
 import { graph, jsonLd, thing, website } from "@drdustinedwards/site-helpers/schema";
 import { sitemapDocument } from "@drdustinedwards/site-helpers/sitemap";
+import { pageTagsHtml } from "@dustinedwards/site-runtime/page-tags";
 import { securityTxt } from "@dustinedwards/site-runtime/security-txt";
 
 /** The production origin: a workers.dev copy must not claim to be the page. */
@@ -123,6 +124,17 @@ export const ICON_TAGS = iconLinks()
         .join(" ")} />`,
   )
   .join("\n");
+
+/**
+ * The Search for Agents lines and the Web Analytics beacon, on every page and states page (site/vite.config.ts),
+ * written here instead of by the edge (the token is dustinedwards.info's, public in every page). Every page leaves
+ * the Worker with no-transform (worker/index.ts), because either edit dropped the page's ETag and a repeat visit
+ * downloaded the page again.
+ */
+export const EDGE_TAGS = pageTagsHtml({
+  token: "000167977dd94619889112c24865d522",
+  origin: ORIGIN,
+});
 
 /** The discovery files, by their path in the built site; `paths` are the indexed pages. */
 export function discoveryFiles(paths: string[]): Record<string, string> {
