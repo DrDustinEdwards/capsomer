@@ -1,11 +1,11 @@
 {
   "baseline": {
-    "measured_at": "7f21e10",
+    "measured_at": "5305425",
     "knip": {},
     "jscpd": {
-      "clones": 33,
-      "lines": 428,
-      "percentage": 0.21,
+      "clones": 32,
+      "lines": 418,
+      "percentage": 0.2,
       "unread": 24
     },
     "shared copies": {
@@ -17,13 +17,13 @@
       "site/frame-heights.css": 3109
     },
     "tests": {
-      "files": 259,
-      "cases": 1670
+      "files": 260,
+      "cases": 1674
     },
     "comments": {
-      "lines": 10328,
-      "code": 153742,
-      "percentage": 6.29
+      "lines": 10346,
+      "code": 153847,
+      "percentage": 6.3
     }
   }
 }

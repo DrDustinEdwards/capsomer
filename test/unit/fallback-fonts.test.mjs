@@ -53,3 +53,13 @@ test("fallbackFontFace without widths is the one regular rule, and a width under
   assert.doesNotMatch(fallbackFontFace({ family: "Sample", metrics }), /font-weight/);
   assert.throws(() => fallbackFontFace({ family: "Sample", metrics, widths: { 500: 455 } }), /550/);
 });
+
+test("the README names every measured face and no other", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { MEASURED } = await import("../../tokens/fallback-fonts.mjs");
+  const line = readFileSync(new URL("../../README.md", import.meta.url), "utf8").match(
+    /`MEASURED` holds the faces already measured: ([^\n]+?)\./,
+  )?.[1];
+  const named = line.split(/, | and /).sort();
+  assert.deepEqual(named, Object.keys(MEASURED).sort());
+});
