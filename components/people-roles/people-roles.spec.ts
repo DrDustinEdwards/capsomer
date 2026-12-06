@@ -44,16 +44,6 @@ eachTheme((theme) => {
         sel: "[aria-labelledby='s-lead'] tr[data-name='Rosa Park'] .cap-people-end",
         what: "an end date close enough to mark",
       },
-      { sel: "[aria-labelledby='s-lead'] tr[data-name='Rosa Park'] .cap-status", what: "Ready" },
-      {
-        sel: "[aria-labelledby='s-lead'] tr[data-name='Sam Ortiz'] .cap-status",
-        what: "Waiting for Cloudflare",
-      },
-      {
-        sel: "[aria-labelledby='s-lead'] tr[data-name='Lee Wong'] .cap-status",
-        what: "Cloudflare refused",
-      },
-      { sel: "[aria-labelledby='s-lead'] .cap-people-sync-error", what: "Cloudflare's reason" },
       {
         sel: "[aria-labelledby='s-lead'] tr[data-name='Jo Kim'] .cap-people-name",
         what: "a removed person's name",
@@ -89,7 +79,6 @@ eachTheme((theme) => {
       - rowheader "Rosa Park rosa.park@example.edu"
       - cell "Lab worker"
       - cell "Ends Dec 18, 2026, in 18 days"
-      - 'cell "Ready: they can sign in"'
       - cell "Renew to May 14, 2027 for Rosa Park":
         - button "Renew to May 14, 2027 for Rosa Park"
         - group
@@ -122,9 +111,7 @@ eachTheme((theme) => {
     await page.keyboard.press("Enter");
     const dialog = page.getByRole("alertdialog", { name: "Remove Rosa Park?" });
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText(
-      "rosa.park@example.edu comes off the allow list and their Cloudflare seat is freed.",
-    );
+    await expect(dialog).toContainText("rosa.park@example.edu comes off the allow list.");
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     expect(posts).toHaveLength(0);

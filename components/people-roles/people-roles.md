@@ -5,7 +5,7 @@ summary: "An app's members page showing who has access, their title and end date
 group: pattern
 parts: [css, behavior, react]
 tool: native + own JavaScript
-states: [a lead's page, review open, changing a title, one person's history, an Owner's page after adding someone, a change Cloudflare refused, nobody added yet, role grid]
+states: [a lead's page, review open, changing a title, one person's history, an Owner's page after adding someone, a refused change, nobody added yet, role grid]
 added: 0.7.0
 updated: 0.106.0
 source: capsid docs/design/design-identity-roles.md, "The members page"; Dustin's rulings of 2026-10-09
@@ -38,13 +38,12 @@ replaces:
 
   <div class="cap-table-wrap" role="region" aria-labelledby="pr-h" tabindex="0">
     <table class="cap-table cap-people-table">
-      <thead><tr><th scope="col">Person</th><th scope="col">Title</th><th scope="col">Access</th><th scope="col">Cloudflare</th><th scope="col"><span class="cap-sr-only">Actions</span></th></tr></thead>
+      <thead><tr><th scope="col">Person</th><th scope="col">Title</th><th scope="col">Access</th><th scope="col"><span class="cap-sr-only">Actions</span></th></tr></thead>
       <tbody>
         <tr data-status="active" data-email="rosa.park@example.edu" data-name="Rosa Park">
           <th scope="row" class="cap-people-who"><span class="cap-people-name">Rosa Park</span><span class="cap-people-email cap-mono">rosa.park@example.edu</span></th>
           <td>Lab worker</td>
           <td><span class="cap-people-end" data-soon>[warn glyph]Ends Dec 18, 2026, in 18 days</span></td>
-          <td><span class="cap-status" data-tone="ok">[ok glyph]Ready: they can sign in</span></td>
           <td class="cap-people-actions"><div class="cap-people-acts">
             <form method="post" action="/lab/members"><input type="hidden" name="intent" value="renew"><input type="hidden" name="email" value="rosa.park@example.edu"><button type="submit" class="cap-btn" data-size="sm">Renew to May 14, 2027<span class="cap-sr-only"> for Rosa Park</span></button></form>
             <details class="cap-menu-form" data-cap="menu-form"><summary class="cap-btn cap-menu-trigger" aria-label="Actions for Rosa Park">Actions[chevron]</summary>
@@ -61,7 +60,7 @@ replaces:
     </table>
   </div>
 
-  <section class="cap-people-history" aria-labelledby="pr-hi">...<ol class="cap-people-history-list"><li class="cap-people-history-item"><time class="cap-people-history-when">...</time><div><p class="cap-people-history-what">Renewed, until May 14, 2027</p><span class="cap-people-history-by">By Maya Chen</span></div><span class="cap-status" data-tone="info">...Waiting for Cloudflare</span></li></ol></section>
+  <section class="cap-people-history" aria-labelledby="pr-hi">...<ol class="cap-people-history-list"><li class="cap-people-history-item"><time class="cap-people-history-when">...</time><div><p class="cap-people-history-what">Renewed, until May 14, 2027</p><span class="cap-people-history-by">By Maya Chen</span></div></li></ol></section>
 
   <form class="cap-people-card cap-people-add" data-cap="field" method="post" aria-labelledby="pr-add">...email, name, title (each option's data-end), end date (max is the title's default)...</form>
 </section>
@@ -71,7 +70,7 @@ replaces:
 
 | Key | Does |
 | --- | --- |
-| Tab | Moves through the review's choices and Save review, the table's scroll region, each row's inline action (Retry or Renew) and its Actions menu, then the add form |
+| Tab | Moves through the review's choices and Save review, the table's scroll region, each row's inline action (Renew) and its Actions menu, then the add form |
 | Enter or ArrowDown on Actions | Opens the menu; the arrow keys move through it, Esc closes it (the form menu's own keys) |
 | Arrow keys in a review item | Move between Keep and Remove (the browser's own radios) |
 | Enter on a form's button | Posts it; on Remove, opens the confirm first |
