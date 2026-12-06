@@ -6,12 +6,10 @@ import {
   REASON_MISSING,
   accessText,
   actionText,
-  cloudflareText,
   confirmRemove,
   dayText,
   endsSoon,
   rowActions,
-  syncText,
   tallyText,
   timeText,
   type HistoryEntry,
@@ -50,7 +48,7 @@ export interface PeopleData {
 
 export interface PeopleRolesProps {
   data: PeopleData;
-  // Where every form posts. Each carries `intent`: add, change_title, renew, remove, retry, review.
+  // Where every form posts. Each carries `intent`: add, change_title, renew, remove, review.
   action: string;
   // Today, for "ends in 5 days". Defaults to now.
   now?: number;
@@ -63,13 +61,6 @@ export interface PeopleRolesProps {
   // The `h` level of the heading. The cards and the history use the next one down.
   headingLevel?: 2 | 3;
 }
-
-const TONE: Record<PersonRow["sync"], Tone> = { ready: "ok", waiting: "info", failed: "crit" };
-const HISTORY_TONE: Record<HistoryEntry["cloudflare"], Tone> = {
-  accepted: "ok",
-  pending: "info",
-  failed: "crit",
-};
 
 function defaultHref(kind: "person" | "change", email: string): string {
   return `?${kind}=${encodeURIComponent(email)}`;
@@ -164,7 +155,6 @@ export function PeopleRoles({
               <th scope="col">Person</th>
               <th scope="col">Title</th>
               <th scope="col">Access</th>
-              <th scope="col">Cloudflare</th>
               <th scope="col">
                 <span className="cap-sr-only">Actions</span>
               </th>
@@ -239,15 +229,6 @@ function PersonRows({ p, now, action, titles, changing, hrefFor, closeHref }: Ro
             {accessText(p, now)}
           </span>
         </td>
-        <td className="cap-people-sync">
-          <span className="cap-status" data-tone={TONE[p.sync]}>
-            <Glyph name={p.sync === "waiting" ? "running" : TONE[p.sync]} />
-            {syncText(p)}
-          </span>
-          {p.sync === "failed" && p.syncError ? (
-            <span className="cap-people-sync-error">{p.syncError}</span>
-          ) : null}
-        </td>
         <td className="cap-people-actions">
           <div className="cap-people-acts">
             {primary ? (
@@ -300,7 +281,7 @@ function ChangeRow({
   const others = titles.filter((t) => t.label !== p.title);
   return (
     <tr className="cap-people-edit" id={id}>
-      <td colSpan={5}>
+      <td colSpan={4}>
         <form
           className="cap-people-change cap-field-row"
           data-cap="field"
@@ -460,10 +441,6 @@ function History({
                   <span className="cap-people-history-reason">Reason: {e.reason}</span>
                 ) : null}
               </div>
-              <span className="cap-status" data-tone={HISTORY_TONE[e.cloudflare]}>
-                <Glyph name={e.cloudflare === "pending" ? "running" : HISTORY_TONE[e.cloudflare]} />
-                {cloudflareText(e)}
-              </span>
             </li>
           ))}
         </ol>

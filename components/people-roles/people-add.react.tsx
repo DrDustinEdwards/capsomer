@@ -112,9 +112,7 @@ export function AddForm({
         <button type="submit" className="cap-btn" data-variant="primary">
           Add person
         </button>
-        <p className="cap-people-tally">
-          They can sign in once Cloudflare confirms, usually within a minute.
-        </p>
+        <p className="cap-people-tally">They are listed as soon as you add them.</p>
       </div>
     </form>
   );

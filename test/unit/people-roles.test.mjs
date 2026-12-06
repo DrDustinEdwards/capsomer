@@ -1,14 +1,13 @@
 // The members page's words and row actions, imported straight from the TypeScript source:
 // the module touches no DOM until enhance() or a confirm runs.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   accessText,
-  cloudflareText,
   daysLeft,
   endsSoon,
   rowActions,
-  syncText,
 } from "../../components/people-roles/people-roles.ts";
 
 const NOW = Date.parse("2026-11-30T15:00:00Z");
@@ -34,27 +33,32 @@ test("the access column: a date, and how soon only within three weeks", () => {
   assert.equal(endsSoon(row("2026-12-18", "removed"), NOW), false);
 });
 
-test("the Cloudflare column never says ready before the allow list matches", () => {
-  assert.equal(syncText({ sync: "ready", status: "active" }), "Ready: they can sign in");
-  assert.equal(syncText({ sync: "ready", status: "removed" }), "Ready: signed out");
-  assert.equal(syncText({ sync: "waiting", status: "active" }), "Waiting for Cloudflare");
-  assert.equal(syncText({ sync: "failed", status: "active" }), "Cloudflare refused");
-  assert.equal(
-    cloudflareText({ cloudflare: "failed", cloudflareError: "rate limited" }),
-    "Cloudflare refused: rate limited",
-  );
-  assert.equal(cloudflareText({ cloudflare: "accepted" }), "Cloudflare accepted");
+test("the members page claims no sync: no Cloudflare column, wording or Retry", async () => {
+  const mod = await import("../../components/people-roles/people-roles.ts");
+  assert.equal("syncText" in mod, false);
+  assert.equal("cloudflareText" in mod, false);
+  for (const file of [
+    "people-roles.ts",
+    "people-roles.react.tsx",
+    "people-add.react.tsx",
+    "people-roles.css",
+    "examples.html",
+    "people-roles.md",
+  ]) {
+    const text = readFileSync(
+      new URL(`../../components/people-roles/${file}`, import.meta.url),
+      "utf8",
+    );
+    assert.doesNotMatch(text, /cloudflare|they can sign in|\bretry\b/i, file);
+  }
 });
 
-test("row actions: Retry first while Cloudflare lags, Renew otherwise, nothing for a person the viewer cannot manage", () => {
-  const base = { manageable: true, status: "active", sync: "ready", renewTo: "2027-05-14" };
+test("row actions: Renew inline, nothing for a person the viewer cannot manage", () => {
+  const base = { manageable: true, status: "active", renewTo: "2027-05-14" };
   const values = (r) => r.items.map((i) => i.value);
   let r = rowActions(base, true, "?change=a", "?person=a");
   assert.deepEqual(r.primary, { intent: "renew", label: "Renew to May 14, 2027" });
   assert.deepEqual(values(r), ["change", "history", "remove"]);
-  r = rowActions({ ...base, sync: "waiting" }, true, "?change=a", "?person=a");
-  assert.equal(r.primary?.intent, "retry");
-  assert.deepEqual(values(r), ["renew", "change", "history", "remove"]);
   r = rowActions({ ...base, status: "removed" }, true, "?change=a", "?person=a");
   assert.equal(r.primary, null);
   assert.deepEqual(

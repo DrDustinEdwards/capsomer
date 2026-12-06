@@ -19,8 +19,6 @@ export interface PersonRow {
   // YYYY-MM-DD in UTC, or null for a title that does not expire.
   endDate: string | null;
   status: "active" | "expired" | "removed";
-  sync: "ready" | "waiting" | "failed";
-  syncError?: string;
   manageable: boolean;
   // Renew sets this end date; null when the title does not expire.
   renewTo?: string | null;
@@ -42,8 +40,6 @@ export interface HistoryEntry {
   toTitle?: string;
   endDate?: string | null;
   reason?: string;
-  cloudflare: "accepted" | "pending" | "failed";
-  cloudflareError?: string;
 }
 
 // Days before an end date a row shows it ends soon; matches the review.
@@ -81,13 +77,6 @@ export function endsSoon(p: Pick<PersonRow, "endDate" | "status">, now: number):
   return p.status === "active" && p.endDate !== null && daysLeft(p.endDate, now) <= SOON_DAYS;
 }
 
-// A removed or expired person is "Ready" once Cloudflare has taken them off.
-export function syncText(p: Pick<PersonRow, "sync" | "status">): string {
-  if (p.sync === "waiting") return "Waiting for Cloudflare";
-  if (p.sync === "failed") return "Cloudflare refused";
-  return p.status === "active" ? "Ready: they can sign in" : "Ready: signed out";
-}
-
 export function actionText(e: HistoryEntry): string {
   const until = e.endDate ? `, until ${dayText(e.endDate)}` : "";
   switch (e.action) {
@@ -106,12 +95,6 @@ export function actionText(e: HistoryEntry): string {
   }
 }
 
-export function cloudflareText(e: Pick<HistoryEntry, "cloudflare" | "cloudflareError">): string {
-  if (e.cloudflare === "accepted") return "Cloudflare accepted";
-  if (e.cloudflare === "pending") return "Waiting for Cloudflare";
-  return e.cloudflareError ? `Cloudflare refused: ${e.cloudflareError}` : "Cloudflare refused";
-}
-
 export function endHelp(defaultEnd: string | null): string {
   return defaultEnd
     ? `Defaults to the end of the term, ${dayText(defaultEnd)}. You can choose an earlier date.`
@@ -127,7 +110,7 @@ export function tallyText(keep: number, remove: number, open: number): string {
 function removeBody(name: string, email: string): string[] {
   return [
     `${name} is refused on their next request.`,
-    `${email} comes off the allow list and their Cloudflare seat is freed.`,
+    `${email} comes off the allow list.`,
     "Their row stays, marked removed, so their work keeps their name.",
   ];
 }
@@ -180,9 +163,9 @@ export interface RowAction {
   danger?: boolean;
 }
 
-// One action inline (Retry while Cloudflare has not caught up, else Renew), the rest in the Actions menu.
+// Renew inline, the rest in the Actions menu.
 export function rowActions(
-  p: Pick<PersonRow, "manageable" | "status" | "sync" | "renewTo">,
+  p: Pick<PersonRow, "manageable" | "status" | "renewTo">,
   canChangeTitle: boolean,
   changeHref: string,
   historyHref: string,
@@ -192,8 +175,7 @@ export function rowActions(
     p.status !== "removed" && p.renewTo
       ? { intent: "renew", label: `Renew to ${dayText(p.renewTo)}` }
       : null;
-  const retry = p.sync !== "ready" ? { intent: "retry", label: "Retry" } : null;
-  const primary = retry ?? renew;
+  const primary = renew;
   const items: RowAction[] = [];
   if (renew && primary !== renew) items.push({ value: renew.intent, label: renew.label });
   if (p.status === "active" && canChangeTitle)
