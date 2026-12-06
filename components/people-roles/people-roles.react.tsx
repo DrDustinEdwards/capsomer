@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { enhance as enhanceFields } from "../field/field.ts";
 import { FormMenu } from "../menu/menu.react.tsx";
-import { Glyph, type Tone } from "../status/status.react.tsx";
+import { Glyph } from "../status/status.react.tsx";
 import {
   REASON_MISSING,
   accessText,
