@@ -205,7 +205,6 @@ const paintTokens = () => {
   }
 };
 if (controls && boards.length) {
-  controls.hidden = false;
   const set = (attr: "family" | "capTheme" | "density", value: string | null) => {
     for (const b of boards) {
       if (value === null) delete b.dataset[attr];

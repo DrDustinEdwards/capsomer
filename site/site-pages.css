@@ -209,6 +209,12 @@
     min-inline-size: 12rem;
   }
 }
+/* Only a script runs the controls, so without one they are not shown. */
+@media (scripting: none) {
+  .th-controls {
+    display: none;
+  }
+}
 .th-pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
