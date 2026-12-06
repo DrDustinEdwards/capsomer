@@ -83,7 +83,12 @@ function seoHead(page: Page): string {
     );
   }
   return headHtml([
-    ...head({ path: "/", title: "Capsomer", fullTitle: true, description: DESCRIPTION }),
+    ...head({
+      path: "/",
+      title: "Capsomer: an open-source CSS design system",
+      fullTitle: true,
+      description: DESCRIPTION,
+    }),
     jsonLd(
       graph([
         website({
