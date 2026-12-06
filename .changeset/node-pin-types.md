@@ -1,4 +1,4 @@
 ---
 ---
 
-Node: `.nvmrc` pins 26.13.1 and CI reads it (it replaces `.node-version`); `@types/node` is 26.6.11.
+Node: `.nvmrc` is added at 26.13.1 beside `.node-version`; `@types/node` is 26.6.11.

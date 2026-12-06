@@ -46,7 +46,7 @@ jobs:
           fetch-depth: 2
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: .nvmrc
+          node-version-file: .node-version
       - name: Pick the browser tests
         id: pick
         env:
@@ -73,7 +73,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: .nvmrc
+          node-version-file: .node-version
           cache: npm
       - name: Install
         # Scripts run (no --ignore-scripts) so npm builds Enarratio's dist, which comes from GitHub (not yet on npm).
@@ -149,7 +149,7 @@ jobs:
           fetch-depth: 2
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: .nvmrc
+          node-version-file: .node-version
           cache: npm
       - name: Install
         # Scripts run (no --ignore-scripts) so npm builds Enarratio's dist, which comes from GitHub
@@ -234,7 +234,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: .nvmrc
+          node-version-file: .node-version
           cache: npm
       - name: Install
         run: npm ci --ignore-scripts
@@ -260,7 +260,7 @@ jobs:
       worker-name: capsomer
       health-url: https://capsomer.dustinedwards.info/health
       verify-command: node "$DEVKIT_DIR/bin/verify-deploy.mjs" https://capsomer.dustinedwards.info
-      node-version-file: .nvmrc
+      node-version-file: .node-version
       install: npm ci --ignore-scripts
       pre-deploy: npm run site
       sha-var: DEPLOY_SHA
@@ -280,7 +280,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: .nvmrc
+          node-version-file: .node-version
       - name: Tell IndexNow
         run: |
           origin=https://capsomer.dustinedwards.info
