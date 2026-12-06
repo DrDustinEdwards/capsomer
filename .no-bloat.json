@@ -1,6 +1,6 @@
 {
   "baseline": {
-    "measured_at": "5881c79",
+    "measured_at": "79685b8",
     "knip": {},
     "jscpd": {
       "clones": 32,
@@ -17,12 +17,12 @@
       "site/frame-heights.css": 3109
     },
     "tests": {
-      "files": 259,
-      "cases": 1672
+      "files": 260,
+      "cases": 1673
     },
     "comments": {
-      "lines": 10343,
-      "code": 153784,
+      "lines": 10346,
+      "code": 153826,
       "percentage": 6.3
     }
   }
