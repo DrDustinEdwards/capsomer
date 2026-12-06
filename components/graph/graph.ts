@@ -39,10 +39,11 @@ const CHAR = 7.4;
 const PAD = 14;
 const LINE = 18;
 
-// Kept when it is a path on this site or an http(s) address as the browser reads it (leading controls and spaces dropped); null for javascript:, data:, `//host` and `/\host` (the parser reads a backslash as a slash) and the like.
+// Kept when it is a path on this site, a `#fragment` of the page, or an http(s) address as the browser reads it (leading controls and spaces dropped); null for javascript:, data:, `//host` and `/\host` (the parser reads a backslash as a slash) and the like.
 function boxHref(href: string): string | null {
   // oxlint-disable-next-line no-control-regex -- matching the control characters is the point: the URL parser drops them.
   const bare = href.replace(/^[\u0000-\u0020]+/, "").replace(/[\t\n\r]/g, "");
+  if (/^#[^\s\\]*$/.test(bare)) return bare;
   if (!ABSOLUTE.test(bare)) return isSameOriginPath(bare) ? bare : null;
   return isHttpUrl(bare) ? new URL(bare).href : null;
 }
