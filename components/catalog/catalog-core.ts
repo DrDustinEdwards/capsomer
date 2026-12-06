@@ -2,6 +2,7 @@
 // address's query string and the items into the page's state. No DOM and no framework, so a server
 // renders what a browser would and the filter works with no script.
 
+import { foldText } from "@drdustinedwards/site-helpers/slug";
 import type {
   CatalogChip,
   CatalogDefinition,
@@ -27,13 +28,6 @@ export {
   readRange,
   yearParam,
 } from "./catalog-address.ts";
-
-export function fold(text: string): string {
-  return text
-    .normalize("NFD")
-    .replace(/\p{M}+/gu, "")
-    .toLowerCase();
-}
 
 function spanOf<T>(field: CatalogField<T>, item: T): readonly [number, number] | null {
   if (field.facet?.span) return field.facet.span(item);
@@ -116,7 +110,7 @@ function compareValues(
   // An item with no value sorts last in either direction: the caller handles that.
   if (type === "number") return Number(a) - Number(b);
   if (type === "date") return (a ?? "") < (b ?? "") ? -1 : (a ?? "") > (b ?? "") ? 1 : 0;
-  return fold(a ?? "").localeCompare(fold(b ?? ""), "en", { numeric: true });
+  return foldText(a ?? "").localeCompare(foldText(b ?? ""), "en", { numeric: true });
 }
 
 // How well the typed words match an item: every word must appear, and a word that starts a word of a field
@@ -125,7 +119,7 @@ function searchScore<T>(def: CatalogDefinition<T>, item: T, tokens: string[]): n
   const fields = def.fields.filter((f) => f.search);
   const folded = fields.map((f) => ({
     weight: f.search === true ? 1 : Number(f.search),
-    text: asList(f.value(item)).map(fold).join(" "),
+    text: asList(f.value(item)).map(foldText).join(" "),
   }));
   let total = 0;
   for (const token of tokens) {
@@ -166,7 +160,7 @@ export function queryCatalog<T>(
   items: readonly T[],
   state: CatalogState,
 ): CatalogResult<T> {
-  const tokens = fold(state.q).split(" ").filter(Boolean);
+  const tokens = foldText(state.q).split(" ").filter(Boolean);
   const searching = tokens.length > 0;
   const scores = new Map<string, number>();
   const matchesSearch = (item: T): boolean => {
@@ -283,13 +277,13 @@ export function queryCatalog<T>(
         );
       } else if (facet.order === "alpha") {
         values.sort((a, b) =>
-          fold(label(a)).localeCompare(fold(label(b)), "en", { numeric: true }),
+          foldText(label(a)).localeCompare(foldText(label(b)), "en", { numeric: true }),
         );
       } else {
         values.sort(
           (a, b) =>
             (counts.get(b) ?? 0) - (counts.get(a) ?? 0) ||
-            fold(label(a)).localeCompare(fold(label(b)), "en", { numeric: true }),
+            foldText(label(a)).localeCompare(foldText(label(b)), "en", { numeric: true }),
         );
       }
       values = values.filter((v) => (counts.get(v) ?? 0) > 0 || chosen.includes(v));

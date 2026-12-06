@@ -3,6 +3,7 @@
 // query's words are marked in each result, as people scan results for them (NN/g), and the header's
 // box shows the query too, so the page never holds two boxes that disagree.
 import { plural } from "@drdustinedwards/site-helpers/text";
+import { foldText } from "@drdustinedwards/site-helpers/slug";
 import "./page.ts";
 import {
   searchWords,
@@ -18,11 +19,10 @@ const words = searchWords(query);
 
 /** The text with each word that starts with one of the query's words in a <mark>, built as nodes, never as HTML. */
 function marked(text: string): Node[] {
-  const fold = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const out: Node[] = [];
   for (const part of text.split(/([\p{L}\p{N}]+)/u)) {
     if (!part) continue;
-    if (/[\p{L}\p{N}]/u.test(part) && words.some((w) => fold(part).startsWith(w))) {
+    if (/[\p{L}\p{N}]/u.test(part) && words.some((w) => foldText(part).startsWith(w))) {
       const m = document.createElement("mark");
       m.textContent = part;
       out.push(m);
