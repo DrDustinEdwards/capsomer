@@ -32,15 +32,20 @@ const site = staticSite({
 const NETWORK_PATH = "/network.json";
 const HOLD_SECONDS = 60;
 const TIMEOUT_MS = 4000;
+// Only this header goes to a probe: the visitor's conditional headers could turn the answer into a 304 with no body.
+const HEALTH_ACCEPT = "application/health+json";
 
 async function lamp(href: string, own: URL, request: Request, env: StaticSiteEnv) {
   try {
     // Capsomer's own /health is this Worker's: ask the handler directly rather than going out and back in.
     const response =
       new URL(href).host === own.host
-        ? await site.fetch(new Request(new URL("/health", own), { headers: request.headers }), env)
+        ? await site.fetch(
+            new Request(new URL("/health", own), { headers: { accept: HEALTH_ACCEPT } }),
+            env,
+          )
         : await fetch(new URL("/health", href), {
-            headers: { accept: "application/health+json" },
+            headers: { accept: HEALTH_ACCEPT },
             signal: AbortSignal.timeout(TIMEOUT_MS),
           });
     const body = (await response.json()) as { status?: unknown };

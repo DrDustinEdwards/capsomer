@@ -26,7 +26,8 @@ export function parseEvent(block: string): SseEvent | null {
 }
 
 export function takeEvents(buffer: string): { events: SseEvent[]; rest: string } {
-  const parts = buffer.split(/\r\n\r\n|\n\n|\r\r/);
+  // Any of \r\n, \n and \r ends a line, and an empty line ends an event, so `\n\r\n` does too. A `\r` at the very end waits: the next chunk may begin with its `\n`.
+  const parts = buffer.replace(/\r\n|\r(?!$)/g, "\n").split("\n\n");
   const rest = parts.pop() ?? "";
   const events: SseEvent[] = [];
   for (const part of parts) {

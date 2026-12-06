@@ -12,6 +12,15 @@ suite("htmlToBlocks keeps the sender's words and order", () => {
     ]);
   });
 
+  test("a script, style, head or title that never closes is dropped to the end", () => {
+    for (const tag of ["script", "style", "head", "title", "template", "noscript"])
+      assert.deepEqual(
+        htmlToBlocks(`<p>Seen</p><${tag}>alert(1)`),
+        [{ type: "paragraph", text: "Seen" }],
+        tag,
+      );
+  });
+
   test("bold inside a sentence stays in the sentence", () => {
     assert.deepEqual(htmlToBlocks(`<p>Jane just paid <strong>$99.00</strong>.</p>`), [
       { type: "paragraph", text: "Jane just paid $99.00." },

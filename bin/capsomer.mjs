@@ -251,7 +251,7 @@ if (cmd === "report") {
     console.warn(`${it.file}:${it.line}: ${it.kind} ${it.text}; use ${it.suggestion}`);
   console.log(
     r.count
-      ? `token-check: ${r.count} warning(s). Warnings never fail a build; adding a token is the normal fix.`
+      ? `token-check: ${r.count} warning(s). ${args.includes("--strict") ? "--strict fails the build on a warning" : "Warnings never fail a build"}; adding a token is the normal fix.`
       : "token-check: no raw design values found",
   );
   for (const it of r.invalid)
