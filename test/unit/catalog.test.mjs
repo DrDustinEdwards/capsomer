@@ -180,6 +180,18 @@ test("search: every word must match, ranked by field weight, a word that starts 
   );
 });
 
+test("search folds accents and compatibility forms the way Prelum's search index does", () => {
+  const items = [
+    { ...ITEMS[0], id: "cafe", title: "Café ﬁeld Zoë" },
+    { ...ITEMS[1], id: "plain", title: "Plain notes" },
+  ];
+  const find = (q) => queryCatalog(def, items, parseCatalogParams(def, q)).rows.map((i) => i.id);
+  assert.deepEqual(find("q=cafe"), ["cafe"], "an accent is dropped");
+  assert.deepEqual(find("q=CAFÉ"), ["cafe"], "and a typed accent folds too");
+  assert.deepEqual(find("q=field"), ["cafe"], "a ligature reads as its letters");
+  assert.deepEqual(find("q=zoe"), ["cafe"]);
+});
+
 test("facets combine: values of one field with or, fields with and", () => {
   assert.deepEqual(ids(run("method=audit&method=export")).sort(), [
     "field-export",
