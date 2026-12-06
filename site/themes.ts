@@ -200,12 +200,13 @@ function board(p: string, scheme?: "light" | "dark"): string {
 </div>`;
 }
 
-/** The controls: the board's family, theme and density. Hidden until site/page.ts runs them. */
+/** The controls: the board's family, theme and density. They hold their place from the first paint, so the board
+ * under them never moves; without scripts nothing runs them, and site-pages.css hides them. */
 function controls(d: Data, scheme: boolean): string {
   const seg = (name: string, legend: string, items: Array<[string, string]>, chosen: string) =>
     `<fieldset class="cap-seg"><legend>${legend}</legend><div class="cap-seg-options">${items.map(([v, t]) => `<label><input type="radio" name="th-${name}" value="${v}"${v === chosen ? " checked" : ""} /> ${t}</label>`).join("")}</div></fieldset>`;
   const families = Object.keys(d.families);
-  return `<div class="th-controls" data-cap-part="controls" hidden>
+  return `<div class="th-controls" data-cap-part="controls">
     <div class="cap-field"><label class="cap-field-label" for="th-family">Family</label><div class="cap-select-wrap"><select class="cap-select" id="th-family">${families.map((f) => `<option value="${esc(f)}"${f === "purple" ? " selected" : ""}>${esc(f[0]?.toUpperCase() + f.slice(1))}</option>`).join("")}</select></div></div>
     ${
       scheme

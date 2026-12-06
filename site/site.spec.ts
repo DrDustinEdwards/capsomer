@@ -90,6 +90,33 @@ test("behavior: the Themes controls repaint the board and its token values", asy
   await expect(board).toHaveAttribute("data-density", "comfortable");
 });
 
+// The controls hold their place from the first paint: showing them late pushed the board down a phone's screen
+// (a layout shift of 0.25). Without scripts nothing runs them, so they are not shown.
+test("behavior: the Themes board does not move as the page loads", async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 823 });
+  await page.goto("./");
+  await expect(page.locator("[data-cap-part='controls']").first()).toBeVisible();
+  const shift = await page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        let total = 0;
+        new PerformanceObserver((list) => {
+          for (const e of list.getEntries()) total += (e as unknown as { value: number }).value;
+        }).observe({ type: "layout-shift", buffered: true });
+        setTimeout(() => resolve(total), 500);
+      }),
+  );
+  expect(shift).toBeLessThan(0.01);
+});
+test("behavior: without scripts the Themes controls are not shown", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("./");
+  await expect(page.locator("[data-cap-part='board']").first()).toBeVisible();
+  await expect(page.locator("[data-cap-part='controls']").first()).toBeHidden();
+  await context.close();
+});
+
 // The icon search narrows the grid and says how many are left.
 test("behavior: the icon search finds an icon", async ({ page }) => {
   await page.goto("./icons/");
