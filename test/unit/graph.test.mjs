@@ -28,6 +28,8 @@ test("graphSvg links only a path on this site or an http(s) address", () => {
   const link = (href) =>
     graphSvg({ id: "g", title: "t", boxes: [{ id: "a", label: "a", href }], wires: [] });
   assert.match(link("/a/b"), /<a href="\/a\/b"/);
+  // A box may link to a place on the same page, as the code explorer's folders do.
+  assert.match(link("#theme-f-src"), /<a href="#theme-f-src"/);
   assert.match(link("https://example.com/x"), /<a href="https:\/\/example.com\/x"/);
   for (const bad of [
     "/\\evil.example",
