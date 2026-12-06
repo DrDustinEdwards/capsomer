@@ -3,6 +3,20 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 0.166.0
+
+### Minor Changes
+
+- People and roles no longer shows a Cloudflare column or claims a sync: Carrel and dustinedwards.info do not sync Cloudflare Access any more. Removed: `PersonRow.sync` and `syncError`, `HistoryEntry.cloudflare` and `cloudflareError`, the `syncText` and `cloudflareText` exports of `capsomer/behavior/people-roles`, the table's Cloudflare column and its `.cap-people-sync` and `.cap-people-sync-error` classes, the history rows' status, and the `retry` intent and Retry button. The table has four columns (a change-title row spans four, not five), the history row has two grid columns, the remove confirm no longer mentions a Cloudflare seat, and the add form says "They are listed as soon as you add them." A site that passes `sync`, `syncError`, `cloudflare` or `cloudflareError` must stop (dustinedwards.info's members page does) and stop handling the `retry` intent.
+
+### Patch Changes
+
+- The graph links a box only to a path on the site or an http(s) address, so `/\evil.example`, `\\evil.example` and a bare relative name are no longer put into an `href` (a changed HTML contract: such a box is drawn without its link). `checkQrUrl` refuses an address with a user name or password, because a scanner opens the host after the `@`. The email body reader drops a `script`, `style`, `head`, `title`, `template` or `noscript` that never closes, to the end of the text. `offline-keep` unregisters only the worker of the cache and scope it emptied, not every worker with the same file name. The server-sent events reader ends an event on any empty line, including `\n\r\n`. The `/network.json` health probe sends only its own `accept` header, so a visitor's conditional headers cannot turn it into a 304. `token-check` says `--strict` fails the build when it does, and the CI header no longer calls the token check non-blocking.
+- The catalog's accent fold and the showcase search's result marking use Prelum's `foldText` (`@drdustinedwards/site-helpers/slug`) instead of two copies, so a catalog filter and the search page fold text the same way. The catalog fold now also reads compatibility forms such as the `ﬁ` ligature as their letters. Capsomer needs Prelum 0.70.0 or later.
+- The graph links a box to a `#fragment` of the same page again. The change that limited a box's link to a site path or an http(s) address dropped it, which unlinked the folder boxes of Capsid's code explorer.
+- The showcase home page title now says what Capsomer is ("Capsomer: an open-source CSS design system") instead of only the name. No token, class or HTML contract changed.
+- The usage meter's text always starts with its bold lead, so a total that does not reset no longer prints "Does not resets not reset". The `capsomer` command no longer needs Prelum or devkit for `report` and `token-check`; Prelum loads only for the commands that read component pages. Importing `capsomer/palette` no longer reads the importer's `--family`, `--seed`, `--anchor` or `--out` flags. The README lists the measured fallback fonts as `MEASURED` has them, and a test keeps it so.
+
 ## 0.165.1
 
 ### Patch Changes
