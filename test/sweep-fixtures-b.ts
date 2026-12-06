@@ -72,7 +72,6 @@ export const FIXTURES_B: Record<string, () => ReactElement> = {
             title: "Lab worker",
             endDate: "2027-01-31",
             status: "active",
-            sync: "ready",
             manageable: true,
           },
         ],
