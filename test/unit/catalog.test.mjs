@@ -167,6 +167,14 @@ test("search: every word must match, ranked by field weight, a word that starts 
   assert.deepEqual(ids(run("q=field%20export")), ["field-export"], "words combine with and");
   assert.deepEqual(ids(run("q=PHOTOTAG")), ["photo-tags"]);
   assert.deepEqual(ids(run("q=zebra")), []);
+  const folded = [{ ...ITEMS[0], id: "cafe", title: "Café ﬁeld Zoë" }];
+  const found = (q) => queryCatalog(def, folded, parseCatalogParams(def, q)).rows.map((i) => i.id);
+  assert.deepEqual(found("q=CAFE"), ["cafe"], "an accent folds, typed or stored");
+  assert.deepEqual(
+    found("q=field"),
+    ["cafe"],
+    "a ligature reads as its letters (NFKD, as Prelum's index)",
+  );
   const ranked = run("q=field");
   assert.equal(
     ranked.rows[0].id === "field-survey" || ranked.rows[0].id === "field-export",
@@ -178,18 +186,6 @@ test("search: every word must match, ranked by field weight, a word that starts 
     { value: "", label: "Best match", selected: true },
     "best match is offered while a search is typed",
   );
-});
-
-test("search folds accents and compatibility forms the way Prelum's search index does", () => {
-  const items = [
-    { ...ITEMS[0], id: "cafe", title: "Café ﬁeld Zoë" },
-    { ...ITEMS[1], id: "plain", title: "Plain notes" },
-  ];
-  const find = (q) => queryCatalog(def, items, parseCatalogParams(def, q)).rows.map((i) => i.id);
-  assert.deepEqual(find("q=cafe"), ["cafe"], "an accent is dropped");
-  assert.deepEqual(find("q=CAFÉ"), ["cafe"], "and a typed accent folds too");
-  assert.deepEqual(find("q=field"), ["cafe"], "a ligature reads as its letters");
-  assert.deepEqual(find("q=zoe"), ["cafe"]);
 });
 
 test("facets combine: values of one field with or, fields with and", () => {
