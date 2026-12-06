@@ -13,7 +13,7 @@ import { SEARCH_PAGE, renderSearch, searchIndexJson } from "./search.ts";
 import { ACCESSIBILITY_PAGE, renderAccessibility } from "./accessibility.ts";
 import { NOT_FOUND_PAGE, renderNotFound } from "./not-found.ts";
 import { writePreloadFile } from "../scripts/preload.ts";
-import { ICON_TAGS, discoveryFiles, siteHead } from "./seo.ts";
+import { EDGE_TAGS, ICON_TAGS, discoveryFiles, siteHead } from "./seo.ts";
 
 // One build for the site and every component's states page. The root is the repo, so a
 // states page sits at /components/<name>/states.html beside its component. The site is
@@ -191,6 +191,16 @@ export default defineConfig({
       apply: "build",
       writeBundle() {
         writePreloadFile(outDir, resolve(root, "worker"));
+      },
+    },
+    // What Cloudflare added at the edge, on every built page and states page (site/seo.ts). Not while developing:
+    // the beacon reports to the site's own address.
+    {
+      name: "capsomer-site-edge-tags",
+      apply: "build",
+      transformIndexHtml: {
+        order: "post",
+        handler: (html) => html.replace("</head>", `${EDGE_TAGS}\n</head>`),
       },
     },
     // A sha384 integrity and crossorigin on every script and modulepreload the build wrote (theme.js included),

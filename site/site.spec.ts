@@ -137,7 +137,7 @@ for (const width of [390, 1440]) {
   });
 }
 
-// Cloudflare Web Analytics injects its beacon into every HTML page on this zone. A public site
+// Every page leaves the Worker with no-transform, so the build writes the beacon into each page (site/seo.ts). A public site
 // allows its file and versioned path in script-src (site-runtime writes the two sources); the
 // beacon reports to this origin's /cdn-cgi/rum, so connect-src gains nothing.
 test("security: the CSP allows Cloudflare's Web Analytics beacon and nothing else new", () => {
@@ -151,4 +151,15 @@ test("security: the CSP allows Cloudflare's Web Analytics beacon and nothing els
     "https://static.cloudflareinsights.com/beacon.min.js/",
   ]);
   expect(directive("connect-src")).toBe("connect-src 'self'");
+});
+
+// What the edge added before the pages were sent with no-transform: one beacon and the four Search for Agents lines.
+test("security: a page and a states page each carry one beacon and the search lines", async ({
+  request,
+}) => {
+  for (const path of ["./", "./components/button/states.html"]) {
+    const html = await (await request.get(path)).text();
+    expect(html.split("beacon.min.js/"), path).toHaveLength(2);
+    expect(html.split('<meta name="agent:'), path).toHaveLength(5);
+  }
 });
