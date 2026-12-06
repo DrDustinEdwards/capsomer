@@ -84,12 +84,10 @@ export function assess(input: UsageInput): UsageAssessment {
   }
   const projectedPct =
     projectedAtReset == null ? null : Math.round((projectedAtReset / limit) * 100);
+  const needHistory = `No projection: ${plural(history.length, "day")} of history, ${MIN_HISTORY} needed.`;
+  // The text starts with the lead, which the React wrapper bolds and slices off.
   const noProjection =
-    resetsAt == null
-      ? enoughHistory
-        ? "This total does not reset."
-        : `No projection: ${plural(history.length, "day")} of history, ${MIN_HISTORY} needed.`
-      : `No projection: ${plural(history.length, "day")} of history, ${MIN_HISTORY} needed.`;
+    resetsAt == null && enoughHistory ? "Does not reset. This total does not reset." : needHistory;
 
   const projection =
     used >= limit

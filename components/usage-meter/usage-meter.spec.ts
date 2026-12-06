@@ -293,6 +293,18 @@ test.describe("assess()", () => {
     expect(a.text).toBe("No projection: 2 days of history, 7 needed.");
   });
 
+  test("behavior: the text always starts with the lead", () => {
+    const a = assess({
+      used: 10,
+      limit: 100,
+      history: [1, 2, 3, 4, 5, 6, 7],
+      resetsAt: null,
+      now: NOW,
+    });
+    expect(a.lead).toBe("Does not reset");
+    expect(a.text.startsWith(a.lead)).toBe(true);
+  });
+
   test("behavior: the first hour of a day uses the week's typical rate", () => {
     const start = RESET - 24 * 3_600_000;
     const a = assess({

@@ -1,11 +1,10 @@
 // What the capsomer command line shares: the package root, the flags, the sizes, the file walk, the components and git.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
-import { frontmatter } from "@drdustinedwards/site-helpers/frontmatter";
-import { walkFiles } from "@dustinedwards/devkit/node";
 import { inlineCss } from "./build.mjs";
 
 export const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,15 +32,24 @@ const SKIP_DIRS = new Set([
 ]);
 
 // The files under a directory with one of the extensions, skipping dot names and SKIP_DIRS; none for a missing directory.
-export const walk = (dir, exts) =>
-  existsSync(dir)
-    ? walkFiles(dir, {
-        keep: (name) => !name.startsWith(".") && exts.includes(extname(name)),
-        skipDir: (name) => name.startsWith(".") || SKIP_DIRS.has(name),
-      })
-    : [];
+// Written here, not taken from devkit: an app runs report and token-check from the installed package without devkit.
+export function walk(dir, exts) {
+  if (!existsSync(dir)) return [];
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (!entry.name.startsWith(".") && !SKIP_DIRS.has(entry.name)) out.push(...walk(full, exts));
+    } else if (!entry.name.startsWith(".") && exts.includes(extname(entry.name))) out.push(full);
+  }
+  return out;
+}
 
+// Only the repo's own commands read component pages, so Prelum (an optional peer) loads here, not at the top.
 export function components(root) {
+  const { frontmatter } = createRequire(import.meta.url)(
+    "@drdustinedwards/site-helpers/frontmatter",
+  );
   const dir = join(root, "components");
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true })

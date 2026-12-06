@@ -42,7 +42,16 @@ import {
 // command line, the files it owns and the checks, and re-exports the rest.
 export * from "./palette-core.mjs";
 
-const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+const invoked =
+  process.argv[1] &&
+  fileURLToPath(import.meta.url)
+    .replace(/\\/g, "/")
+    .toLowerCase() === process.argv[1].replace(/\\/g, "/").toLowerCase();
+// The flags are the command line's alone: a script that imports this module keeps its own --family, --seed and --out.
+const arg = (name) =>
+  !invoked
+    ? undefined
+    : process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 const hexArg = (name) => {
   const v = arg(name);
   if (v !== undefined && !/^#[0-9a-f]{6}$/i.test(v))
@@ -170,11 +179,6 @@ export function report() {
     .map((x) => x.r);
 }
 
-const invoked =
-  process.argv[1] &&
-  fileURLToPath(import.meta.url)
-    .replace(/\\/g, "/")
-    .toLowerCase() === process.argv[1].replace(/\\/g, "/").toLowerCase();
 if (invoked) {
   if (process.argv.includes("--check")) {
     const problems = await check();
