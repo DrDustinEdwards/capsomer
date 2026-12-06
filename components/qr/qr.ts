@@ -31,5 +31,16 @@ export function qrLabel(url: string): string {
 export function checkQrUrl(url: string): string {
   if (!/^https?:\/\/\S+$/.test(url))
     throw new Error(`qr: a QR code encodes an absolute address; got ${JSON.stringify(url)}.`);
+  // A scanner opens the host after an `@`, so `https://trusted.example@evil.example/` must not pass for trusted.example.
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error(`qr: a QR code encodes an absolute address; got ${JSON.stringify(url)}.`);
+  }
+  if (parsed.username || parsed.password)
+    throw new Error(
+      `qr: an address with a user name or password is refused; got ${JSON.stringify(url)}.`,
+    );
   return url;
 }

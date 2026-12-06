@@ -23,3 +23,18 @@ test("graphSvg escapes labels and drops wires to boxes it does not draw", () => 
   assert.match(svg, /data-tone="crit"/);
   assert.match(svg, />cycle</);
 });
+
+test("graphSvg links only a path on this site or an http(s) address", () => {
+  const link = (href) =>
+    graphSvg({ id: "g", title: "t", boxes: [{ id: "a", label: "a", href }], wires: [] });
+  assert.match(link("/a/b"), /<a href="\/a\/b"/);
+  assert.match(link("https://example.com/x"), /<a href="https:\/\/example.com\/x"/);
+  for (const bad of [
+    "/\\evil.example",
+    "\\\\evil.example",
+    "//evil.example",
+    "javascript:alert(1)",
+    "page.html",
+  ])
+    assert.doesNotMatch(link(bad), /<a href/, bad);
+});

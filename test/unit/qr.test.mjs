@@ -18,3 +18,9 @@ test("only an absolute http(s) address is encoded", () => {
   assert.throws(() => checkQrUrl("/relative"), /absolute address/);
   assert.throws(() => checkQrUrl("javascript:alert(1)"), /absolute address/);
 });
+
+test("an address with a user name or password is refused: a scanner opens the host after the @", () => {
+  assert.throws(() => checkQrUrl("https://trusted.example@evil.example/"), /user name or password/);
+  assert.throws(() => checkQrUrl("https://user:pw@example.com/"), /user name or password/);
+  assert.equal(checkQrUrl("https://example.com/a@b"), "https://example.com/a@b");
+});

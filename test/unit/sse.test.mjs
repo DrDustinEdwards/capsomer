@@ -22,6 +22,15 @@ test("CRLF, LF and CR all end lines and events", () => {
   assert.equal(rest, "data: d");
 });
 
+test("any empty line ends an event, even one made of mixed line endings", () => {
+  const { events, rest } = takeEvents("data: a\n\r\ndata: b\n\ndata: c\r\n\ndata: d\r");
+  assert.deepEqual(
+    events.map((e) => e.data),
+    ["a", "b", "c"],
+  );
+  assert.equal(rest, "data: d\r");
+});
+
 test("a stream: chunks split anywhere, a character split across chunks, and an unended last event", async () => {
   const bytes = new TextEncoder().encode('data: {"t":"café"}\n\nevent: cut\ndata: end');
   const at = bytes.indexOf(0xc3) + 1;

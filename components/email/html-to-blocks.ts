@@ -63,7 +63,9 @@ const BLOCK_TAGS = new Set([
   "h5",
   "h6",
 ]);
-const DROPPED_WITH_CONTENT = /<(script|style|head|title|template|noscript)\b[\s\S]*?<\/\1\s*>/gi;
+// With its end tag, or, when it never closes, to the end of the text: an unclosed <script> is still script.
+const DROPPED_WITH_CONTENT =
+  /<(script|style|head|title|template|noscript)\b(?:[\s\S]*?<\/\1\s*>|[\s\S]*$)/gi;
 const VOID_TAGS = new Set([
   "br",
   "hr",

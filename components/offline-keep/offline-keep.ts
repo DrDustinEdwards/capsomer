@@ -71,12 +71,14 @@ export async function remove(o: KeepOptions): Promise<void> {
     if (/^text\/html\b/i.test(type)) return;
   }
   await caches.delete(o.cache);
-  const script = new URL(o.worker, location.href).pathname;
+  // Only the worker this cache registered: the same file under another ?cache= or scope is another kept set.
+  const script = new URL(workerUrl(o), location.href).href;
+  const scope = new URL(o.scope, location.href).href;
   for (const registration of await navigator.serviceWorker.getRegistrations()) {
     const ours = [registration.active, registration.installing, registration.waiting].some(
-      (w) => w && new URL(w.scriptURL).pathname === script,
+      (w) => w && w.scriptURL === script,
     );
-    if (ours) await registration.unregister();
+    if (ours && registration.scope === scope) await registration.unregister();
   }
 }
 
