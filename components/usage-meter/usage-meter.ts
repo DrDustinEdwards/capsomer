@@ -87,7 +87,9 @@ export function assess(input: UsageInput): UsageAssessment {
   const needHistory = `No projection: ${plural(history.length, "day")} of history, ${MIN_HISTORY} needed.`;
   // The text starts with the lead, which the React wrapper bolds and slices off.
   const noProjection =
-    resetsAt == null && enoughHistory ? "Does not reset. This total does not reset." : needHistory;
+    resetsAt == null && enoughHistory
+      ? "Does not reset: this total has no reset to project to."
+      : needHistory;
 
   const projection =
     used >= limit

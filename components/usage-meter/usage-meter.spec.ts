@@ -303,6 +303,8 @@ test.describe("assess()", () => {
     });
     expect(a.lead).toBe("Does not reset");
     expect(a.text.startsWith(a.lead)).toBe(true);
+    // The wrapper bolds the lead and prints the rest, so the rest must read on from it.
+    expect(a.text.slice(a.lead.length)).toBe(": this total has no reset to project to.");
   });
 
   test("behavior: the first hour of a day uses the week's typical rate", () => {
