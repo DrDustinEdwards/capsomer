@@ -12,7 +12,6 @@
   --family-cerulean: #0478a0;
   --family-olive: #687603;
   --family-rose: #b83466;
-  --family-mint: #09a087;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -26,7 +25,6 @@
     --family-cerulean: #52bae8;
     --family-olive: #a6b84b;
     --family-rose: #ff8bad;
-    --family-mint: #06dcba;
   }
 }
 :root[data-theme="dark"],
@@ -41,5 +39,4 @@
   --family-cerulean: #52bae8;
   --family-olive: #a6b84b;
   --family-rose: #ff8bad;
-  --family-mint: #06dcba;
 }

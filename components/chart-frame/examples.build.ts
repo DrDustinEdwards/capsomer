@@ -197,7 +197,6 @@ const families = [
   "cerulean",
   "olive",
   "rose",
-  "mint",
 ];
 const eight = [
   "Builds",

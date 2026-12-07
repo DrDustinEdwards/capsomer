@@ -76,15 +76,6 @@ export const FAMILIES = {
     defaultTheme: "light",
     note: "Enarratio's gallery, light by default",
   },
-  // The logo's mint #06dcba. As bright as amber, so it takes amber's treatment: a dark label on the primary button, and
-  // step 9 darkened to 3:1 in light (lightStep9). Hue 176 sits between forest (155) and teal (200).
-  mint: {
-    seed: "#06dcba",
-    anchor: null,
-    label: "dark",
-    defaultTheme: "dark",
-    note: "Ind[ie] Gamers, dark by default; the logo's mint, with a dark button label",
-  },
 };
 
 // The family's font stacks, the one place they are written. Each face's size-matched fallback

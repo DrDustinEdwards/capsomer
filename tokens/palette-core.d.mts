@@ -21,8 +21,7 @@ export declare const FAMILIES: Record<
   | "magenta"
   | "cerulean"
   | "olive"
-  | "rose"
-  | "mint",
+  | "rose",
   Family
 >;
 /** The family font stacks, each face with its size-matched fallback second (tokens/fonts.mjs). */
