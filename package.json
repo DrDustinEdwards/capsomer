@@ -487,7 +487,7 @@
     }
   },
   "overrides": {
-    "@cloudflare/workers-types": "5.20261128.1",
+    "@cloudflare/workers-types": "5.20261202.1",
     "@drdustinedwards/site-helpers": {
       "enarratio": "$enarratio",
       "playwright-core": "1.65.1"
