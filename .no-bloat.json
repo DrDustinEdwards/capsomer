@@ -1,4 +1,12 @@
 {
+  "comments": {
+    "ignore": [
+      "**/*.min.*",
+      "**/worker-configuration.d.ts",
+      "tokens/family-*.css",
+      "tokens/site-*.css"
+    ]
+  },
   "baseline": {
     "measured_at": "5140a7b",
     "knip": {},
