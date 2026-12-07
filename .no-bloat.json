@@ -8,13 +8,13 @@
     ]
   },
   "baseline": {
-    "measured_at": "5140a7b",
+    "measured_at": "afb69e9",
     "knip": {},
     "jscpd": {
       "clones": 32,
       "lines": 418,
       "percentage": 0.2,
-      "unread": 24
+      "unread": 5
     },
     "shared copies": {
       "clones": 0,
@@ -29,9 +29,9 @@
       "cases": 1682
     },
     "comments": {
-      "lines": 10367,
-      "code": 153951,
-      "percentage": 6.31
+      "lines": 10293,
+      "code": 149603,
+      "percentage": 6.44
     }
   }
 }
