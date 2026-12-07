@@ -301,4 +301,20 @@ export const SITES = {
       "arrow-shift": "-0.3em",
     },
   },
+  indgamers: {
+    family: "mint",
+    on: "<html>",
+    note: "the logo's pixel face, Press Start 2P, for display titles and the 404 title, which the site self-hosts; running text in the UI face; square corners to match the pixel art; dark by default",
+    defaultTheme: "dark",
+    all: {
+      // Every glyph sits on an 8 by 8 grid and is one em wide, so a title is set small, on a loose line.
+      display: '"Press Start 2P", ui-monospace, "Cascadia Mono", Consolas, monospace',
+      poster: '"Press Start 2P", ui-monospace, "Cascadia Mono", Consolas, monospace',
+      prose: UI_STACK,
+      "radius-s": "0",
+      "radius-m": "0",
+      "radius-l": "0",
+      "radius-xl": "0",
+    },
+  },
 };

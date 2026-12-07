@@ -10,4 +10,5 @@
 @import "../tokens/site-txasm.css";
 @import "../tokens/site-foxing.css";
 @import "../tokens/site-julieedwards.css";
+@import "../tokens/site-indgamers.css";
 @layer cap.reset, cap.tokens, cap.base, cap.components, cap.utilities;
