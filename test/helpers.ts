@@ -206,3 +206,13 @@ export async function focusgroupLog(page: Page): Promise<string[]> {
   const written = await page.evaluate(() => (window as unknown as { __fg: string[] }).__fg);
   return [...(page as unknown as { __fgConsole: string[] }).__fgConsole, ...written];
 }
+
+/** Collects the page's console errors and uncaught exceptions from now on, leaving out failed resource loads. */
+export function watchErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text());
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
+  return errors;
+}

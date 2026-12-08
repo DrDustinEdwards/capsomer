@@ -5,6 +5,7 @@ import {
   expectNoAxeViolations,
   focusgroupLog,
   visitStates,
+  watchErrors,
   watchFocusgroup,
 } from "../../test/helpers.ts";
 
@@ -87,11 +88,7 @@ eachTheme((theme) => {
   test("behavior: attaching and using a bar logs no console error and writes no focusgroup attribute", async ({
     page,
   }) => {
-    const errors: string[] = [];
-    page.on("console", (m) => {
-      if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text());
-    });
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = watchErrors(page);
     await watchFocusgroup(page);
     await visitStates(page, "toolbar", theme);
     await page.locator("h1").click();
