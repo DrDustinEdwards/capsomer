@@ -54,3 +54,17 @@
     </fieldset>
   </form>
 </section>
+
+<section class="cap-specimen" aria-labelledby="s-plan-error">
+  <h2 id="s-plan-error">Plan choice, refused</h2>
+  <form id="pc-plan-error">
+    <fieldset class="cap-plan-choice" id="pc-type" tabindex="-1" aria-describedby="pc-type-error" data-invalid="true">
+      <legend>Registration type</legend>
+      <div class="cap-plan-choice-options">
+        <label class="cap-check" data-variant="card"><input type="radio" name="type" value="student" required aria-invalid="true" /><span class="cap-plan-option-text"><span class="cap-plan-option-name">Student</span><span class="cap-plan-option-price">$45</span></span></label>
+        <label class="cap-check" data-variant="card"><input type="radio" name="type" value="faculty" required aria-invalid="true" /><span class="cap-plan-option-text"><span class="cap-plan-option-name">Faculty</span><span class="cap-plan-option-price">$130</span></span></label>
+      </div>
+      <p class="cap-field-error" id="pc-type-error">Choose a registration type.</p>
+    </fieldset>
+  </form>
+</section>

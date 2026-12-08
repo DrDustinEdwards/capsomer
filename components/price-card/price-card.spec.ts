@@ -17,4 +17,11 @@ eachTheme((theme) => {
       .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().bottom)));
     expect(new Set(bottoms).size).toBe(1);
   });
+
+  test("states: a refused plan choice is described by its message", async ({ page }) => {
+    await visitStates(page, "price-card", theme);
+    const group = page.locator("#pc-type");
+    await expect(group).toHaveAccessibleDescription("Choose a registration type.");
+    await expect(group.getByRole("radio").first()).toHaveAttribute("aria-invalid", "true");
+  });
 });
