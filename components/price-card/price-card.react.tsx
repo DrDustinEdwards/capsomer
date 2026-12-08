@@ -94,6 +94,10 @@ export interface PlanChoiceProps {
   // The legend is read but not shown, and takes no room (a choice under its own visible title).
   hideLegend?: boolean;
   className?: string;
+  // What an error summary links to; needed with `error`.
+  id?: string;
+  // The message of a refused post: shown under the choices, and the group and each choice are marked invalid by it.
+  error?: string;
 }
 
 export function PlanChoice({
@@ -106,9 +110,18 @@ export function PlanChoice({
   required,
   hideLegend,
   className,
+  id,
+  error,
 }: PlanChoiceProps) {
+  const errorId = id ? `${id}-error` : undefined;
   return (
-    <fieldset className={className ? `cap-plan-choice ${className}` : "cap-plan-choice"}>
+    <fieldset
+      id={id}
+      tabIndex={id ? -1 : undefined}
+      className={className ? `cap-plan-choice ${className}` : "cap-plan-choice"}
+      aria-describedby={error ? errorId : undefined}
+      data-invalid={error ? "true" : undefined}
+    >
       <legend className={hideLegend ? "cap-sr-only" : undefined}>{legend}</legend>
       <div className="cap-plan-choice-options">
         {options.map((o) => (
@@ -120,6 +133,7 @@ export function PlanChoice({
             value={o.value}
             disabled={o.disabled}
             required={required}
+            aria-invalid={error ? true : undefined}
             {...(value !== undefined
               ? { checked: value === o.value, onChange: () => onChange?.(o.value) }
               : { defaultChecked: defaultValue === o.value })}
@@ -133,6 +147,11 @@ export function PlanChoice({
           />
         ))}
       </div>
+      {errorId ? (
+        <p className="cap-field-error" id={errorId} hidden={!error}>
+          {error}
+        </p>
+      ) : null}
     </fieldset>
   );
 }

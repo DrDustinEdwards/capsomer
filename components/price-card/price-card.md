@@ -5,7 +5,7 @@ summary: A plan's name, price, purpose, inclusions and call to action, or the of
 group: pattern
 parts: [css, react]
 tool: native
-states: [grid of three, featured with a flag, price with unit and label, plan choice, plan choice with one disabled, plan note, legend hidden, two text lines]
+states: [grid of three, featured with a flag, price with unit and label, plan choice, plan choice with one disabled, plan note, legend hidden, plan choice refused, two text lines]
 added: 0.132.0
 updated: 0.142.0
 source: BioScience Writers' pricing tiers (app/routes/pricing.tsx), Foxhound's pricing cards (app/routes/pricing.tsx) and ProductPricing (app/components/product-sections-cap.tsx), Foxing's paywall plans (.fx-paywall-plan in styles/account.css)
@@ -50,5 +50,6 @@ replaces:
 | Arrow keys | Choose the next or previous plan |
 
 - Each card's name is a heading, so the heading list lists the plans.
+- A refused plan choice (`id` and `error` on `PlanChoice`) shows its message under the choices as `.cap-field-error`; the fieldset is described by it and carries `data-invalid`, each radio `aria-invalid`, and the fieldset takes focus from an error summary's link.
 - The plan choice is a `fieldset` with a `legend`; the chosen card draws a 2px accent edge, and a forced-colors outline.
 - Price `--accent-text`, the rest `--muted`: in the contrast report.
