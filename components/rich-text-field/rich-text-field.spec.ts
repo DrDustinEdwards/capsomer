@@ -1,5 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
-import { eachTheme, expectNoAxeViolations, visitStates } from "../../test/helpers.ts";
+import {
+  eachTheme,
+  expectNoAxeViolations,
+  focusgroupLog,
+  visitStates,
+  watchFocusgroup,
+} from "../../test/helpers.ts";
 
 const box = (page: Page, name: string) => page.getByRole("textbox", { name, exact: true });
 const value = (page: Page, name: string) =>
@@ -101,5 +107,22 @@ eachTheme((theme) => {
     });
     await expect(value(page, "Title")).toHaveText("<em>Sample</em> bold link");
     await expect(box(page, "Title").locator("img, a, script, p, b")).toHaveCount(0);
+  });
+
+  test("behavior: the field's formatting bars log no console error and write no focusgroup attribute", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("console", (m) => {
+      if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text());
+    });
+    page.on("pageerror", (e) => errors.push(e.message));
+    await watchFocusgroup(page);
+    await visitStates(page, "rich-text-field", theme);
+    await box(page, "Body").focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("ArrowRight");
+    expect(await focusgroupLog(page)).toEqual([]);
+    expect(errors).toEqual([]);
   });
 });
