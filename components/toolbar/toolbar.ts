@@ -16,11 +16,14 @@ export interface ToolbarOptions {
 // Gives one bar its single tab stop and arrow keys; `items` picks its controls. Returns a detach
 // function. Controls added later join it: the bar is read on every key.
 //
-// Where the browser has focusgroup (Chrome 150, Edge 150), a plain toolbar takes
-// `focusgroup="toolbar wrap"` and this script adds no roving, since two roving systems would fight.
-// A bar with its own item set keeps the script. `keepFocus` works either way.
-export const NATIVE_FOCUSGROUP =
-  typeof HTMLElement !== "undefined" && "focusGroup" in HTMLElement.prototype;
+// This script roves on every browser; it does not hand a plain bar to the native `focusgroup`
+// attribute. Chrome and Edge 150 and later do read `focusgroup="toolbar wrap"` and move focus the
+// same way (checked in Chromium 158), but Chromium logs the console error "focusgroup requires a
+// recognized behavior token" whenever the attribute is removed again (detach, a React effect
+// cleanup), and the syntax is still moving (Open UI explainer; no other engine ships it). One
+// script keeps the keys the same in every browser and every version. Revisit when focusgroup is
+// in the HTML standard and in Firefox and Safari, and removing the attribute logs nothing.
+// `keepFocus` works as before.
 
 function attachKeepFocus(bar: HTMLElement, items: string, keepFocus: ToolbarOptions["keepFocus"]) {
   if (!keepFocus) return () => {};
@@ -45,17 +48,6 @@ export function attachToolbar(
   options: ToolbarOptions = {},
 ): () => void {
   const detachKeep = attachKeepFocus(bar, items, options.keepFocus);
-  if (NATIVE_FOCUSGROUP && items === TOOLBAR_ITEMS) {
-    const had = bar.getAttribute("focusgroup");
-    if (had === null) {
-      const vertical = bar.getAttribute("aria-orientation") === "vertical";
-      bar.setAttribute("focusgroup", vertical ? "toolbar wrap block" : "toolbar wrap");
-    }
-    return () => {
-      detachKeep();
-      if (had === null) bar.removeAttribute("focusgroup");
-    };
-  }
   const all = () => [...bar.querySelectorAll<HTMLElement>(items)];
   const stopOn = (el: HTMLElement | undefined) => {
     for (const item of all()) item.tabIndex = item === el ? 0 : -1;

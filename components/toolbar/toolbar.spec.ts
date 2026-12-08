@@ -3,7 +3,10 @@ import {
   eachTheme,
   expectContrast,
   expectNoAxeViolations,
+  focusgroupLog,
   visitStates,
+  watchErrors,
+  watchFocusgroup,
 } from "../../test/helpers.ts";
 
 eachTheme((theme) => {
@@ -64,5 +67,35 @@ eachTheme((theme) => {
     await bar.getByRole("button").first().focus();
     await page.keyboard.press("ArrowLeft");
     await expect(bar.getByRole("button").nth(1)).toBeFocused();
+  });
+
+  test("keyboard: a vertical bar moves with Up and Down, wraps, and ignores Left and Right", async ({
+    page,
+  }) => {
+    await visitStates(page, "toolbar", theme);
+    const bar = page.locator("#tb-vertical");
+    const buttons = bar.getByRole("button");
+    await buttons.first().focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(buttons.first()).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(buttons.nth(1)).toBeFocused();
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("ArrowUp");
+    await expect(buttons.last()).toBeFocused();
+  });
+
+  test("behavior: attaching and using a bar logs no console error and writes no focusgroup attribute", async ({
+    page,
+  }) => {
+    const errors = watchErrors(page);
+    await watchFocusgroup(page);
+    await visitStates(page, "toolbar", theme);
+    await page.locator("h1").click();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("End");
+    expect(await focusgroupLog(page)).toEqual([]);
+    expect(errors).toEqual([]);
   });
 });

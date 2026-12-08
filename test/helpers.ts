@@ -179,3 +179,40 @@ export async function expectShellRenders(
     expect(s.text, `${path} has a body`).toBeGreaterThan(100);
   }
 }
+
+/** Starts recording, before the page loads, every console error and warning and every write to a `focusgroup`
+attribute. A toolbar that hands its keys to Chromium's native focusgroup writes the attribute and, when it detaches,
+makes Chromium log "focusgroup requires a recognized behavior token". Read the result with `focusgroupLog`. */
+export async function watchFocusgroup(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __fg: string[] };
+    w.__fg = [];
+    new MutationObserver((list) => {
+      for (const m of list) w.__fg.push(`attribute written on ${(m.target as Element).tagName}`);
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ["focusgroup"] });
+  });
+  (page as unknown as { __fgConsole: string[] }).__fgConsole = [];
+  page.on("console", (m) => {
+    if (m.type() === "error" || m.type() === "warning") {
+      if (/focusgroup/i.test(m.text())) {
+        (page as unknown as { __fgConsole: string[] }).__fgConsole.push(m.text());
+      }
+    }
+  });
+}
+
+/** What `watchFocusgroup` recorded: console messages about focusgroup, and writes to the attribute. */
+export async function focusgroupLog(page: Page): Promise<string[]> {
+  const written = await page.evaluate(() => (window as unknown as { __fg: string[] }).__fg);
+  return [...(page as unknown as { __fgConsole: string[] }).__fgConsole, ...written];
+}
+
+/** Collects the page's console errors and uncaught exceptions from now on, leaving out failed resource loads. */
+export function watchErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text());
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
+  return errors;
+}
