@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { Check } from "../field/field.react.tsx";
 
 export interface PriceCardProps {
@@ -94,7 +94,7 @@ export interface PlanChoiceProps {
   // The legend is read but not shown, and takes no room (a choice under its own visible title).
   hideLegend?: boolean;
   className?: string;
-  // What an error summary links to; needed with `error`.
+  // What an error summary links to.
   id?: string;
   // The message of a refused post: shown under the choices, and the group and each choice are marked invalid by it.
   error?: string;
@@ -113,7 +113,8 @@ export function PlanChoice({
   id,
   error,
 }: PlanChoiceProps) {
-  const errorId = id ? `${id}-error` : undefined;
+  const auto = useId();
+  const errorId = `${id ?? auto}-error`;
   return (
     <fieldset
       id={id}
@@ -147,11 +148,9 @@ export function PlanChoice({
           />
         ))}
       </div>
-      {errorId ? (
-        <p className="cap-field-error" id={errorId} hidden={!error}>
-          {error}
-        </p>
-      ) : null}
+      <p className="cap-field-error" id={errorId} hidden={!error}>
+        {error}
+      </p>
     </fieldset>
   );
 }
