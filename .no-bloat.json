@@ -8,7 +8,7 @@
     ]
   },
   "baseline": {
-    "measured_at": "e31611d",
+    "measured_at": "ea9b667",
     "knip": {},
     "jscpd": {
       "clones": 32,
@@ -26,11 +26,11 @@
     },
     "tests": {
       "files": 261,
-      "cases": 1686
+      "cases": 1687
     },
     "comments": {
-      "lines": 10305,
-      "code": 149692,
+      "lines": 10313,
+      "code": 149766,
       "percentage": 6.44
     }
   }
