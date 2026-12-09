@@ -266,7 +266,7 @@
       }
     }
   }
-  /* A group's heading reads as the parent of its links: their size, in the full ink and semibold, never a smaller grey
+  /* A group's heading reads as the parent of its links: their size, in the full ink and semibold, never a smaller gray
      caption above bigger links. */
   .cap-site-header-panel-label {
     padding: var(--space-3) var(--space-4) var(--space-2);
