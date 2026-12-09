@@ -252,6 +252,16 @@ export const SITES = {
       on: "#80b0ff",
       "on-hover": "#b5d1ff",
     },
+    // And the family's own dark values under prefers-contrast: more.
+    more: {
+      dark: {
+        primary: "#adcdff",
+        "primary-hover": "#dbe9fe",
+        "primary-line": "#adcdff",
+        on: "#adcdff",
+        "on-hover": "#dbe9fe",
+      },
+    },
   },
   foxing: {
     family: "fox",

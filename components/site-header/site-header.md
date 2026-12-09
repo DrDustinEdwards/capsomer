@@ -71,14 +71,13 @@ replaces:
   logo={{ href: "/", label: "Foxing", mark: <FoxMark /> }}
   links="center"
   translucent
+  // A section's groups run together in the phone's sheet under its name; sheetLabels: "groups" heads each with its own label, as its panel does.
   sections={[{ id: "books", label: "Books", panel: <BooksPanel />, groups: [...] }, { id: "clubs", label: "Clubs", href: "/clubs" }]}
   extras={[{ id: "search", label: "Search", icon: <SearchIcon />, onClick: openSearch, keys: "/" }, { id: "join", label: "Join free", kind: "button", href: "/join" }]}
   signIn={{ href: "/sign-in" }}
   skipTo="#main"
 />
 ```
-
-On a phone a section's `groups` run together in the sheet under the section's name. Give the section `sheetLabels: "groups"` when its wide panel heads its columns, so the sheet heads each group with its own label the same way (the first group, if unlabeled, takes the section's name).
 
 ```html
 <li><form class="cap-site-header-form" method="post" action="/sign-out"><input type="hidden" name="token" value="…"><button type="submit" data-panel-close>Sign out</button></form></li>
