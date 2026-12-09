@@ -110,6 +110,8 @@ export interface DocumentViewerProps {
   level?: 1 | 2;
   before?: ReactNode;
   download?: { href: string; format?: string; bytes?: number | null; label?: string };
+  /** The file opened in the browser, as a second button beside Download, so both ways to the file sit together. */
+  open?: { href: string; label?: string };
   children?: ReactNode;
   prev?: PagerDoc | null;
   next?: PagerDoc | null;
@@ -124,6 +126,7 @@ export function DocumentViewer({
   level = 1,
   before,
   download,
+  open,
   children,
   prev = null,
   next = null,
@@ -144,6 +147,13 @@ export function DocumentViewer({
             <a href={download.href} className="cap-btn" data-variant="primary" download>
               {download.label ?? `Download the ${format}`}
             </a>{" "}
+            {open ? (
+              <>
+                <a href={open.href} className="cap-btn">
+                  {open.label ?? `Open the ${format}`}
+                </a>{" "}
+              </>
+            ) : null}
             <span className="cap-link-meta">{fileMeta(format, download.bytes ?? null)}</span>
           </p>
         )}

@@ -48,3 +48,4 @@ replaces:
 - A group named "PDF viewer, (title)"; the page indicator is a polite live region, so a page change is announced.
 - Buttons are disabled at the ends and while loading.
 - The canvas is a picture of the page: the link under it is the accessible copy (the PDF's own tags, if it has them).
+- `link={false}` (React) leaves the link out for a page that links the file itself, beside its Download button (`DocumentViewer`'s `open`). A PDF that fails to load still gets a link, made from `data-src`.

@@ -5,9 +5,11 @@ export interface PdfViewerProps {
   src: string;
   title?: string;
   pdfjs?: string;
+  /** The plain "Open the PDF" link under the page. Pass false when the page around the viewer links the file itself. */
+  link?: boolean;
 }
 
-export function PdfViewer({ src, title, pdfjs = "/pdfjs/" }: PdfViewerProps) {
+export function PdfViewer({ src, title, pdfjs = "/pdfjs/", link = true }: PdfViewerProps) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => (ref.current ? start(ref.current) : undefined), [src]);
   const label = title ? `PDF viewer, ${title}` : "PDF viewer";
@@ -82,9 +84,11 @@ export function PdfViewer({ src, title, pdfjs = "/pdfjs/" }: PdfViewerProps) {
       >
         <canvas />
       </div>
-      <p className="cap-pdf-fallback">
-        <a href={src}>Open the PDF</a>
-      </p>
+      {link ? (
+        <p className="cap-pdf-fallback">
+          <a href={src}>Open the PDF</a>
+        </p>
+      ) : null}
     </div>
   );
 }

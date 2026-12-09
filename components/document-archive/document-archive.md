@@ -40,7 +40,7 @@ replaces:
   <header class="cap-docview-head">
     [breadcrumb]
     <h1 class="cap-docview-title">Fall 2026 program</h1>
-    <p class="cap-docview-download"><a href="/documents/fall-2026/download" class="cap-btn" data-variant="primary" download>Download the PDF</a> <span class="cap-link-meta">PDF, 2.4 MB</span></p>
+    <p class="cap-docview-download"><a href="/documents/fall-2026/download" class="cap-btn" data-variant="primary" download>Download the PDF</a> <a href="/documents/fall-2026/inline" class="cap-btn">Open the PDF</a> <span class="cap-link-meta">PDF, 2.4 MB</span></p>
   </header>
   <div class="cap-docview-body">[the app's PDF viewer]</div>
   <nav class="cap-docpager" aria-label="More in Programs">
@@ -56,6 +56,7 @@ replaces:
 
 <DocumentViewer title={doc.title} before={<Breadcrumb items={trail} />}
   download={{ href: `/documents/${doc.slug}/download`, bytes: doc.size }}
+  open={{ href: `/documents/${doc.slug}/inline` }}
   prev={prev && { title: prev.title, href: `${basePath}/${prev.slug}` }}
   next={next && { title: next.title, href: `${basePath}/${next.slug}` }}
   collection="Programs" renderLink={renderLink}>
