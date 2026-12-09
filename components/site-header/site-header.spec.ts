@@ -753,9 +753,20 @@ eachTheme((theme) => {
     const sheet = page.getByRole("dialog", { name: "Example Writers menu" });
     await expect(sheet).toBeVisible();
     await expect(sheet.locator(".cap-site-header-sheet-icon").first()).toBeHidden();
-    const row = (await sheet.getByRole("link", { name: "Editing" }).boundingBox())!;
+    // No icon column: the row's name sits one step in from its group's heading, not a 24px icon plus a gap further.
+    const label = (await sheet
+      .locator(".cap-site-header-sheet-label", { hasText: "Services" })
+      .boundingBox())!;
+    const labelText = await sheet
+      .locator(".cap-site-header-sheet-label", { hasText: "Services" })
+      .evaluate(
+        (el) => el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft),
+      );
     const name = (await sheet.getByText("Editing", { exact: true }).boundingBox())!;
-    expect(Math.round(name.x - row.x)).toBeLessThanOrEqual(16);
+    expect(label).not.toBeNull();
+    const step = Math.round(name.x - labelText);
+    expect(step).toBeGreaterThan(0);
+    expect(step).toBeLessThanOrEqual(16);
   });
 });
 
