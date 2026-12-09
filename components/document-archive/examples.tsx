@@ -55,13 +55,14 @@ function Page({ at, level = 2 }: { at: string; level?: 1 | 2 }) {
       title={doc.title}
       level={level}
       download={{ href: `${doc.href}.pdf`, bytes: 4_404_019 }}
+      open={{ href: `${doc.href}.pdf` }}
       prev={previous}
       next={next}
       collection={`Annual reports (${at})`}
     >
       <div className="archive-viewer">
         <p>
-          The app's PDF viewer goes here. <a href={`${doc.href}.pdf`}>Open the PDF</a>
+          The app's PDF viewer goes here. <a href={`${doc.href}.pdf`}>A link in the viewer</a>
         </p>
       </div>
     </DocumentViewer>

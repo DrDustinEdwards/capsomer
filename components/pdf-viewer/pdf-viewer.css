@@ -11,6 +11,7 @@
     border: var(--line-w) solid var(--line);
     border-radius: var(--radius-l);
     background: var(--raised);
+    container: cap-pdf / inline-size;
   }
   .cap-pdf-bar {
     display: flex;
@@ -34,6 +35,22 @@
   .cap-pdf-zoom-value {
     inline-size: 3rem;
     text-align: center;
+  }
+  /* Too narrow for one row (a phone): two rows with the same edges. Pages on the left and the page count on the
+     right, then zoom out and zoom in at those same two edges with the value between them. */
+  @container cap-pdf (inline-size < 30rem) {
+    .cap-pdf-bar {
+      display: grid;
+      grid-template-columns: auto 1fr;
+    }
+    .cap-pdf-status {
+      justify-self: end;
+    }
+    .cap-pdf-zoom {
+      grid-column: 1 / -1;
+      justify-content: space-between;
+      margin-inline-start: 0;
+    }
   }
   .cap-pdf-page {
     max-block-size: 80vh;

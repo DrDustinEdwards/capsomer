@@ -19,7 +19,7 @@ eachTheme((theme) => {
     await expect(page.getByRole("link", { name: "All 3 annual reports" })).toBeVisible();
   });
 
-  test("keyboard: Tab goes from the download to the viewer, then Previous, then Next", async ({
+  test("keyboard: Tab goes from the download to Open, the viewer, then Previous, then Next", async ({
     page,
   }) => {
     await visitStates(page, "document-archive", theme);
@@ -27,6 +27,8 @@ eachTheme((theme) => {
     await doc.getByRole("link", { name: "Download the PDF" }).focus();
     await page.keyboard.press("Tab");
     await expect(doc.getByRole("link", { name: "Open the PDF" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(doc.getByRole("link", { name: "A link in the viewer" })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(doc.getByRole("link", { name: "Previous: Annual report 2026" })).toBeFocused();
     await page.keyboard.press("Tab");

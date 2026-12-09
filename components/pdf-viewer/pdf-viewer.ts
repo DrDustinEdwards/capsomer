@@ -126,8 +126,18 @@ export function start(root: HTMLElement): () => void {
     const p = document.createElement("p");
     p.textContent = "The viewer could not load this PDF.";
     box.appendChild(p);
+    // The viewer's own link when it has one; without it (the page links the file itself) one is made from the source.
     const link = root.querySelector(".cap-pdf-fallback");
     if (link) box.appendChild(link.cloneNode(true));
+    else if (root.dataset.src) {
+      const made = document.createElement("p");
+      made.className = "cap-pdf-fallback";
+      const a = document.createElement("a");
+      a.href = root.dataset.src;
+      a.textContent = "Open the PDF";
+      made.appendChild(a);
+      box.appendChild(made);
+    }
     status.textContent = "Not loaded";
     canvas.replaceWith(box);
     failed = box;

@@ -33,3 +33,21 @@ test("behavior: a PDF that fails to load says so and keeps the link", async ({ p
   await expect(failed.getByText("The viewer could not load this PDF.")).toBeVisible();
   await expect(failed.getByRole("link", { name: "Open the PDF" })).toHaveCount(2);
 });
+
+test("layout: on a phone the bar is two rows that share their left and right edges", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await visitStates(page, "pdf-viewer", "light");
+  const viewer = page.locator("#pdf-live");
+  await expect(viewer.locator("[data-pdf='status']")).toHaveText("Page 1 of 3");
+  const box = async (name: string) => (await viewer.locator(`[data-pdf='${name}']`).boundingBox())!;
+  const previous = await box("prev");
+  const status = await box("status");
+  const zoomOut = await box("zoom-out");
+  const zoomIn = await box("zoom-in");
+  expect(zoomOut.y).toBeGreaterThan(previous.y + previous.height - 1);
+  expect(Math.abs(zoomOut.x - previous.x)).toBeLessThan(1);
+  expect(Math.abs(zoomIn.x + zoomIn.width - (status.x + status.width))).toBeLessThan(1);
+  expect(Math.abs(zoomIn.y - zoomOut.y)).toBeLessThan(1);
+});
