@@ -221,7 +221,7 @@ export const SITES = {
   txasm: {
     family: "navy",
     on: "<html>",
-    note: "the UI face stays Inter, which txasm self-hosts (Fontsource names the variable file Inter Variable); its public pages read at 16px on a 72rem column, 24px in from the sides (16px on a phone)",
+    note: "the UI face stays Inter, which txasm self-hosts (Fontsource names the variable file Inter Variable); its public pages read at 16px on a 72rem column, 24px in from the sides (16px on a phone); its buttons are the branch's navy in light mode",
     all: {
       ui: '"Inter Variable", "Inter", "Inter Fallback", "Segoe UI", "Helvetica Neue", Arial, sans-serif',
       "page-max": "72rem",
@@ -232,6 +232,35 @@ export const SITES = {
     },
     phone: {
       "page-gutter": "16px",
+    },
+    // The branch's navy for buttons in light mode, the color of its logo and of the home page's band; dark keeps the
+    // family's light blue, which navy would not reach on a dark ground.
+    ownBrand:
+      "txasm's buttons are the branch's navy, its logo red kept for the one main action (Dustin, 2026-12-08); the navy family's button is a brighter blue",
+    light: {
+      primary: "#002868",
+      "primary-hover": "#001a45",
+      "primary-line": "#002868",
+      on: "#002868",
+      "on-hover": "#001a45",
+    },
+    // The navy family's own dark values, written out because a site's brand roles are set in both themes.
+    dark: {
+      primary: "#80b0ff",
+      "primary-hover": "#b5d1ff",
+      "primary-line": "#80b0ff",
+      on: "#80b0ff",
+      "on-hover": "#b5d1ff",
+    },
+    // And the family's own dark values under prefers-contrast: more.
+    more: {
+      dark: {
+        primary: "#adcdff",
+        "primary-hover": "#dbe9fe",
+        "primary-line": "#adcdff",
+        on: "#adcdff",
+        "on-hover": "#dbe9fe",
+      },
     },
   },
   foxing: {

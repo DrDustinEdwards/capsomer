@@ -9,6 +9,7 @@ import {
   part,
   type HeaderAccount,
   type HeaderExtra,
+  type HeaderGroup,
   type HeaderLink,
   type HeaderSection,
   type HeaderSwitcher,
@@ -17,6 +18,18 @@ import {
 } from "./site-header-parts.react.tsx";
 
 type RenderLink = NonNullable<SiteHeaderProps["renderLink"]>;
+
+/** A section's rows in the sheet: run together under the section's name, or, with sheetLabels "groups", each group
+ * under its own label as its wide panel heads its columns. */
+function sheetGroups(s: HeaderSection): HeaderGroup[] {
+  const groups = s.groups ?? [];
+  if (s.sheetLabels !== "groups")
+    return groups.length ? [{ label: s.label, links: groups.flatMap((g) => g.links) }] : [];
+  return groups.map((g, i) => ({
+    label: g.label ?? (i === 0 ? s.label : undefined),
+    links: g.links,
+  }));
+}
 
 export function HeaderSheet({
   id,
@@ -89,17 +102,17 @@ export function HeaderSheet({
               />
             )),
           )}
-          {sections
-            .filter((s) => s.groups)
-            .map((s) => (
+          {sections.map((s) =>
+            sheetGroups(s).map((g, i) => (
               <SheetGroup
-                key={s.id}
-                label={s.label}
-                links={(s.groups ?? []).flatMap((g) => g.links)}
+                key={`${s.id}-${i}`}
+                label={g.label}
+                links={g.links}
                 renderLink={renderLink}
                 onClose={closeSheet}
               />
-            ))}
+            )),
+          )}
           {sectionLinks.length > 0 ? (
             <SheetGroup
               label={linksLabel}

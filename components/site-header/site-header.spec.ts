@@ -537,6 +537,23 @@ eachTheme((theme) => {
     await expect(menu).toHaveAttribute("aria-expanded", "false");
   });
 
+  test("with sheetLabels set to groups, the sheet heads each of a section's groups with its own label; without it they run together under the section's name", async ({
+    page,
+  }) => {
+    await page.setViewportSize(PHONE);
+    await visitStates(page, "site-header", theme, "fh-sheet-columns");
+    const sheet = page.getByRole("dialog", { name: "Foxhound menu" });
+    await expect(sheet).toBeVisible();
+    await expect(sheet.locator(".cap-site-header-sheet-label")).toHaveText([
+      "Recovery",
+      "Disputes",
+      "Docs",
+      "More",
+    ]);
+    await expect(sheet.getByRole("link", { name: "Evidence packets" })).toBeVisible();
+    await expectNoAxeViolations(page);
+  });
+
   test("accessibility: the dashboard's sheet lists the switchers and every page, with Sign out pinned and in view", async ({
     page,
   }) => {

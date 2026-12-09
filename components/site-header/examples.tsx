@@ -220,6 +220,38 @@ const SURFACES: Record<string, () => ReactNode> = {
       </Hold>
     </Site>
   ),
+  "fh-sheet-columns": () => (
+    <Site family="amber">
+      <Hold press=".cap-site-header-menu">
+        <SiteHeader
+          {...fhPublic}
+          sections={[
+            {
+              id: "products",
+              label: "Products",
+              sheetLabels: "groups",
+              groups: [
+                {
+                  label: "Recovery",
+                  links: [
+                    { label: "Retries", href: "#retries" },
+                    { label: "Win-back emails", href: "#win-back" },
+                  ],
+                },
+                { label: "Disputes", links: [{ label: "Evidence packets", href: "#evidence" }] },
+              ],
+            },
+            {
+              id: "docs",
+              label: "Docs",
+              groups: [{ label: "Start here", links: [{ label: "Guides", href: "#guides" }] }],
+            },
+            { id: "pricing", label: "Pricing", href: "#pricing" },
+          ]}
+        />
+      </Hold>
+    </Site>
+  ),
   "fh-sheet": () => (
     <Site family="amber">
       <Hold press=".cap-site-header-menu">{admin(fhDashboard, "fh-sheet", FH_TILES, FH_ROWS)}</Hold>

@@ -71,6 +71,7 @@ replaces:
   logo={{ href: "/", label: "Foxing", mark: <FoxMark /> }}
   links="center"
   translucent
+  // A section's groups run together in the phone's sheet under its name; sheetLabels: "groups" heads each with its own label, as its panel does.
   sections={[{ id: "books", label: "Books", panel: <BooksPanel />, groups: [...] }, { id: "clubs", label: "Clubs", href: "/clubs" }]}
   extras={[{ id: "search", label: "Search", icon: <SearchIcon />, onClick: openSearch, keys: "/" }, { id: "join", label: "Join free", kind: "button", href: "/join" }]}
   signIn={{ href: "/sign-in" }}
