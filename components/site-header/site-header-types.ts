@@ -86,6 +86,10 @@ export interface HeaderSection {
   panel?: ReactNode;
   panelSize?: "wide";
   panelClassName?: string;
+  // "groups" lists each of the section's groups in the phone's sheet under its own label (the first, if it has none,
+  // under the section's name), as its wide panel's columns are headed. Left out, the groups run together under the
+  // section's name.
+  sheetLabels?: "groups";
 }
 
 // An extra: up to two icon controls and one button. `keys` is shown in its tip as key caps. An icon

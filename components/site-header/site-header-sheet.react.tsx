@@ -19,11 +19,11 @@ import {
 
 type RenderLink = NonNullable<SiteHeaderProps["renderLink"]>;
 
-/** A section's rows in the sheet. Groups that carry their own labels (a wide panel's columns) keep them, so the phone
- * shows the same headings the panel does; unlabelled groups run together under the section's name. */
+/** A section's rows in the sheet: run together under the section's name, or, with sheetLabels "groups", each group
+ * under its own label as its wide panel heads its columns. */
 function sheetGroups(s: HeaderSection): HeaderGroup[] {
   const groups = s.groups ?? [];
-  if (!groups.some((g) => g.label))
+  if (s.sheetLabels !== "groups")
     return groups.length ? [{ label: s.label, links: groups.flatMap((g) => g.links) }] : [];
   return groups.map((g, i) => ({
     label: g.label ?? (i === 0 ? s.label : undefined),

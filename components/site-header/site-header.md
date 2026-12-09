@@ -78,6 +78,8 @@ replaces:
 />
 ```
 
+On a phone a section's `groups` run together in the sheet under the section's name. Give the section `sheetLabels: "groups"` when its wide panel heads its columns, so the sheet heads each group with its own label the same way (the first group, if unlabeled, takes the section's name).
+
 ```html
 <li><form class="cap-site-header-form" method="post" action="/sign-out"><input type="hidden" name="token" value="…"><button type="submit" data-panel-close>Sign out</button></form></li>
 <li><form class="cap-site-header-form" method="post" action="/switch"><input type="hidden" name="workspace" value="w2"><button type="submit" data-panel-close>Field Office</button></form></li>

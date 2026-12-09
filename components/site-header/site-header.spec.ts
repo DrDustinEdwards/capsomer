@@ -537,7 +537,7 @@ eachTheme((theme) => {
     await expect(menu).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("the sheet keeps a section's labelled groups under their own labels, and runs unlabelled ones under the section's name", async ({
+  test("with sheetLabels set to groups, the sheet heads each of a section's groups with its own label; without it they run together under the section's name", async ({
     page,
   }) => {
     await page.setViewportSize(PHONE);

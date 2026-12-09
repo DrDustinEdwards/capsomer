@@ -2,4 +2,4 @@
 "capsomer": minor
 ---
 
-The site header's phone sheet keeps a section's group labels: a section whose groups carry labels (a wide panel's columns) lists each group under its own label, the first falling back to the section's name, instead of running every link together under the section's name. Sections with unlabelled groups are unchanged. txasm's buttons are the branch's navy (#002868) in light mode (`ownBrand` in its SITES entry); dark keeps the navy family's values.
+A site header section takes `sheetLabels: "groups"`: the phone's sheet then lists each of its groups under its own label, the first falling back to the section's name, as its wide panel heads its columns. Without it a section's groups run together under the section's name, as before, so no site's sheet changes until it opts in. txasm's buttons are the branch's navy (#002868) in light mode, set in its SITES entry (`ownBrand`, scoped to `[data-cap-site="txasm"]`); dark keeps the navy family's values, and no other site or family changes.

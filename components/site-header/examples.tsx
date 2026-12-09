@@ -229,6 +229,7 @@ const SURFACES: Record<string, () => ReactNode> = {
             {
               id: "products",
               label: "Products",
+              sheetLabels: "groups",
               groups: [
                 {
                   label: "Recovery",
@@ -243,7 +244,7 @@ const SURFACES: Record<string, () => ReactNode> = {
             {
               id: "docs",
               label: "Docs",
-              groups: [{ links: [{ label: "Guides", href: "#guides" }] }],
+              groups: [{ label: "Start here", links: [{ label: "Guides", href: "#guides" }] }],
             },
             { id: "pricing", label: "Pricing", href: "#pricing" },
           ]}
