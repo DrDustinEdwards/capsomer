@@ -266,11 +266,12 @@
       }
     }
   }
+  /* A group's heading reads as the parent of its links: their size, in the full ink and semibold, never a smaller gray
+     caption above bigger links. */
   .cap-site-header-panel-label {
     padding: var(--space-3) var(--space-4) var(--space-2);
-    color: var(--muted);
-    font-size: var(--fs-detail);
-    font-weight: var(--weight-medium);
+    color: var(--text);
+    font-weight: var(--weight-semibold);
   }
   .cap-site-header-panel hr {
     margin: var(--space-2) var(--space-2);
@@ -392,6 +393,10 @@
      start at the row's edge. By default every sheet keeps the column. */
   .cap-site-header[data-sheet-icons="auto"] .cap-site-header-sheet:not(:has(.cap-site-header-sheet-icon:not(:empty))) .cap-site-header-sheet-icon {
     display: none;
+  }
+  /* There the rows under a group's heading sit one step in from it, so the heading reads as their parent. */
+  .cap-site-header[data-sheet-icons="auto"] .cap-site-header-sheet:not(:has(.cap-site-header-sheet-icon:not(:empty))) .cap-site-header-sheet-label + .cap-site-header-sheet-list :is(a, button) {
+    padding-inline-start: calc(var(--space-4) + var(--space-4));
   }
   /* Two classes, so the dialog's own link color (.cap-dialog-body nav a) does not win. */
   .cap-dialog-body .cap-site-header-sheet-cta {

@@ -38,10 +38,11 @@
     --header-links-gap: var(--space-5-5);
     --header-chev-size: var(--fs-small);
     --header-link-gap: var(--space-2);
-    /* The phone sheet's group labels and rows. */
-    --header-sheet-label-ink: var(--muted);
-    --header-sheet-label-fs: var(--fs-detail);
-    --header-sheet-label-weight: var(--weight-medium);
+    /* The phone sheet's group labels and rows: a label is its rows' size, in the full ink and semibold, so it reads as
+       their heading rather than a caption smaller than they are. */
+    --header-sheet-label-ink: var(--text);
+    --header-sheet-label-fs: var(--header-sheet-row-fs);
+    --header-sheet-label-weight: var(--weight-semibold);
     --header-sheet-label-case: none;
     --header-sheet-label-tracking: normal;
     --header-sheet-row-fs: var(--fs-body);
