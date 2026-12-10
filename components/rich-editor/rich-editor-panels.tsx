@@ -4,7 +4,7 @@ import { rovingIndex } from "../hooks/hooks.ts";
 import { plural } from "@drdustinedwards/site-helpers/text";
 import type { Editor } from "@tiptap/core";
 import type { LinkTarget, Scaffold } from "../markdown-editor/markdown-editor.ts";
-import { isImeEnter } from "../shortcuts/shortcuts.ts";
+import { isImeEnter } from "../shortcuts/shortcut-registry.ts";
 import type { Palette, Upload } from "./rich-editor-types.ts";
 
 export function ImageStep(props: {

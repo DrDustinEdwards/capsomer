@@ -2,7 +2,7 @@
 // A message with Undo stays until dismissed (`z` runs it). A warning, a failed Undo or a failure
 // stays too, since a missing audit row cannot be found later.
 import { enhanceEach } from "../hooks/hooks.ts";
-import { isTyping, singleKeysOff } from "../shortcuts/shortcuts.ts";
+import { isTyping, singleKeysOff } from "../shortcuts/shortcut-registry.ts";
 import { glyphParts, type GlyphName } from "../status/status.ts";
 import { setStaticHtml } from "../trusted-html/trusted-html.ts";
 

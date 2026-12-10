@@ -7,7 +7,7 @@ import { part } from "../hooks/hooks.ts";
 import { COPIED_MS, COPY_FAILED_MS, copyText } from "../copy/copy.ts";
 import { openDialog, wireDialog } from "../dialog/dialog.ts";
 import { fail } from "../message/message.ts";
-import { isImeEnter } from "../shortcuts/shortcuts.ts";
+import { isImeEnter } from "../shortcuts/shortcut-registry.ts";
 import { glyphEl } from "../status/status.ts";
 import { createAutosave, type Autosave, type SaveState } from "./media-autosave.ts";
 import { chipsGroup } from "./media-filter.ts";

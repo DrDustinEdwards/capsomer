@@ -12,9 +12,8 @@ import {
   register,
   setSheetOpener,
   setSingleKeys,
-  singleKeysOn,
-  type Shortcut,
 } from "./shortcuts.ts";
+import { singleKeysOn, type Shortcut } from "./shortcut-registry.ts";
 import { capName, grouped, keyCaps } from "./shortcut-keys.ts";
 
 export function useShortcut(

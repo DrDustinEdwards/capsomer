@@ -2,7 +2,7 @@
 // jump between apps with G and 1 to 9. The header's behavior is the site header's, attached by enhance().
 import { enhanceEach, readStored, reducedMotion, writeStored } from "../hooks/hooks.ts";
 import { DEFAULT_PREF } from "../shell/shell.ts";
-import { isTyping, singleKeysOff } from "../shortcuts/shortcuts.ts";
+import { isTyping, singleKeysOff } from "../shortcuts/shortcut-registry.ts";
 import { enhance as enhanceHeader } from "../site-header/site-header.ts";
 import { attach as attachTip, hideTip } from "../tooltip/tooltip.ts";
 

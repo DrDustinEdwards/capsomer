@@ -1,7 +1,7 @@
 // The row list's behavior: j and k move keyboard focus between the rows' title links. Focus itself
 // moves (no second selection), so Enter follows the link and a screen reader reads the row it lands on.
 // No framework; the React wrapper uses the same functions.
-import { isImeEnter, isTyping, singleKeysOff } from "../shortcuts/shortcuts.ts";
+import { isImeEnter, isTyping, singleKeysOff } from "../shortcuts/shortcut-registry.ts";
 
 export function rowTargets(list: ParentNode): HTMLElement[] {
   return Array.from(

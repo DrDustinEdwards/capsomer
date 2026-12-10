@@ -6,7 +6,8 @@ import { confirm } from "../confirm-dialog/confirm-dialog.ts";
 import { toggleGroup } from "../disclosure/disclosure.ts";
 import { ensureRegion, say } from "../message/message.ts";
 import { queueKey } from "../row-list/row-list.ts";
-import { enhance as enhanceShortcuts, register, singleKeysOff } from "../shortcuts/shortcuts.ts";
+import { enhance as enhanceShortcuts, register } from "../shortcuts/shortcuts.ts";
+import { singleKeysOff } from "../shortcuts/shortcut-registry.ts";
 import { enhance as enhanceTime, nowFor } from "../time/time.ts";
 import {
   ACTION_KEY,

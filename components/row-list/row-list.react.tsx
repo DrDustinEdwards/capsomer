@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { PlainForm, type FormComponent } from "../plain-form/plain-form.react.tsx";
-import { isImeEnter } from "../shortcuts/shortcuts.ts";
+import { isImeEnter } from "../shortcuts/shortcut-registry.ts";
 import { attachRowList } from "./row-list.ts";
 import { plainLink } from "../hooks/hooks.react.tsx";
 

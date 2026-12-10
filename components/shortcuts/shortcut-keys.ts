@@ -1,7 +1,8 @@
 // What a shortcut looks like to a reader: the key caps, their spoken names, and the registry grouped for the sheet.
 // In its own module, apart from the registry (shortcuts.ts), so the registry that every page loads does not carry
 // code only the "?" sheet and the command menu use. Both load lazily; a bundler keeps this with them.
-import { isMac, list, parseStep, stepsOf, type Shortcut } from "./shortcuts.ts";
+import { list } from "./shortcuts.ts";
+import { isMac, parseStep, stepsOf, type Shortcut } from "./shortcut-registry.ts";
 
 export function grouped(): Array<{ group: string; items: Shortcut[] }> {
   const out: Array<{ group: string; items: Shortcut[] }> = [];

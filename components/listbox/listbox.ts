@@ -7,7 +7,7 @@
 // means one thing only: this value is chosen (single or multi selection).
 
 import { uid } from "../hooks/hooks.ts";
-import { isImeEnter } from "../shortcuts/shortcuts.ts";
+import { isImeEnter } from "../shortcuts/shortcut-registry.ts";
 import {
   TYPEAHEAD_MS,
   emptyText,
