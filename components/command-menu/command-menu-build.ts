@@ -1,6 +1,6 @@
 // The command menu's markup and its answer box: buildMenu makes exactly the contract on the doc page, startAnswer fills
 // the region under the list (command-menu.ts wires them).
-import { keysFragment } from "../shortcuts/shortcuts.ts";
+import { keysFragment } from "../shortcuts/shortcut-keys.ts";
 import { uid } from "../hooks/hooks.ts";
 import { type Command, markQuery, groupCommands } from "./command-menu-model.ts";
 

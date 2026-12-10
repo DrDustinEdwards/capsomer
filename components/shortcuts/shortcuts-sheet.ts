@@ -5,13 +5,12 @@ import { uid } from "../hooks/hooks.ts";
 import {
   SINGLE_KEYS_NOTE,
   fire,
-  grouped,
   isImeEnter,
-  keysFragment,
   modifiedShortcutFor,
   setSingleKeys,
   singleKeysOn,
 } from "./shortcuts.ts";
+import { grouped, keysFragment } from "./shortcut-keys.ts";
 
 export function renderSheetList(container: HTMLElement): void {
   container.replaceChildren();
