@@ -36,20 +36,37 @@
     inline-size: 3rem;
     text-align: center;
   }
-  /* Too narrow for one row (a phone): two rows with the same edges. Pages on the left and the page count on the
-     right, then zoom out and zoom in at those same two edges with the value between them. */
+  /* Too narrow for one row (a phone): the four buttons share the first row, pages on the left and zoom on the right,
+     and what they report sits under them, the page count under the page buttons and the zoom under the zoom buttons.
+     The zoom group takes both rows as a subgrid, so it stays one group and its value still lines up with the count. */
   @container cap-pdf (inline-size < 30rem) {
     .cap-pdf-bar {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: 1fr auto;
+      row-gap: var(--space-1);
+    }
+    .cap-pdf-bar .cap-btn {
+      padding-inline: var(--space-2);
+    }
+    .cap-pdf-bar > .cap-btn-group {
+      grid-area: 1 / 1;
+      justify-self: start;
     }
     .cap-pdf-status {
-      justify-self: end;
+      grid-area: 2 / 1;
     }
     .cap-pdf-zoom {
-      grid-column: 1 / -1;
-      justify-content: space-between;
+      grid-area: 1 / 2 / span 2;
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-template-columns: auto auto;
+      align-items: center;
       margin-inline-start: 0;
+    }
+    .cap-pdf-zoom-value {
+      grid-area: 2 / 1 / auto / -1;
+      inline-size: auto;
+      text-align: end;
     }
   }
   .cap-pdf-page {
