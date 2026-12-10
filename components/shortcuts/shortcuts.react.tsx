@@ -8,9 +8,6 @@ import {
 } from "../dialog/dialog.react.tsx";
 import {
   SINGLE_KEYS_NOTE,
-  capName,
-  grouped,
-  keyCaps,
   modifiedShortcutFor,
   register,
   setSheetOpener,
@@ -18,6 +15,7 @@ import {
   singleKeysOn,
   type Shortcut,
 } from "./shortcuts.ts";
+import { capName, grouped, keyCaps } from "./shortcut-keys.ts";
 
 export function useShortcut(
   key: string | string[],
