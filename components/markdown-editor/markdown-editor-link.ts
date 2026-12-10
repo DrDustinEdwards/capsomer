@@ -3,7 +3,7 @@
 import { h } from "../hooks/hooks.ts";
 import { plural } from "@drdustinedwards/site-helpers/text";
 import { type Listbox, createListbox } from "../listbox/listbox.ts";
-import { isImeEnter } from "../shortcuts/shortcuts.ts";
+import { isImeEnter } from "../shortcuts/shortcut-registry.ts";
 import { type EditorContext, dismiss, floating } from "./markdown-editor-dom.ts";
 import {
   LINK_RESULT_LIMIT,

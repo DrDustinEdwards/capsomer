@@ -2,7 +2,7 @@
 // the shared dialog (focus starts on Cancel; a click outside does nothing, so a typed reason is never lost).
 
 import { part } from "../hooks/hooks.ts";
-import { isImeEnter } from "../shortcuts/shortcuts.ts";
+import { isImeEnter } from "../shortcuts/shortcut-registry.ts";
 import { errorText, isBusy, openDialog, setDialogBusy, wireDialog } from "../dialog/dialog.ts";
 
 // The typed-word guard lives in confirm-server.ts, which a Worker imports without the DOM code.

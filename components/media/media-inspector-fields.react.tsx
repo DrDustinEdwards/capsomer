@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { isImeEnter } from "../shortcuts/shortcuts.ts";
+import { isImeEnter } from "../shortcuts/shortcut-registry.ts";
 import { parseTags, type MediaFields, type MediaRecord } from "./media.ts";
 import { Wrap } from "./media-inspector-parts.react.tsx";
 import type { MediaInspectorProps } from "./media.react.tsx";

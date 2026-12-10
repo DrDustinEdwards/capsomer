@@ -10,7 +10,7 @@ import { closeDialog, openDialog, wireDialog } from "../dialog/dialog.ts";
 import { escapeHtml } from "@dustinedwards/site-runtime/html";
 import { listenInto, rovingIndex } from "../hooks/hooks.ts";
 import { place } from "../popover/popover.ts";
-import { registerKey } from "../shortcuts/shortcuts.ts";
+import { registerKey } from "../shortcuts/shortcut-registry.ts";
 import { attach as attachTip, hideTip } from "../tooltip/tooltip.ts";
 
 // A count is a glance: past 99 it says 99+. The accessible name keeps the real count.

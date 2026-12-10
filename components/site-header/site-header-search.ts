@@ -1,7 +1,7 @@
 // The header's search behavior, in its own module so only a header with search loads it.
 import { plural } from "@drdustinedwards/site-helpers/text";
 import { listenInto } from "../hooks/hooks.ts";
-import { isImeEnter, registerKey } from "../shortcuts/shortcuts.ts";
+import { isImeEnter, registerKey } from "../shortcuts/shortcut-registry.ts";
 import { hideTip } from "../tooltip/tooltip.ts";
 import {
   type SearchHit,

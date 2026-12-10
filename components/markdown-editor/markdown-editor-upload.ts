@@ -3,7 +3,7 @@
 // refuses an undescribed upload anyway), so the file is sent once, with its alt text or its
 // decorative choice, and nothing is uploaded for an image they cancel.
 import { h } from "../hooks/hooks.ts";
-import { isImeEnter } from "../shortcuts/shortcuts.ts";
+import { isImeEnter } from "../shortcuts/shortcut-registry.ts";
 import { type EditorContext } from "./markdown-editor-dom.ts";
 import { blockEdit, defaultImageMarkdown } from "./markdown-editor-edits.ts";
 

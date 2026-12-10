@@ -3,7 +3,7 @@ import { Fragment, useEffect, useId, useState, type ReactNode } from "react";
 import { Button } from "../button/button.react.tsx";
 import { Empty } from "../empty/empty.react.tsx";
 import { isTypingKey } from "../row-list/row-list.ts";
-import { singleKeysOff } from "../shortcuts/shortcuts.ts";
+import { singleKeysOff } from "../shortcuts/shortcut-registry.ts";
 import { LATER_HOUR } from "../time/time.ts";
 import { Spinner } from "../skeleton/skeleton.react.tsx";
 import { useOptionalMessage } from "../message/message.react.tsx";

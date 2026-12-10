@@ -1,5 +1,5 @@
 import { Icon, iconChevronRight } from "../icons/icons.react.tsx";
-import { isImeEnter } from "../shortcuts/shortcuts.ts";
+import { isImeEnter } from "../shortcuts/shortcut-registry.ts";
 import {
   useId,
   useLayoutEffect,

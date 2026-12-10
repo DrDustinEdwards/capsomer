@@ -2,7 +2,7 @@
 // (draft-compare-render.ts) touch nothing at import time, so a server can use them; enhance(root) wires the behavior here.
 // The HTML holds every view so a reader without script gets all of it; the bar's radios choose which shows, in CSS.
 
-import { singleKeysOff } from "../shortcuts/shortcuts.ts";
+import { singleKeysOff } from "../shortcuts/shortcut-registry.ts";
 import { isTypingKey, listOwnsKeys } from "../row-list/row-list.ts";
 import { type CompareView, STORAGE_KEY, VIEWS } from "./draft-compare-render.ts";
 import { enhanceEach, readStored, writeStored } from "../hooks/hooks.ts";

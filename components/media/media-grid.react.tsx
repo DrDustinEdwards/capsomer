@@ -1,5 +1,5 @@
 import { type KeyboardEvent, type ReactNode, useCallback, useId, useRef } from "react";
-import { singleKeysOff } from "../shortcuts/shortcuts.ts";
+import { singleKeysOff } from "../shortcuts/shortcut-registry.ts";
 import { percent } from "../meter/meter.ts";
 import { Glyph } from "../status/status.react.tsx";
 import {

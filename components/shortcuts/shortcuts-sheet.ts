@@ -2,14 +2,8 @@
 // In its own module so a page loads it only when the sheet is first asked for (shortcuts.ts).
 import { openDialog, wireDialog } from "../dialog/dialog.ts";
 import { uid } from "../hooks/hooks.ts";
-import {
-  SINGLE_KEYS_NOTE,
-  fire,
-  isImeEnter,
-  modifiedShortcutFor,
-  setSingleKeys,
-  singleKeysOn,
-} from "./shortcuts.ts";
+import { fire, isImeEnter, singleKeysOn } from "./shortcut-registry.ts";
+import { SINGLE_KEYS_NOTE, modifiedShortcutFor, setSingleKeys } from "./shortcuts.ts";
 import { grouped, keysFragment } from "./shortcut-keys.ts";
 
 export function renderSheetList(container: HTMLElement): void {

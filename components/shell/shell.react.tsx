@@ -1,7 +1,7 @@
 import { Fragment, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Dialog, DialogBody, DialogHeader, DialogTitle } from "../dialog/dialog.react.tsx";
 import { readStored, writeStored } from "../hooks/hooks.ts";
-import { registerKey } from "../shortcuts/shortcuts.ts";
+import { registerKey } from "../shortcuts/shortcut-registry.ts";
 import { DEFAULT_PREF } from "./shell.ts";
 import { plainLink } from "../hooks/hooks.react.tsx";
 

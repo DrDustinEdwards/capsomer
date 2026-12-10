@@ -8,7 +8,7 @@
 // bulk actions media-bulk.ts.
 
 import { enhance as enhanceMeters } from "../meter/meter.ts";
-import { isImeEnter, singleKeysOff } from "../shortcuts/shortcuts.ts";
+import { isImeEnter, singleKeysOff } from "../shortcuts/shortcut-registry.ts";
 import { type BulkHandler } from "../bulk-bar/bulk-bar.ts";
 import { type MediaRecord } from "./media-record.ts";
 import { bands, nextTile, type Direction } from "./media-grid.ts";

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, useLayoutEffe
 import { Dialog } from "../dialog/dialog.react.tsx";
 import { filterCommands, step } from "../listbox/listbox.ts";
 import { Listbox, ListboxEmpty, Option, OptionGroup } from "../listbox/listbox.react.tsx";
-import { isImeEnter, register } from "../shortcuts/shortcuts.ts";
+import { register } from "../shortcuts/shortcuts.ts";
+import { isImeEnter } from "../shortcuts/shortcut-registry.ts";
 import { Keys } from "../shortcuts/shortcuts.react.tsx";
 import {
   ANSWER_LABEL,

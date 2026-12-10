@@ -1,7 +1,7 @@
 // The tree after the WAI-ARIA tree pattern. With no script it is nested lists with every link working; `enhance` adds roles,
 // closed branches, one tab stop, selection and moving. The tree owns no storage: a move is a cancelable `cap:tree-move` event.
 
-import { isImeEnter } from "../shortcuts/shortcuts.ts";
+import { isImeEnter } from "../shortcuts/shortcut-registry.ts";
 import { TYPEAHEAD_MS, type TypeaheadState, nextTypeahead } from "../listbox/listbox.ts";
 import { announcer, moveNode, startPointerDrag } from "../sortable-list/sortable-list.ts";
 import {
