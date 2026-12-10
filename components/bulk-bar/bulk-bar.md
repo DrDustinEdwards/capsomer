@@ -92,6 +92,16 @@ import { BulkBar } from "capsomer/react/bulk-bar";
   ]} />
 ```
 
+## Labels
+
+The React bar's own words are the defaults of its `labels` prop: "Select all {n} in view", "Clear selection", "Dismiss results", "Nothing selected", "Done" and "Not done". An app whose labels are in Title Case passes its own; any it leaves out keep the default. `selectAll` is a function of the total, so the number sits where the app's wording puts it.
+
+```tsx
+<BulkBar labels={{ selectAll: (n) => `Select All ${n} In View`, clearSelection: "Clear Selection", dismissResults: "Dismiss Results", nothingSelected: "Nothing Selected", done: "Done", notDone: "Not Done" }} … />
+```
+
+In the HTML, the words are the markup's own: `data-cap-label` on Select all, and the text of the other controls.
+
 ## Accessibility
 
 | Key | Does |

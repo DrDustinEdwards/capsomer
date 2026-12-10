@@ -5,6 +5,10 @@ import {
   expectNoAxeViolations,
   visitStates,
 } from "../../test/helpers.ts";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+// The wrapper is imported as the package ships it (compiled by npm run build); Playwright rewrites the JSX of any .tsx file a spec imports.
+import { BulkBar } from "../../dist/components/bulk-bar/bulk-bar.react.js";
 import { countText, fillCount, orderOutcomes, outcomeSummary, previewItems } from "./bulk-bar.ts";
 
 const check = (page: Page, list: string, n: number) =>
@@ -41,6 +45,59 @@ test("behavior: the outcome list's line counts what was done, and refusals come 
     "a",
     "c",
   ]);
+});
+
+// The specimens are HTML, so the React bar's words are read from the markup a site's server renders.
+// "Nothing selected" shows only once the page has loaded, so it is not in the server markup.
+test("behavior: the React bar's words are its defaults, and labels replaces each one", () => {
+  const props = {
+    items: [{ id: "a", label: "Notes" }],
+    actions: [{ id: "archive", label: "Archive" }],
+    onClear: () => {},
+    total: 24,
+    onSelectAll: () => {},
+    outcomes: [
+      { id: "a", label: "Notes", ok: true },
+      { id: "b", label: "Draft", ok: false, message: "Changed since." },
+    ],
+    onDismissOutcomes: () => {},
+  };
+  const text = (extra?: object) =>
+    renderToStaticMarkup(createElement(BulkBar, { ...props, ...extra }))
+      .replace(/<svg.*?<\/svg>/g, "")
+      .replace(/<[^>]+>/g, "|");
+  const words = (html: string) => html.split("|").filter(Boolean);
+  const plain = words(text());
+  expect(plain).toEqual(
+    expect.arrayContaining(["Select all 24 in view", "Clear selection", "Dismiss results"]),
+  );
+  expect(plain).toEqual(expect.arrayContaining(["Not done", "Done"]));
+  const custom = words(
+    text({
+      labels: {
+        selectAll: (n: number) => `Select All ${n} In View`,
+        clearSelection: "Clear Selection",
+        dismissResults: "Dismiss Results",
+        done: "Done!",
+        notDone: "Not Done",
+      },
+    }),
+  );
+  expect(custom).toEqual(
+    expect.arrayContaining([
+      "Select All 24 In View",
+      "Clear Selection",
+      "Dismiss Results",
+      "Done!",
+      "Not Done",
+    ]),
+  );
+  for (const old of ["Select all 24 in view", "Clear selection", "Dismiss results", "Not done"])
+    expect(custom).not.toContain(old);
+  // A label left out keeps its default.
+  expect(words(text({ labels: { clearSelection: "Clear" } }))).toEqual(
+    expect.arrayContaining(["Clear", "Select all 24 in view", "Dismiss results"]),
+  );
 });
 
 eachTheme((theme) => {

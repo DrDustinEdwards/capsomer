@@ -5,7 +5,7 @@ summary: "The shared structure of every admin area and dashboard, with a side me
 group: pattern
 parts: [css, behavior, react]
 tool: native + own JavaScript
-states: [expanded, current app tile, badge on another app, menu collapsed to icons, collapsed name shown, name shown, account menu open, user variant, user variant collapsed, reading column, comfortable density, page transitions, phone tab bar, phone sheet, phone count past 99]
+states: [expanded, current app tile, badge on another app, menu collapsed to icons, collapsed name shown, name shown, account menu open, user variant, user variant collapsed, reading column, comfortable density, page transitions, Title Case labels, phone tab bar, phone sheet, phone count past 99]
 added: 0.4.0
 updated: 0.100.0
 source: Dustin's pick of 2026-10-06 (capsomer/research/admin-shell-findings.md); the flagship design canvas "Flagship Shell: Capsid Portal"; the Portal's own App.tsx
@@ -46,6 +46,16 @@ replaces:
   <nav class="cap-site-tabs" aria-label="Sections">[up to five links]</nav>
 </div>
 ```
+
+## Labels
+
+The React shell's three phrases, "Collapse menu", "Expand menu" and "Refresh", are the defaults of its `labels` prop. An app whose labels are in Title Case passes its own; any it leaves out keep the default. Each is the control's name, its visible words and its tip.
+
+```tsx
+<AdminShell labels={{ collapseMenu: "Collapse Menu", expandMenu: "Expand Menu", refresh: "Refresh" }} …>
+```
+
+In the HTML, `data-cap-collapse-label` and `data-cap-expand-label` on the collapse control give the two names the script writes when the menu changes.
 
 ## Accessibility
 

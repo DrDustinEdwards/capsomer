@@ -9,6 +9,14 @@ import type {
 import type { Suggest } from "../site-header/site-header.ts";
 import type { FamilyAppId } from "./apps.tsx";
 
+// The shell's own visible words, for an app whose labels are not sentence case. Any you leave out
+// keep these defaults.
+export interface AdminShellLabels {
+  collapseMenu: string;
+  expandMenu: string;
+  refresh: string;
+}
+
 // One of the current app's pages. `group` puts consecutive entries under one label.
 export interface AdminEntry {
   id: string;
@@ -183,5 +191,8 @@ export interface AdminShellProps {
   // header, strip and menu stay put. Off by default; reduced motion and browsers without the API
   // get no animation. The app wraps its page change in `startPageTransition` (a flushSync inside).
   transition?: boolean;
+  // Replacements for "Collapse menu", "Expand menu" and "Refresh" (the name, the visible words and
+  // the tip of each).
+  labels?: Partial<AdminShellLabels>;
   children: ReactNode;
 }
