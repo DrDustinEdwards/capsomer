@@ -46,7 +46,9 @@ export function setMenu(shell: HTMLElement, collapsed: boolean, remember = true)
   else delete shell.dataset.menu;
   const toggle = shell.querySelector<HTMLButtonElement>("[data-cap-part='menu-toggle']");
   if (toggle) {
-    const name = collapsed ? "Expand menu" : "Collapse menu";
+    const name = collapsed
+      ? (toggle.dataset.capExpandLabel ?? "Expand menu")
+      : (toggle.dataset.capCollapseLabel ?? "Collapse menu");
     toggle.setAttribute("aria-expanded", String(!collapsed));
     toggle.setAttribute("aria-label", name);
     for (const text of toggle.querySelectorAll(

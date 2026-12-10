@@ -92,6 +92,10 @@ import { BulkBar } from "capsomer/react/bulk-bar";
   ]} />
 ```
 
+```tsx
+<BulkBar labels={{ selectAll: (n) => `Select All ${n} In View`, clearSelection: "Clear Selection", dismissResults: "Dismiss Results", nothingSelected: "Nothing Selected", done: "Done", notDone: "Not Done" }} … />
+```
+
 ## Accessibility
 
 | Key | Does |

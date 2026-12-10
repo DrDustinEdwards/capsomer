@@ -525,6 +525,24 @@ eachTheme((theme) => {
     expect([...looks]).toHaveLength(1);
   });
 
+  test("behavior: labels replaces the collapse, expand and refresh words, and the menu toggle keeps them", async ({
+    page,
+  }) => {
+    await visitStates(page, "admin-shell", theme, "labels");
+    const toggle = page.locator("[data-cap-part='menu-toggle']");
+    await expect(toggle).toHaveAccessibleName("Collapse Menu");
+    await expect(toggle.locator(".cap-admin-label")).toHaveText("Collapse Menu");
+    const refresh = page.locator("[data-cap-part='refresh']");
+    await expect(refresh).toHaveAccessibleName("Refresh Page");
+    await expect(refresh.locator(".cap-admin-tip-text")).toHaveText("Refresh Page");
+    await toggle.click();
+    await expect(toggle).toHaveAccessibleName("Expand Menu");
+    await expect(toggle.locator(".cap-admin-label")).toHaveText("Expand Menu");
+    await expect(toggle.locator(".cap-admin-tip-text")).toHaveText("Expand Menu");
+    await toggle.click();
+    await expect(toggle).toHaveAccessibleName("Collapse Menu");
+  });
+
   test("behavior: the collapse control's name shows only while collapsed, where it is opaque, whole and covers no neighbor", async ({
     page,
   }) => {

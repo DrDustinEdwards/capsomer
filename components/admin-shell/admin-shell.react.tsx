@@ -46,6 +46,7 @@ export type {
   AdminBadge,
   AdminCrumb,
   AdminEntry,
+  AdminShellLabels,
   AdminShellProps,
 } from "./admin-shell-types.ts";
 export { ACCESS_LOGOUT, currentEntryId, startPageTransition } from "./admin-shell.ts";
@@ -82,8 +83,12 @@ export function AdminShell(props: AdminShellProps) {
     collapseKey = "[",
     renderLink = plainLink,
     mainProps,
+    labels,
     children,
   } = props;
+  const collapseLabel = labels?.collapseMenu ?? "Collapse menu";
+  const expandLabel = labels?.expandMenu ?? "Expand menu";
+  const refreshLabel = labels?.refresh ?? "Refresh";
   const owner = variant === "owner";
   // The page you are on, from the address, for entries that do not say.
   const derived = pathname === undefined ? undefined : currentEntryId(pathname, props.nav);
@@ -392,20 +397,22 @@ export function AdminShell(props: AdminShellProps) {
           type="button"
           className="cap-admin-collapse"
           data-cap-part="menu-toggle"
-          aria-label={collapsed ? "Expand menu" : "Collapse menu"}
+          aria-label={collapsed ? expandLabel : collapseLabel}
+          data-cap-collapse-label={labels?.collapseMenu}
+          data-cap-expand-label={labels?.expandMenu}
           aria-expanded={!collapsed}
           aria-controls="cap-admin-menu"
           onClick={() => setCollapsed(!collapsed)}
         >
           <Icon d={collapsed ? EXPAND_D : COLLAPSE_D} />
-          <span className="cap-admin-label">{collapsed ? "Expand menu" : "Collapse menu"}</span>
+          <span className="cap-admin-label">{collapsed ? expandLabel : collapseLabel}</span>
           {collapseKey ? (
             <span className="cap-keys" aria-hidden="true">
               <kbd>{collapseKey}</kbd>
             </span>
           ) : null}
           <Tip
-            text={collapsed ? "Expand menu" : "Collapse menu"}
+            text={collapsed ? expandLabel : collapseLabel}
             keys={collapseKey || undefined}
             offset={12}
             describe={false}
@@ -462,12 +469,12 @@ export function AdminShell(props: AdminShellProps) {
                   type="button"
                   className="cap-admin-btn"
                   data-cap-part="refresh"
-                  aria-label="Refresh"
+                  aria-label={refreshLabel}
                   aria-busy={refreshing || undefined}
                   onClick={onRefresh}
                 >
                   <Icon d={REFRESH_D} />
-                  <Tip text="Refresh" keys={refreshShortcut} side="bottom" offset={6} />
+                  <Tip text={refreshLabel} keys={refreshShortcut} side="bottom" offset={6} />
                 </button>
               )}
             </div>

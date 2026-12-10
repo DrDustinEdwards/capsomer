@@ -409,6 +409,12 @@ const SPECIMENS: Record<string, () => ReactNode> = {
   ),
   transition: () => <Transitioning />,
   "own-title": () => <OwnTitle />,
+  labels: () => (
+    <Shell
+      name="labels"
+      labels={{ collapseMenu: "Collapse Menu", expandMenu: "Expand Menu", refresh: "Refresh Page" }}
+    />
+  ),
   minimal: () => (
     <AdminShell app="foxhound" nav={nav} page={FIRST_PAGE} prefKey={key("minimal")}>
       <Page />

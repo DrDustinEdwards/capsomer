@@ -18,6 +18,26 @@ import { useCleanId, useHydrated } from "../hooks/hooks.react.tsx";
 
 export type { BulkOutcome };
 
+// The bar's own visible words, for an app whose labels are not sentence case. Any you leave out keep
+// these defaults; `selectAll` takes the total, so the count sits where the app's language puts it.
+export interface BulkBarLabels {
+  selectAll: (total: number) => string;
+  clearSelection: string;
+  dismissResults: string;
+  nothingSelected: string;
+  done: string;
+  notDone: string;
+}
+
+const DEFAULT_LABELS: BulkBarLabels = {
+  selectAll: (total) => fillCount("Select all {n} in view", total),
+  clearSelection: "Clear selection",
+  dismissResults: "Dismiss results",
+  nothingSelected: "Nothing selected",
+  done: "Done",
+  notDone: "Not done",
+};
+
 export interface BulkBarAction {
   id: string;
   label: ReactNode;
@@ -67,6 +87,9 @@ export interface BulkBarProps {
   outcomes?: readonly BulkOutcome[];
   // Dismiss results; shown only once the page has loaded.
   onDismissOutcomes?: () => void;
+  // Replacements for the bar's own words: Select all, Clear selection, Dismiss results, Nothing
+  // selected, and the Done and Not done of each result.
+  labels?: Partial<BulkBarLabels>;
 }
 
 export function BulkBar({
@@ -84,7 +107,9 @@ export function BulkBar({
   prompt,
   outcomes = [],
   onDismissOutcomes,
+  labels: custom,
 }: BulkBarProps) {
+  const labels = { ...DEFAULT_LABELS, ...custom };
   const mounted = useHydrated();
   const resultsId = `${useCleanId()}-results`;
   const showing = outcomes.length > 0;
@@ -144,7 +169,7 @@ export function BulkBar({
           : !mounted && form && prompt
             ? prompt
             : showing && mounted
-              ? "Nothing selected"
+              ? labels.nothingSelected
               : ""}
         {shown > 0 && detail ? (
           <>
@@ -161,7 +186,7 @@ export function BulkBar({
           data-cap-part="select-all"
           onClick={onSelectAll}
         >
-          {fillCount("Select all {n} in view", total)}
+          {labels.selectAll(total)}
         </button>
       ) : null}
       <div className="cap-bulk-actions">
@@ -202,7 +227,7 @@ export function BulkBar({
         data-variant="quiet"
         onClick={onClear}
       >
-        Clear selection
+        {labels.clearSelection}
       </button>
       {showing ? (
         <div
@@ -219,7 +244,7 @@ export function BulkBar({
               <li key={o.id} data-ok={String(o.ok)}>
                 <span className="cap-status" data-tone={o.ok ? "ok" : "crit"}>
                   <Glyph name={o.ok ? "ok" : "crit"} />
-                  {o.ok ? "Done" : "Not done"}
+                  {o.ok ? labels.done : labels.notDone}
                 </span>{" "}
                 <span className="cap-bulk-result-label">{o.label}</span>
                 {o.message ? (
@@ -248,7 +273,7 @@ export function BulkBar({
               hidden={!mounted}
               onClick={onDismissOutcomes}
             >
-              Dismiss results
+              {labels.dismissResults}
             </button>
           ) : null}
         </div>
