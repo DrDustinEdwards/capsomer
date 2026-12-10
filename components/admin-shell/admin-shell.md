@@ -47,15 +47,9 @@ replaces:
 </div>
 ```
 
-## Labels
-
-The React shell's three phrases, "Collapse menu", "Expand menu" and "Refresh", are the defaults of its `labels` prop. An app whose labels are in Title Case passes its own; any it leaves out keep the default. Each is the control's name, its visible words and its tip.
-
 ```tsx
 <AdminShell labels={{ collapseMenu: "Collapse Menu", expandMenu: "Expand Menu", refresh: "Refresh" }} …>
 ```
-
-In the HTML, `data-cap-collapse-label` and `data-cap-expand-label` on the collapse control give the two names the script writes when the menu changes.
 
 ## Accessibility
 
