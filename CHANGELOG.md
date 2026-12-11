@@ -3,6 +3,13 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 0.173.0
+
+### Minor Changes
+
+- Four admin pieces move in from a site. New AdminList (react entry admin-list, state entry behavior/admin-list) puts the search, filters, sortable columns, paging, ticked rows and bulk actions in the address, so it works without script; its state half takes a URL or search params and a link renderer, never a router, and every word is overridable through a labels prop. New DateTimeline (react entry date-timeline) shows dated steps with the next one marked. StatTiles takes layout balanced and a widest prop, so the last row is never one small tile alone. AdminShell takes foldedGroups, onFoldGroup and openGroups to fold menu groups with a native disclosure, and a new admin-shell-fold entry reads and writes the folded groups in a cookie. Nothing existing changes unless a site passes the new props.
+- The React admin shell and bulk action bar take an optional `labels` prop for their own visible words, so a site whose labels are in Title Case can say them its way. `AdminShell` labels: `collapseMenu`, `expandMenu` and `refresh` (each one is the control's name, its visible words and its tip). `BulkBar` labels: `selectAll` (a function that takes the total and returns the words), `clearSelection`, `dismissResults`, `nothingSelected`, `done` and `notDone`. Any label you leave out keeps today's words, so no site changes unless it passes `labels`. The admin shell's collapse control also reads `data-cap-collapse-label` and `data-cap-expand-label` for the same two words when the script renames it. No token, class or other HTML contract changed.
+
 ## 0.172.0
 
 ### Minor Changes
