@@ -1,0 +1,156 @@
+/* Layer order repeated so this file is safe in any import order: the first statement fixes it (css/layers.css). */
+@layer cap.reset, cap.tokens, cap.base, cap.components, cap.utilities;
+
+/* An admin list (admin-list.md): the filter bar, the table, the pager and the bulk bar in one column. The table, the
+   filter bar, the pager and the bulk bar bring their own sheets; this one only sets how they sit together. */
+@layer cap.components {
+  .cap-admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-inline-size: 0;
+
+    /* The gap is the list's; the bar's own margin would double it. */
+    & .cap-admin-list-bar {
+      margin-block-end: 0;
+    }
+    /* The search box takes the room the filters leave. */
+    & .cap-admin-list-bar .cap-filter-bar-fields > :first-child {
+      flex: 1 1 18rem;
+      max-inline-size: 30rem;
+    }
+  }
+
+  /* The next rows are loading: a bar runs along the table's top edge and the pointer says so. The rows keep their
+     full color, so they stay readable (and at their contrast) while the page waits. */
+  .cap-admin-list[data-pending] .cap-admin-list-table {
+    position: relative;
+    cursor: progress;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      block-size: var(--line-w-bar);
+      background: var(--accent-text);
+      pointer-events: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cap-admin-list[data-pending] .cap-admin-list-table::after {
+      animation: cap-admin-list-wait var(--dur-wait) var(--ease-in-out) infinite alternate;
+    }
+    @keyframes cap-admin-list-wait {
+      from {
+        opacity: var(--opacity-faint);
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    .cap-admin-list[data-pending] .cap-admin-list-table::after {
+      background: Highlight;
+    }
+  }
+
+  .cap-admin-list-table {
+    & .cap-admin-list-tick {
+      inline-size: var(--target);
+      padding-inline-end: 0;
+    }
+    /* The action cell keeps to its content. */
+    & .cap-admin-list-action {
+      inline-size: 1%;
+      white-space: nowrap;
+      text-align: end;
+    }
+    /* The name is the row's link, without an underline: the accent carries it. */
+    & th[scope="row"] {
+      font-weight: var(--weight-semibold);
+
+      & a {
+        text-decoration: none;
+        font-weight: var(--weight-semibold);
+      }
+    }
+    & a.cap-table-sort {
+      text-decoration: none;
+    }
+    /* A row's open form or notes, across the whole table. */
+    & .cap-admin-list-detail > td {
+      padding-block: var(--space-3);
+      background: color-mix(in srgb, var(--text) 3%, transparent);
+    }
+  }
+
+  /* A table never scrolls sideways on a phone: each row is a card of two lines, the name and its one status, then
+     its one figure and its action. */
+  @container cap-table (max-width: 639px) {
+    .cap-admin-list .cap-admin-list-table[data-reflow] {
+      & .cap-admin-list-action,
+      & .cap-admin-list-tick {
+        inline-size: auto;
+      }
+      & .cap-admin-list-action {
+        text-align: start;
+      }
+
+      & .cap-table > tbody > tr {
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: var(--space-3);
+        row-gap: var(--space-2);
+        padding: var(--space-3) var(--space-4);
+
+        & > :is(td, th)::before {
+          content: none;
+        }
+        & > td[data-label]:not([data-phone], .cap-admin-list-action, .cap-admin-list-tick) {
+          display: none;
+        }
+        & > th[scope="row"] {
+          grid-column: 1 / 2;
+          grid-row: 1;
+        }
+        & > [data-phone="status"] {
+          grid-column: -2 / -1;
+          grid-row: 1;
+          justify-self: end;
+        }
+        & > [data-phone="key"] {
+          grid-column: 1 / 2;
+          grid-row: 2;
+          color: var(--muted);
+
+          &::before {
+            content: attr(data-label) " ";
+            display: inline;
+            font-size: var(--fs-detail);
+            font-weight: var(--weight-regular);
+            letter-spacing: 0;
+            text-transform: none;
+            color: var(--muted);
+          }
+        }
+        & > .cap-admin-list-action {
+          grid-column: -2 / -1;
+          grid-row: 2;
+          justify-self: end;
+          padding: 0;
+        }
+      }
+      /* With ticks the box takes the first column, across both lines. */
+      & .cap-table:has(.cap-admin-list-tick) > tbody > tr {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+
+        & > .cap-admin-list-tick {
+          grid-column: 1;
+          grid-row: 1 / span 2;
+          padding-block-start: var(--space-1);
+        }
+        & > th[scope="row"],
+        & > [data-phone="key"] {
+          grid-column: 2;
+        }
+      }
+    }
+  }
+}

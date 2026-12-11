@@ -2,6 +2,7 @@ import { Children, type ReactNode } from "react";
 import { markup } from "../trusted-html/trusted-html.ts";
 import { plainLink } from "../hooks/hooks.react.tsx";
 import { Glyph } from "../status/status.react.tsx";
+import { tileAttributes } from "./stat-tile-columns.ts";
 
 export type StatTone = "ok" | "warn" | "crit" | "nodata";
 export type StaticTone = StatTone | "accent";
@@ -183,17 +184,26 @@ export function StaticStatTile(props: StaticStatTileProps) {
 
 export interface StatTilesProps {
   label?: string;
-  // "grid": equal columns, two across on a phone (for a row of static tiles). The default is a
-  // row of tiles as wide as their text, wrapping onto more rows.
-  layout?: "grid";
+  // "grid": equal columns, two across on a phone (for a row of static tiles). "balanced": equal
+  // columns that follow the block's own width and the number of tiles, so the last row is never
+  // one small tile alone (it takes the whole row instead). The default is a row of tiles as wide
+  // as their text, wrapping onto more rows.
+  layout?: "grid" | "balanced";
+  // Balanced only: the most columns on a wide block, 1 to 8. Default 6.
+  widest?: number;
   children: ReactNode;
 }
 
-export function StatTiles({ label, layout, children }: StatTilesProps) {
+export function StatTiles({ label, layout, widest = 6, children }: StatTilesProps) {
+  const tiles = Children.toArray(children);
   return (
-    <div className="cap-tiles" data-layout={layout}>
+    <div
+      className="cap-tiles"
+      data-layout={layout}
+      {...(layout === "balanced" ? tileAttributes(tiles.length, widest) : undefined)}
+    >
       <ul className="cap-tiles-list" aria-label={label}>
-        {Children.toArray(children).map((child, i) => (
+        {tiles.map((child, i) => (
           <li key={i}>{child}</li>
         ))}
       </ul>

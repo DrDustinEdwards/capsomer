@@ -36,6 +36,7 @@ import {
   SEARCH_D,
   stripApps,
   Tip,
+  FoldGroup,
 } from "./admin-shell-parts.react.tsx";
 
 export type { LinkProps, FamilyAppId, HeaderExtra, HeaderLogo, HeaderSwitcher };
@@ -82,6 +83,9 @@ export function AdminShell(props: AdminShellProps) {
     jumpKeys = true,
     collapseKey = "[",
     renderLink = plainLink,
+    foldedGroups = [],
+    onFoldGroup,
+    openGroups = [],
     mainProps,
     labels,
     children,
@@ -420,17 +424,18 @@ export function AdminShell(props: AdminShellProps) {
         </button>
         {groups(nav).map((g, i) =>
           g.label ? (
-            <div
+            <FoldGroup
               key={`g${i}`}
-              className="cap-admin-group"
-              role="group"
-              aria-labelledby={`${groupId}-${i}`}
+              id={`${groupId}-${i}`}
+              label={g.label}
+              foldable={
+                !collapsed && !openGroups.includes(g.label) && !g.entries.some((e) => e.current)
+              }
+              folded={foldedGroups.includes(g.label)}
+              onFold={onFoldGroup}
             >
-              <div className="cap-admin-group-label" id={`${groupId}-${i}`}>
-                {g.label}
-              </div>
               {g.entries.map(item)}
-            </div>
+            </FoldGroup>
           ) : (
             g.entries.map(item)
           ),

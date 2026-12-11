@@ -1,0 +1,14 @@
+/* Sample widths for the balanced tiles' states page only: the same seven tiles in a block of each width. */
+.balanced-block {
+  inline-size: 100%;
+  margin-block-end: var(--space-5);
+}
+.balanced-block[data-width="narrow"] {
+  max-inline-size: 22rem;
+}
+.balanced-block[data-width="mid"] {
+  max-inline-size: 34rem;
+}
+.balanced-block[data-width="wide"] {
+  max-inline-size: 46rem;
+}

@@ -127,6 +127,16 @@ export interface AdminShellProps {
   // The phone's bottom bar: up to five of this app's top pages, no More. Default: the first five.
   tabs?: AdminEntry[];
   navLabel?: string;
+  // Groups the person has folded, by label. Given with `onFoldGroup`, each group's label in the open menu
+  // becomes a disclosure (a native details and summary, so it works with no script) that folds its links.
+  // Keep the list where the server can read it (admin-shell-fold.ts keeps it in a cookie) so a folded group
+  // is folded in the first render. The group holding the current page, and any in `openGroups`, never fold;
+  // the icon-only menu and the phone's sheet always show every page.
+  foldedGroups?: readonly string[];
+  // Called when a group is folded or opened by the person: its label, and whether it is now folded.
+  onFoldGroup?: (label: string, folded: boolean) => void;
+  // Group labels that cannot fold (the open item's own name).
+  openGroups?: readonly string[];
   // The header (components/site-header): the site's logo, its band, a switcher (a dashboard's
   // business and product), and its extras. Search and Inbox are the header's first two extras;
   // Help is a row of the account menu.

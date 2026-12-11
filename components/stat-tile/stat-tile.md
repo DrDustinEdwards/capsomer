@@ -4,9 +4,9 @@ title: Stat tile
 summary: One figure with its label, threshold status, detail line and sparkline, wrapping in a row.
 parts: [css, react]
 tool: native
-states: [ok, warning, critical, no data, hover, pressed, keyboard focus, a row of every tone, phone width wrapping onto more rows, static, static with a delta, static large in the accent, static no data, static in a grid]
+states: [ok, warning, critical, no data, hover, pressed, keyboard focus, a row of every tone, phone width wrapping onto more rows, static, static with a delta, static large in the accent, static no data, static in a grid, balanced columns]
 added: 0.1.0
-updated: 0.96.0
+updated: 0.173.0
 source: Capsid Portal, dashboard/src/views/Overview.tsx (tiles) and styles.css ("stat tiles")
 replaces:
   - 'class="tiles?( |")'
@@ -62,6 +62,11 @@ replaces:
     </li>
   </ul>
 </div>
+```
+
+```tsx
+// Columns that follow the block's own width and the number of tiles, so the last row is never one small tile alone.
+<StatTiles label="Registration figures" layout="balanced" widest={6}>…</StatTiles>
 ```
 
 ## Accessibility
