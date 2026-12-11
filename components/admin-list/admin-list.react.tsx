@@ -369,16 +369,17 @@ export function AdminList<T extends { id: string }>({
             <tr>
               {bulk ? (
                 <th scope="col" className="cap-admin-list-tick">
-                  <input
-                    type="checkbox"
-                    className="cap-check-input"
-                    aria-label={labels.selectPage(noun)}
-                    checked={ticks.allSelected}
-                    ref={(el) => {
-                      if (el) el.indeterminate = ticks.someSelected;
-                    }}
-                    onChange={ticks.toggleAll}
-                  />
+                  <label className="cap-check">
+                    <input
+                      type="checkbox"
+                      checked={ticks.allSelected}
+                      ref={(el) => {
+                        if (el) el.indeterminate = ticks.someSelected;
+                      }}
+                      onChange={ticks.toggleAll}
+                    />
+                    <span className="cap-sr-only">{labels.selectPage(noun)}</span>
+                  </label>
                 </th>
               ) : null}
               {columns.map((column) => (
@@ -405,16 +406,17 @@ export function AdminList<T extends { id: string }>({
                   {bulk ? (
                     <td className="cap-admin-list-tick" data-label="">
                       {selectable && !selectable(row) ? null : (
-                        <input
-                          type="checkbox"
-                          className="cap-check-input"
-                          name={idField}
-                          value={row.id}
-                          form={bulk.id}
-                          aria-label={labels.selectRow(rowName(row))}
-                          checked={ticks.has(row.id)}
-                          onChange={() => ticks.toggle(row.id)}
-                        />
+                        <label className="cap-check">
+                          <input
+                            type="checkbox"
+                            name={idField}
+                            value={row.id}
+                            form={bulk.id}
+                            checked={ticks.has(row.id)}
+                            onChange={() => ticks.toggle(row.id)}
+                          />
+                          <span className="cap-sr-only">{labels.selectRow(rowName(row))}</span>
+                        </label>
                       )}
                     </td>
                   ) : null}

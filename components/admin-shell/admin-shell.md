@@ -51,6 +51,14 @@ replaces:
 <AdminShell labels={{ collapseMenu: "Collapse Menu", expandMenu: "Expand Menu", refresh: "Refresh" }} …>
 ```
 
+```html
+<!-- A group that folds (foldedGroups and onFoldGroup given): a native details, its label the summary. -->
+<details class="cap-admin-group" open>
+  <summary class="cap-admin-group-label" id="g-work">Work</summary>
+  <div class="cap-admin-group-links"><a href="/queue">[row]</a></div>
+</details>
+```
+
 ```tsx
 import { readFolded, writeFolded, withFolded } from "capsomer/admin-shell-fold";
 // A loader: foldedGroups={readFolded(request.headers.get("cookie"))}. Each group label becomes a disclosure.

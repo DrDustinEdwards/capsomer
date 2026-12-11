@@ -27,14 +27,14 @@ replaces:
       <caption id="regs-caption" class="cap-sr-only">Registrations</caption>
       <thead>
         <tr>
-          <th scope="col" class="cap-admin-list-tick"><input type="checkbox" class="cap-check-input" aria-label="Select every registration on this page" /></th>
+          <th scope="col" class="cap-admin-list-tick"><label class="cap-check"><input type="checkbox" /><span class="cap-sr-only">Select every registration on this page</span></label></th>
           <th scope="col" aria-sort="ascending"><a class="cap-table-sort" href="?sort=name&amp;dir=desc">Name[glyph]</a></th>
           <th scope="col" class="cap-admin-list-action"><span class="cap-sr-only">Actions</span></th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="cap-admin-list-tick" data-label=""><input type="checkbox" class="cap-check-input" name="ids" value="r-1" form="bulk" aria-label="Select Ada Rivera" /></td>
+          <td class="cap-admin-list-tick" data-label=""><label class="cap-check"><input type="checkbox" name="ids" value="r-1" form="bulk" /><span class="cap-sr-only">Select Ada Rivera</span></label></td>
           <th scope="row" data-label="Name"><a href="/registrations/r-1">Ada Rivera</a></th>
           <td class="cap-admin-list-action" data-label="">[the row's action]</td>
         </tr>
@@ -92,6 +92,6 @@ import { AdminList } from "capsomer/react/admin-list";
 
 - The filter bar is a `search` landmark named "Find" and the plural noun; its count line is a polite status. The table is a labeled, focusable region with a hidden caption, and exactly one header carries `aria-sort`.
 - Sorting, filtering, searching and paging are plain links and a GET form, so each works with no script and each state has its own address.
-- Each checkbox is named for its row ("Select Ada Rivera"); the header's names the page of rows.
+- Each checkbox is in a `cap-check` label named for its row ("Select Ada Rivera"), so the whole label is the 44 px touch target; the header's names the page of rows.
 - Below 640 px each row is a card of two lines: the name and its one status, then its one figure and its action. The headers are then hidden, so sorting is the desktop table's.
 - While the next rows load the list is `aria-busy` and a bar runs along the table; the rows keep their color and their place. Names are never conveyed by color alone; forced colors keep the table's own borders.
