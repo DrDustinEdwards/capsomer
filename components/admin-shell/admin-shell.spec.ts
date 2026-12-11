@@ -710,3 +710,21 @@ eachTheme((theme) => {
     expect((await read()).edge, "the hover edge against the menu").toBeGreaterThanOrEqual(3);
   });
 });
+
+test("keyboard: a group label folds its links with Enter and Space, and the current group cannot fold", async ({
+  page,
+}) => {
+  await visitStates(page, "admin-shell", "light", "fold");
+  const menu = page.locator(".cap-admin-menu");
+  const records = menu.locator("summary", { hasText: "Records" });
+  await expect(records).toBeVisible();
+  const links = records.locator("..").locator(".cap-admin-group-links a");
+  await expect(links.first()).toBeHidden();
+  await records.focus();
+  await page.keyboard.press("Enter");
+  await expect(links.first()).toBeVisible();
+  await page.keyboard.press("Space");
+  await expect(links.first()).toBeHidden();
+  await expect(menu.locator("summary", { hasText: "Watch" })).toHaveCount(0);
+  await expectNoAxeViolations(page);
+});

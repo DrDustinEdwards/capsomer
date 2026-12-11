@@ -1,0 +1,17 @@
+/* Sample cell content for the admin list's states page only. */
+.sample-sub {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-detail);
+  font-weight: var(--weight-regular);
+}
+.sample-said {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+}
+.sample-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}

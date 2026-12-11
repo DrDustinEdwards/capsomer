@@ -176,6 +176,19 @@ function CollapsedTip() {
   return <Shell name="collapsed-tip" collapsed />;
 }
 
+function Folding() {
+  const [folded, setFolded] = useState<string[]>(["Records"]);
+  return (
+    <Shell
+      name="fold"
+      foldedGroups={folded}
+      onFoldGroup={(label, isFolded) =>
+        setFolded((now) => [...now.filter((g) => g !== label), ...(isFolded ? [label] : [])])
+      }
+    />
+  );
+}
+
 function AccountOpen() {
   useEffect(() => {
     const frame = requestAnimationFrame(() =>
@@ -408,6 +421,7 @@ const SPECIMENS: Record<string, () => ReactNode> = {
     </div>
   ),
   transition: () => <Transitioning />,
+  fold: () => <Folding />,
   "own-title": () => <OwnTitle />,
   labels: () => (
     <Shell

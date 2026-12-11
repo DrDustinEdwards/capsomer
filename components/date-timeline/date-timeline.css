@@ -1,0 +1,129 @@
+/* Layer order repeated so this file is safe in any import order: the first statement fixes it (css/layers.css). */
+@layer cap.reset, cap.tokens, cap.base, cap.components, cap.utilities;
+
+/* Dated steps in the order they fall: a rail with a dot per date, in a row where there is width and in a column on a
+   narrow block. The next step is marked by a filled accent dot and a flag; past steps are quiet. */
+@layer cap.components {
+  .cap-date-timeline {
+    --cap-date-timeline-dot: var(--space-5);
+    --cap-date-timeline-min: 8.5rem;
+    container: cap-date-timeline / inline-size;
+  }
+  .cap-date-timeline-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--cap-date-timeline-min), 1fr));
+    gap: var(--space-4) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cap-date-step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding-block-start: calc(var(--cap-date-timeline-dot) + var(--space-2));
+    color: var(--muted);
+
+    /* The rail runs from this dot to the next step's. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: calc(var(--cap-date-timeline-dot) / 2);
+      inset-inline: 0 calc(var(--space-3) * -1);
+      border-block-start: var(--line-w) solid var(--line-strong);
+    }
+    &:last-child::before {
+      inset-inline-end: calc(100% - var(--cap-date-timeline-dot));
+    }
+  }
+  .cap-date-step-dot {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: var(--cap-date-timeline-dot);
+    block-size: var(--cap-date-timeline-dot);
+    border: var(--line-w-thick) solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--ground);
+  }
+  .cap-date-step-label {
+    color: var(--text);
+    font-weight: var(--weight-semibold);
+  }
+  .cap-date-step-date {
+    color: var(--text);
+  }
+  .cap-date-step-time {
+    font-size: var(--fs-detail);
+  }
+  .cap-date-step[data-state="past"] {
+    & .cap-date-step-label,
+    & .cap-date-step-date {
+      color: var(--muted);
+      font-weight: var(--weight-regular);
+    }
+    & .cap-date-step-dot {
+      background: var(--line-strong);
+    }
+  }
+  .cap-date-step[data-state="next"] .cap-date-step-dot {
+    border-color: var(--accent-text);
+    background: var(--accent-text);
+    box-shadow: 0 0 0 var(--space-2) var(--accent-soft);
+  }
+  .cap-date-step-flag {
+    justify-self: start;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-s);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-size: var(--fs-detail);
+    font-weight: var(--weight-semibold);
+  }
+
+  /* A narrow block: one column, the rail runs down the left. */
+  @container cap-date-timeline (inline-size < 30rem) {
+    .cap-date-timeline-list {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-inline-start: var(--space-5);
+    }
+    .cap-date-step {
+      padding-block: 0 var(--space-4);
+      padding-inline-start: var(--space-2);
+
+      &::before {
+        inset-block: calc(var(--cap-date-timeline-dot) / 2) calc(var(--space-1) * -1);
+        inset-inline: calc(var(--space-5) * -1 + var(--cap-date-timeline-dot) / 2) auto;
+        border-block-start: 0;
+        border-inline-start: var(--line-w) solid var(--line-strong);
+      }
+      &:last-child::before {
+        display: none;
+      }
+    }
+    .cap-date-step-dot {
+      inset-inline-start: calc(var(--space-5) * -1);
+    }
+  }
+
+  /* Forced colors repaint backgrounds: the dots keep their meaning in outline and fill, and the flag says Next. */
+  @media (forced-colors: active) {
+    .cap-date-step-dot {
+      border-color: CanvasText;
+      background: Canvas;
+    }
+    .cap-date-step[data-state="past"] .cap-date-step-dot {
+      background: GrayText;
+    }
+    .cap-date-step[data-state="next"] .cap-date-step-dot {
+      border-color: Highlight;
+      background: Highlight;
+    }
+    .cap-date-step::before {
+      border-color: CanvasText;
+    }
+  }
+}

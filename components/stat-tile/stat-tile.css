@@ -238,6 +238,73 @@
     }
   }
 
+  /* Balanced: the same equal columns, counted for the block. The column count at each width and whether the
+     last tile stands alone on its row come from the markup (data-cols-*, data-alone-*, written by StatTiles);
+     the width is the block's own, so a menu beside it counts. A lone last tile takes the whole row. */
+  .cap-tiles[data-layout="balanced"] {
+    container-type: inline-size;
+    --_last-narrow: 1;
+    --_last-mid: 1;
+    --_last-wide: 1;
+    --_last-full: 1;
+
+    &[data-cols-narrow="1"] { --_cols-narrow: 1; }
+    &[data-cols-narrow="2"] { --_cols-narrow: 2; }
+    &[data-cols-mid="1"] { --_cols-mid: 1; }
+    &[data-cols-mid="2"] { --_cols-mid: 2; }
+    &[data-cols-mid="3"] { --_cols-mid: 3; }
+    &[data-cols-wide="1"] { --_cols-wide: 1; }
+    &[data-cols-wide="2"] { --_cols-wide: 2; }
+    &[data-cols-wide="3"] { --_cols-wide: 3; }
+    &[data-cols-wide="4"] { --_cols-wide: 4; }
+    &[data-cols-full="1"] { --_cols-full: 1; }
+    &[data-cols-full="2"] { --_cols-full: 2; }
+    &[data-cols-full="3"] { --_cols-full: 3; }
+    &[data-cols-full="4"] { --_cols-full: 4; }
+    &[data-cols-full="5"] { --_cols-full: 5; }
+    &[data-cols-full="6"] { --_cols-full: 6; }
+    &[data-cols-full="7"] { --_cols-full: 7; }
+    &[data-cols-full="8"] { --_cols-full: 8; }
+    &[data-alone-narrow] { --_last-narrow: var(--_cols-narrow); }
+    &[data-alone-mid] { --_last-mid: var(--_cols-mid); }
+    &[data-alone-wide] { --_last-wide: var(--_cols-wide); }
+    &[data-alone-full] { --_last-full: var(--_cols-full); }
+
+    & > .cap-tiles-list {
+      --_cols: var(--_cols-narrow);
+      --_last: var(--_last-narrow);
+      display: grid;
+      grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+      gap: var(--tiles-gap, var(--space-3));
+
+      & > li {
+        flex: none;
+        min-inline-size: 0;
+      }
+      & > li:last-child {
+        grid-column: span var(--_last);
+      }
+    }
+  }
+  @container (width >= 28rem) {
+    .cap-tiles[data-layout="balanced"] > .cap-tiles-list {
+      --_cols: var(--_cols-mid);
+      --_last: var(--_last-mid);
+    }
+  }
+  @container (width >= 40rem) {
+    .cap-tiles[data-layout="balanced"] > .cap-tiles-list {
+      --_cols: var(--_cols-wide);
+      --_last: var(--_last-wide);
+    }
+  }
+  @container (width >= 54rem) {
+    .cap-tiles[data-layout="balanced"] > .cap-tiles-list {
+      --_cols: var(--_cols-full);
+      --_last: var(--_last-full);
+    }
+  }
+
   /* With a mouse, a pointed-at tile lifts on a small shadow; touch never leaves it lifted. Pressed, it
         gives to 98.5% and springs back, less than a button because it is wider. */
   @media (hover: hover) and (pointer: fine) {

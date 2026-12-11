@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { attach as attachTip, hideTip } from "../tooltip/tooltip.ts";
 import { countName as headerCountName, TipKeys } from "../site-header/site-header-parts.react.tsx";
 import { badgeText } from "./admin-shell.ts";
@@ -104,3 +104,47 @@ export const Badge = ({ count }: { count?: number }) =>
 
 export const mark = (a: AdminApp) =>
   a.logo ?? <span aria-hidden="true">{a.mono ?? a.label.slice(0, 1)}</span>;
+
+// A menu group. Where it can fold (and the app listens: onFold) it is a native details, its label the summary, so it
+// opens and closes with no script; the browser owns the open state and onFold hears each change the person makes (not
+// the ones a render makes). Otherwise it is the plain labeled group.
+export function FoldGroup({
+  id,
+  label,
+  foldable,
+  folded,
+  onFold,
+  children,
+}: {
+  id: string;
+  label: string;
+  foldable: boolean;
+  folded: boolean;
+  onFold?: (label: string, folded: boolean) => void;
+  children: ReactNode;
+}) {
+  if (!foldable || !onFold)
+    return (
+      <div className="cap-admin-group" role="group" aria-labelledby={id}>
+        <div className="cap-admin-group-label" id={id}>
+          {label}
+        </div>
+        {children}
+      </div>
+    );
+  return (
+    <details
+      className="cap-admin-group"
+      open={!folded}
+      onToggle={(e) => {
+        const now = !e.currentTarget.open;
+        if (now !== folded) onFold(label, now);
+      }}
+    >
+      <summary className="cap-admin-group-label" id={id}>
+        {label}
+      </summary>
+      <div className="cap-admin-group-links">{children}</div>
+    </details>
+  );
+}

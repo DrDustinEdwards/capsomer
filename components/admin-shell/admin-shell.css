@@ -128,6 +128,43 @@
     font-weight: var(--weight-medium);
   }
 
+  /* A group that folds (foldedGroups, onFoldGroup): its label is the disclosure's summary, a chevron in a
+     reserved column at the row's end that turns as it closes, and its links sit in one block. A native
+     details, so it opens and closes with Enter and Space and with no script. */
+  .cap-admin-group-links {
+    display: grid;
+    gap: var(--space-1);
+  }
+  summary.cap-admin-group-label {
+    justify-content: space-between;
+    border-radius: var(--radius-m);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::after {
+      content: "";
+      flex: none;
+      inline-size: 0.5em;
+      block-size: 0.5em;
+      margin-inline-end: var(--space-1);
+      border-inline-end: var(--line-w-mid) solid currentColor;
+      border-block-end: var(--line-w-mid) solid currentColor;
+      rotate: 45deg;
+      translate: 0 -0.15em;
+    }
+    &:hover {
+      background: var(--admin-hover);
+      color: var(--text);
+    }
+  }
+  details.cap-admin-group:not([open]) > summary.cap-admin-group-label::after {
+    rotate: -45deg;
+    translate: -0.15em 0;
+  }
+
   .cap-admin-menu a[aria-current="page"] .cap-admin-count:not([data-tone]) {
     background: var(--admin-pill-fg);
     color: var(--admin-pill);

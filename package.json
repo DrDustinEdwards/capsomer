@@ -131,6 +131,10 @@
       "types": "./dist/components/confirm-dialog/confirm-server.d.ts",
       "default": "./dist/components/confirm-dialog/confirm-server.js"
     },
+    "./admin-shell-fold": {
+      "types": "./dist/components/admin-shell/admin-shell-fold.d.ts",
+      "default": "./dist/components/admin-shell/admin-shell-fold.js"
+    },
     "./theme-server": {
       "types": "./dist/components/theme-switch/theme-server.d.ts",
       "default": "./dist/components/theme-switch/theme-server.js"

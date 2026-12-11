@@ -5,6 +5,7 @@ import {
   expectNoAxeViolations,
   visitStates,
 } from "../../test/helpers.ts";
+import { tileAttributes, tileColumns, tileSteps } from "./stat-tile-columns.ts";
 
 const grid = "section[aria-labelledby='s-grid']";
 
@@ -169,4 +170,30 @@ eachTheme((theme) => {
       },
     ]);
   });
+});
+
+test("behavior: balanced tiles never leave one small tile alone on the last row", async ({
+  page,
+}) => {
+  expect(tileColumns(1, 6)).toBe(1);
+  expect(tileColumns(4, 6)).toBe(4);
+  expect(tileColumns(7, 6)).toBe(4);
+  expect(tileColumns(7, 2)).toBe(2);
+  expect(tileSteps(7, 6)).toEqual({ narrow: 2, mid: 3, wide: 4, full: 4 });
+  expect(tileSteps(5, 99).full).toBe(5);
+  expect(tileAttributes(7, 6)["data-alone-narrow"]).toBe("");
+  expect(tileAttributes(7, 6)["data-alone-wide"]).toBeUndefined();
+  await visitStates(page, "stat-tile", "light");
+  const block = (width: string) =>
+    page.locator(`.balanced-block[data-width='${width}'] .cap-tiles-list`);
+  const columns = (width: string) =>
+    block(width).evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+  expect(await columns("narrow")).toBe(2);
+  expect(await columns("mid")).toBe(3);
+  expect(await columns("wide")).toBe(4);
+  const last = await block("narrow").locator("li").last().boundingBox();
+  const list = await block("narrow").boundingBox();
+  expect(last!.width).toBeGreaterThan(list!.width - 2);
+  const lastWide = await block("wide").locator("li").last().boundingBox();
+  expect(lastWide!.width).toBeLessThan(list!.width);
 });

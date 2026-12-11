@@ -1,0 +1,4 @@
+/* Sample widths for the date timeline's states page only. */
+.dt-block[data-width="narrow"] {
+  max-inline-size: 20rem;
+}
