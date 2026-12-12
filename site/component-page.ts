@@ -17,7 +17,14 @@ import {
   titleBlock,
   type NavGroup,
 } from "./chrome.ts";
-import { firsts, inGroup, componentPage, type Component, type Data, type Example } from "./content.ts";
+import {
+  firsts,
+  inGroup,
+  componentPage,
+  type Component,
+  type Data,
+  type Example,
+} from "./content.ts";
 
 // The frame's measured height at four page widths (scripts/frame-heights.mjs writes site/frame-heights.json and
 // site/frame-heights.css). Reserving the final height in CSS keeps the page from shifting when the frame loads
