@@ -3,6 +3,16 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 1.1.0
+
+### Minor Changes
+
+- `LegalDoc`'s page title (`.cap-legal-title`) and each section title (`.cap-legal-section-title`) now have a size of their own, `--fs-prose-h2` and `--fs-h2`, so they are larger than the text under them on a site that sets none. A site's own rules still win. No token, class or HTML contract is removed or changed.
+
+### Patch Changes
+
+- Renames two internal helpers so they no longer share a name with site-runtime's admin MCP kit: `offsetOf` in the popover is now `popoverOffset`, and the showcase's `pageOf` is now `componentPage`. No token, class or HTML changes.
+
 ## 1.0.0
 
 ### Major Changes
