@@ -3,6 +3,16 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 1.0.0
+
+### Major Changes
+
+- First stable release, 1.0.0. The public API is now stable: breaking changes from here on need a new major version. No code, token or class changes in this release.
+
+### Minor Changes
+
+- A `LegalDoc` section can carry `html` (markup the server wrote, such as site-runtime's privacy page) in place of `body`. `LegalSection.body` is now optional. A section given `html` renders it in one `.cap-rich-text` block inside `.cap-legal-body`; a section given `body` renders exactly as before. No token or class is removed or renamed.
+
 ## 0.173.0
 
 ### Minor Changes
