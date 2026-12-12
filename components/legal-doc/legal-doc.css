@@ -13,8 +13,11 @@
     font-size: var(--text-size);
     line-height: var(--leading);
   }
+  /* The page title and each section's title are larger than the text under them; a site that sets its own wins. */
   .cap-legal-title {
     margin: 0;
+    font-size: var(--fs-prose-h2);
+    line-height: var(--leading-snug);
   }
   .cap-legal-updated {
     margin: var(--space-2) 0 0;
@@ -76,6 +79,8 @@
   }
   .cap-legal-section-title {
     margin: var(--space-8) 0 var(--space-5);
+    font-size: var(--fs-h2);
+    line-height: var(--leading-snug);
     scroll-margin-block-start: calc(var(--header-h, 0px) + var(--space-4));
   }
   .cap-legal-num {
