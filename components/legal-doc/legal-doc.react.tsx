@@ -1,12 +1,16 @@
 import { useId, type ReactNode } from "react";
 import { formatDate } from "../time/time.ts";
+import { RichText } from "../trusted-html/trusted-html.react.tsx";
 
 // A legal or policy page (legal-doc.md). The numbers and contents come from the one `sections` list, so they cannot drift apart.
 
+// A section's text is `body` (React) or `html` (trusted markup the site's own server wrote, such as Prelum's privacy page, never visitor text; it renders through RichText, which does not sanitize);
+// `html` wins when both are given.
 export interface LegalSection {
   id: string;
   title: string;
-  body: ReactNode;
+  body?: ReactNode;
+  html?: string;
 }
 
 export interface LegalDocProps {
@@ -70,7 +74,9 @@ export function LegalDoc(props: LegalDocProps) {
               <S id={s.id} className="cap-legal-section-title">
                 <span className="cap-legal-num">{i + 1}.</span> {s.title}
               </S>
-              <div className="cap-legal-body">{s.body}</div>
+              <div className="cap-legal-body">
+                {s.html === undefined ? s.body : <RichText html={s.html} />}
+              </div>
             </section>
           </li>
         ))}
