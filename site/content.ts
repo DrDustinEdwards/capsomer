@@ -207,5 +207,5 @@ export function firsts(d: Data) {
 }
 
 /** A component's page address: primitives have their own section. */
-export const pageOf = (c: Component) =>
+export const componentPage = (c: Component) =>
   `/${c.group === "primitive" ? "primitives" : "components"}/${c.name}/`;

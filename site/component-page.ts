@@ -17,7 +17,7 @@ import {
   titleBlock,
   type NavGroup,
 } from "./chrome.ts";
-import { firsts, inGroup, pageOf, type Component, type Data, type Example } from "./content.ts";
+import { firsts, inGroup, componentPage, type Component, type Data, type Example } from "./content.ts";
 
 // The frame's measured height at four page widths (scripts/frame-heights.mjs writes site/frame-heights.json and
 // site/frame-heights.css). Reserving the final height in CSS keeps the page from shifting when the frame loads
@@ -180,7 +180,7 @@ function api(c: Component): Array<[string, string, string]> {
 }
 
 function nav(d: Data, c: Component): NavGroup[] {
-  const links = (g: Component[]) => g.map((x) => [pageOf(x), x.title] as [string, string]);
+  const links = (g: Component[]) => g.map((x) => [componentPage(x), x.title] as [string, string]);
   return c.group === "primitive"
     ? [{ heading: "Primitives", links: links(inGroup(d, "primitive")) }]
     : [
@@ -195,7 +195,7 @@ export function renderComponent(d: Data, name: string): string {
   if (!c) throw new Error(`no component ${name}`);
   // Previous and next run through the sidebar's order: components, then patterns; primitives on their own.
   const order = nav(d, c).flatMap((g) => g.links);
-  const i = order.findIndex(([href]) => href === pageOf(c));
+  const i = order.findIndex(([href]) => href === componentPage(c));
   const prev = order[i - 1];
   const next = order[i + 1];
   const tools = [
@@ -260,6 +260,6 @@ export function renderComponent(d: Data, name: string): string {
   ${preview}
   ${parts.map(([id, t, body]) => part(id, t, body)).join("\n  ")}`;
   return `${header(section, firsts(d))}
-${sectionPage({ nav: nav(d, c), here: pageOf(c), main, toc, label: section, find: true })}
+${sectionPage({ nav: nav(d, c), here: componentPage(c), main, toc, label: section, find: true })}
 ${FOOTER}`;
 }

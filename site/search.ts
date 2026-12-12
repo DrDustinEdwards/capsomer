@@ -4,13 +4,13 @@
 // header's search box and a ?q= link both land here.
 import { staticSearchIndex } from "@drdustinedwards/site-helpers/search";
 import { FOOTER, header } from "./chrome.ts";
-import { firsts, pageOf, type Data } from "./content.ts";
+import { firsts, componentPage, type Data } from "./content.ts";
 import { PAGES, pathOf } from "./themes.ts";
 
 /** Every page the search finds: each component, pattern and primitive with its sections, the theme pages, Icons and Colors. */
 export function searchIndexJson(d: Data): string {
   const components = d.components.map((c) => ({
-    url: pageOf(c),
+    url: componentPage(c),
     title: c.title,
     summary: c.summary,
     headings: [],
