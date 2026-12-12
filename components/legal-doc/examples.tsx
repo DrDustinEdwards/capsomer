@@ -29,11 +29,7 @@ const SPECIMENS: Record<string, () => ReactNode> = {
         {
           id: "contact",
           title: "Contact",
-          body: (
-            <p>
-              Write to <a href="mailto:privacy@example.com">privacy@example.com</a>.
-            </p>
-          ),
+          html: '<p>Write to <a href="mailto:privacy@example.com">privacy@example.com</a>.</p>',
         },
       ]}
     />
