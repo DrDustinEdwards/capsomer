@@ -49,7 +49,7 @@ function alignOf(popup: HTMLElement): Align {
   return a === "start" || a === "end" ? a : "center";
 }
 
-export function offsetOf(popup: HTMLElement): number {
+export function popoverOffset(popup: HTMLElement): number {
   const n = Number(popup.dataset.offset);
   return popup.dataset.offset !== undefined && Number.isFinite(n) ? n : 4;
 }
@@ -74,7 +74,7 @@ export function place(
   const want = physical(options.side ?? sideOf(popup), rtl);
   const align = options.align ?? alignOf(popup);
   const arrow = popup.querySelector(":scope > .cap-popover-arrow") ? ARROW : 0;
-  const gap = (options.offset ?? offsetOf(popup)) + arrow;
+  const gap = (options.offset ?? popoverOffset(popup)) + arrow;
   const vw = document.documentElement.clientWidth;
   const vh = window.innerHeight;
   const r = anchor.getBoundingClientRect();

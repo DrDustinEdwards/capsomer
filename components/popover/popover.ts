@@ -6,7 +6,7 @@ import { enhanceEach, listenInto } from "../hooks/hooks.ts";
 import {
   type PlaceOptions,
   supportsAnchor,
-  offsetOf,
+  popoverOffset,
   type VirtualAnchor,
   place,
   settle,
@@ -95,7 +95,7 @@ export function attach(trigger: HTMLElement, popup: HTMLElement): () => void {
     const name = `--cap-anchor-${++anchors}`;
     trigger.style.setProperty("anchor-name", name);
     popup.style.setProperty("position-anchor", name);
-    popup.style.setProperty("--cap-offset", `${offsetOf(popup)}px`);
+    popup.style.setProperty("--cap-offset", `${popoverOffset(popup)}px`);
     undo.push(() => {
       trigger.style.removeProperty("anchor-name");
       popup.style.removeProperty("position-anchor");
