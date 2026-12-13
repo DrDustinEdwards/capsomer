@@ -12,6 +12,7 @@ import {
   copyText,
   distinct,
   messageFor,
+  press,
   shareLink,
   type ShareOutcome,
 } from "./copy.ts";
@@ -110,15 +111,7 @@ export function CopyButton(props: CopyButtonProps) {
     copied: copiedMessage,
     failed: failedMessage,
   });
-  const onClick = async () => {
-    if (share) {
-      const outcome = await doShare(share);
-      onCopied?.(outcome === "shared" || outcome === "copied");
-      return;
-    }
-    const value = typeof text === "function" ? text() : (text ?? "");
-    onCopied?.(await copy(value));
-  };
+  const onClick = () => press({ text, share, copy, shareLink: doShare, onCopied });
   return (
     <span className={className ? `cap-copy ${className}` : "cap-copy"}>
       <button
