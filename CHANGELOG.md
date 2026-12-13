@@ -3,6 +3,12 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 1.1.1
+
+### Patch Changes
+
+- Fix the React `CopyButton`: a press copied nothing when no `onCopied` was given. The handler was written `onCopied?.(await copy(value))`, and an optional call that short-circuits never evaluates its arguments, so without `onCopied` the copy never ran and no Copied or Copy failed message showed. The press now always copies (or shares), then tells `onCopied` the outcome. The logic lives in the new `press()` in `copy.ts`, which has unit tests.
+
 ## 1.1.0
 
 ### Minor Changes
