@@ -3,6 +3,12 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 1.2.0
+
+### Minor Changes
+
+- SourceLine's `read` prop is now optional. Without it the line reads "Source: example.com" and names no date; with it nothing changes. No token, class or HTML contract changes.
+
 ## 1.1.1
 
 ### Patch Changes
