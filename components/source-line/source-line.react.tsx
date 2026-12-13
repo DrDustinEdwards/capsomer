@@ -26,7 +26,7 @@ export function SourceLine({ href, read, name }: SourceLineProps) {
     <p className="cap-source-line">
       <AwayLink href={href}>
         Source: {name ?? citation(href)}
-        {read ? <>, read {read}</> : null}
+        {read != null ? <>, read {read}</> : null}
       </AwayLink>
     </p>
   );
