@@ -44,6 +44,26 @@ export async function shareLink(data: {
   return (await copyText(data.url)) ? "copied" : "failed";
 }
 
+// What a React copy button's press does: shares when it has a link to share, otherwise copies its text, then tells
+// onCopied whether it worked. The copy always runs: `onCopied?.(await copy(text))` would skip the copy itself when no
+// onCopied is given, because an optional call that short-circuits never evaluates its arguments.
+export async function press(input: {
+  text?: string | (() => string);
+  share?: { url: string; title?: string };
+  copy: (text: string) => Promise<boolean>;
+  shareLink: (data: { url: string; title?: string }) => Promise<ShareOutcome>;
+  onCopied?: (ok: boolean) => void;
+}): Promise<void> {
+  if (input.share) {
+    const outcome = await input.shareLink(input.share);
+    input.onCopied?.(outcome === "shared" || outcome === "copied");
+    return;
+  }
+  const value = typeof input.text === "function" ? input.text() : (input.text ?? "");
+  const ok = await input.copy(value);
+  input.onCopied?.(ok);
+}
+
 // The text a target holds: a form control's value, a link's address, or its innerText (which keeps line
 // breaks textContent loses).
 export function textOf(target: Element): string {
