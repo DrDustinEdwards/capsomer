@@ -3,6 +3,12 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 1.2.1
+
+### Patch Changes
+
+- CtaBand's actions row now centers its items on one line, so a taller button and shorter text links sit on the same middle line instead of the links riding the top edge. No token, class or HTML contract changes.
+
 ## 1.2.0
 
 ### Minor Changes
