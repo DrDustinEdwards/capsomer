@@ -38,6 +38,7 @@
   .cap-cta-band-actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: var(--cta-band-align, center);
     gap: var(--space-3);
     margin-block-start: var(--space-2);
