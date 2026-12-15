@@ -93,6 +93,11 @@
     gap: 0;
     padding-inline-start: var(--space-3);
   }
+  /* In the drawer the groups are separated by a hairline, so each reads as one block. */
+  .cap-filter-bar-drawer:popover-open .cap-filter-bar-fields > .cap-filter-group:not(:last-child) {
+    padding-block-end: var(--space-5);
+    border-block-end: var(--line-w) solid var(--line);
+  }
   .cap-filter-option {
     width: 100%;
     font-size: var(--fs-body);
@@ -202,14 +207,50 @@
     }
   }
 
+  /* Motion: the drawer slides in and back out and its backdrop fades, an applied chip eases in, an option's count
+     and state change without a jump. Transitions only, so a drawer that is closed again mid-slide reverses from where it is. */
   @media (prefers-reduced-motion: no-preference) {
-    .cap-filter-bar-drawer:popover-open {
-      animation: cap-filter-drawer-in var(--dur-fast) var(--ease-out);
-    }
-    @keyframes cap-filter-drawer-in {
-      from {
+    @container cap-filter-bar (inline-size < 40rem) {
+      .cap-filter-bar-drawer {
         translate: 100% 0;
+        transition:
+          translate var(--dur-base) var(--ease-out),
+          overlay var(--dur-base) allow-discrete,
+          display var(--dur-base) allow-discrete;
       }
+      .cap-filter-bar-drawer:popover-open {
+        translate: 0 0;
+
+        @starting-style {
+          translate: 100% 0;
+        }
+      }
+      .cap-filter-bar-drawer::backdrop {
+        opacity: 0;
+        transition:
+          opacity var(--dur-base) linear,
+          overlay var(--dur-base) allow-discrete,
+          display var(--dur-base) allow-discrete;
+      }
+      .cap-filter-bar-drawer:popover-open::backdrop {
+        opacity: 1;
+
+        @starting-style {
+          opacity: 0;
+        }
+      }
+    }
+    .cap-filter-bar-chips > li {
+      animation: cap-filter-chip-in var(--dur-base) var(--ease-out);
+    }
+    @keyframes cap-filter-chip-in {
+      from {
+        opacity: 0;
+        scale: 0.92;
+      }
+    }
+    .cap-filter-option {
+      transition: color var(--dur-fast) var(--ease-out);
     }
   }
 }
