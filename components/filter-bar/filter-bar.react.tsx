@@ -254,7 +254,7 @@ export function FilterGroup({ label, children }: { label: string; children: Reac
   );
 }
 
-// One choice with how many results it would leave. A choice with none is greyed and can't be picked (kept in
+// One choice with how many results it would leave. A choice with none is grayed and can't be picked (kept in
 // view so the list of options doesn't jump), unless it is already ticked, so it can still be cleared.
 export function FilterOption(props: {
   name: string;

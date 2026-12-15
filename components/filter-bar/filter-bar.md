@@ -58,5 +58,5 @@ replaces:
 - Screen readers: no manual NVDA or VoiceOver run, by decision (2026-11-07); the automated browser checks and a front-end review stand in. Automated: see the site's Tests page.
 - **Apply or live.** Several choices in one group (a multi-select) read better with Apply, so each pick doesn't reload the list under you; a search box and a single select read better live (`live`). The Apply button says what it will do: "Show 14 results" (`resultCount`; `setApplyCount` updates it as the fields change).
 - **Applied filters** show as removable chips under the bar, each a link that drops just that one, with Clear all once there are two or more. Load the chips component's CSS with the bar.
-- **Choices with no results** stay in view, greyed and unpickable (unless already ticked), so the list doesn't jump.
+- **Choices with no results** stay in view, grayed and unpickable (unless already ticked), so the list doesn't jump.
 - **Phone.** With `drawer`, the search stays in the bar and the filters move into a drawer from the side, opened by "Filters" with the number applied. It overlays the page (never pushes the list down), keeps Apply and Clear in a footer, and closes with Escape, a tap outside or Close. It is a native popover, so it needs no script.
