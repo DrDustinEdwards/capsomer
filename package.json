@@ -245,7 +245,7 @@
     "@axe-core/playwright": "4.14.1",
     "@base-ui/react": "1.9.0",
     "@capsizecss/unpack": "4.0.1",
-    "@changesets/cli": "3.1.0",
+    "@changesets/cli": "3.2.0",
     "@codemirror/commands": "6.11.2",
     "@codemirror/lang-markdown": "6.5.3",
     "@codemirror/language": "6.13.1",
