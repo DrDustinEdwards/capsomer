@@ -92,6 +92,9 @@ export function FilterBar(props: FilterBarProps) {
   } = props;
   const ref = useRef<HTMLFormElement>(null);
   const drawerId = useId();
+  // Apply that names its count is the bar's main action, so it is the filled button unless told otherwise.
+  const variant =
+    applyVariant !== "default" ? applyVariant : resultCount === undefined ? undefined : "primary";
   useEffect(() => {
     const form = ref.current;
     if (!live || !form) return;
@@ -135,7 +138,7 @@ export function FilterBar(props: FilterBarProps) {
           type="submit"
           className={live ? "cap-sr-only" : "cap-btn"}
           tabIndex={live ? -1 : undefined}
-          data-variant={live || applyVariant === "default" ? undefined : applyVariant}
+          data-variant={live ? undefined : variant}
         >
           {resultCount === undefined ? applyLabel : resultsLabel(resultCount)}
         </button>

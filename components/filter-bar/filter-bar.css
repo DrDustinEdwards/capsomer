@@ -62,9 +62,15 @@
     }
   }
 
+  /* Grouped choices: the actions sit beside the fields, not a screen away at the far edge. */
   .cap-filter-bar-fields:has(> .cap-filter-group) {
+    flex: 0 1 auto;
     align-items: start;
     gap: var(--space-3) var(--space-6);
+  }
+
+  .cap-filter-bar:has(.cap-filter-group) > .cap-filter-bar-actions {
+    align-self: start;
   }
 
   /* A labeled group of choices. The legend is never smaller than its options. */
