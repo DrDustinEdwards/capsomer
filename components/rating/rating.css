@@ -85,6 +85,12 @@
     align-items: center;
     gap: var(--space-4);
   }
+  /* A new value sweeps the stars in instead of jumping. */
+  @media (prefers-reduced-motion: no-preference) {
+    .cap-rating-fill {
+      transition: clip-path var(--dur-slow) var(--ease-out);
+    }
+  }
   @media (forced-colors: active) {
     .cap-rating-fill {
       color: CanvasText;
