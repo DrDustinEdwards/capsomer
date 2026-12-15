@@ -26,3 +26,32 @@ test("behavior: a live bar waits out an IME composition, then applies", async ({
   });
   await page.waitForURL(/[?&]q=%E4%BD%A0/);
 });
+
+test("applied filters are removable links and the Apply button carries the count", async ({
+  page,
+}) => {
+  await visitStates(page, "filter-bar", "light");
+  const bar = page.locator("#sample-active form");
+  await expect(bar.getByRole("link", { name: "Remove filter: Topic: Pricing" })).toBeVisible();
+  await expect(bar.getByRole("link", { name: "Clear all" })).toBeVisible();
+  await expect(bar.getByRole("button", { name: "Show 14 results" })).toBeVisible();
+  await expect(bar.getByLabel("Security")).toBeDisabled();
+});
+
+test("phone drawer: opens over the page without moving it, closes with Escape", async ({
+  page,
+}) => {
+  await visitStates(page, "filter-bar", "light");
+  const bar = page.locator("#sample-drawer form");
+  const section = page.locator("#s-empty");
+  const gap = async () => (await section.boundingBox())!.y - (await bar.boundingBox())!.y;
+  const before = await gap();
+  await bar.getByRole("button", { name: /^Filters/ }).click();
+  const drawer = bar.getByRole("dialog", { name: "Filters" });
+  await expect(drawer).toBeVisible();
+  expect(await gap()).toBe(before);
+  await expect(drawer.getByRole("button", { name: "Show 14 results" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(bar.getByRole("button", { name: /^Filters/ })).toBeFocused();
+});

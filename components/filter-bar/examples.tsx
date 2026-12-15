@@ -2,7 +2,7 @@
 import { StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { countText } from "../content/content.ts";
-import { FilterBar } from "./filter-bar.react.tsx";
+import { FilterBar, FilterGroup, FilterOption } from "./filter-bar.react.tsx";
 
 function Fields({ id }: { id: string }) {
   return (
@@ -29,6 +29,35 @@ function Fields({ id }: { id: string }) {
   );
 }
 
+const TOPICS = [
+  ["pricing", "Pricing", 14],
+  ["billing", "Billing", 9],
+  ["security", "Security", 0],
+] as const;
+
+function Groups({ id }: { id: string }) {
+  return (
+    <>
+      <FilterGroup label="Topic">
+        {TOPICS.map(([v, l, n]) => (
+          <FilterOption
+            key={`${id}-${v}`}
+            name="topic"
+            value={v}
+            label={l}
+            count={n}
+            checked={v === "pricing"}
+          />
+        ))}
+      </FilterGroup>
+      <FilterGroup label="Status">
+        <FilterOption name="status" value="open" label="Open" count={11} type="radio" />
+        <FilterOption name="status" value="closed" label="Closed" count={12} type="radio" />
+      </FilterGroup>
+    </>
+  );
+}
+
 const SPECIMENS: Record<string, () => ReactNode> = {
   plain: () => (
     <FilterBar
@@ -49,6 +78,43 @@ const SPECIMENS: Record<string, () => ReactNode> = {
       count={countText(12, 40, { noun: "job", plural: "jobs" })}
     >
       <Fields id="live" />
+    </FilterBar>
+  ),
+  active: () => (
+    <FilterBar
+      label="Filter articles"
+      action="#"
+      clearHref="#"
+      resultCount={14}
+      active={[
+        { label: "Topic: Pricing", href: "#remove-topic" },
+        { label: "Status: Open", href: "#remove-status" },
+      ]}
+      count={countText(14, 40, { noun: "article", plural: "articles" })}
+    >
+      <Groups id="active" />
+    </FilterBar>
+  ),
+  drawer: () => (
+    <FilterBar
+      label="Filter articles"
+      action="#"
+      clearHref="#"
+      drawer
+      resultCount={14}
+      search={
+        <input
+          className="cap-input"
+          type="search"
+          name="q"
+          aria-label="Search articles"
+          placeholder="Search"
+        />
+      }
+      active={[{ label: "Topic: Pricing", href: "#remove-topic" }]}
+      count={countText(14, 40, { noun: "article", plural: "articles" })}
+    >
+      <Groups id="drawer" />
     </FilterBar>
   ),
   empty: () => (
