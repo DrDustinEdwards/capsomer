@@ -108,3 +108,25 @@ export function enhance(root: ParentNode = document): () => void {
   }
   return () => undo.forEach((f) => f());
 }
+
+// For a bar whose Apply shows how many results it would leave ("Show 12 results"): set the number as the fields change.
+// The page works out the number (a fetch, or counting what it already holds) and calls this; the bar announces it.
+export function setApplyCount(
+  form: HTMLFormElement,
+  n: number,
+  label = (k: number) => `Show ${k} ${k === 1 ? "result" : "results"}`,
+): void {
+  const apply = form.querySelector<HTMLElement>("button[type='submit']:not(.cap-sr-only)");
+  if (apply) apply.textContent = label(n);
+}
+
+// Tells the page the fields changed without applying, so it can call setApplyCount. A live bar applies instead.
+export function onPreview(form: HTMLFormElement, handler: (data: FormData) => void): () => void {
+  const run = () => handler(new FormData(form));
+  form.addEventListener("input", run);
+  form.addEventListener("change", run);
+  return () => {
+    form.removeEventListener("input", run);
+    form.removeEventListener("change", run);
+  };
+}

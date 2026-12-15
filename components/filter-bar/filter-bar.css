@@ -42,4 +42,168 @@
       flex-basis: 100%;
     }
   }
+
+  /* Applied filters: a removable chip each (the chips component's link chip, with an x), then Clear all. */
+  .cap-filter-bar-chips {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & .cap-chip > svg {
+      color: var(--dim);
+    }
+    & .cap-chip:hover > svg {
+      color: var(--text);
+    }
+  }
+
+  .cap-filter-bar-fields:has(> .cap-filter-group) {
+    align-items: start;
+    gap: var(--space-3) var(--space-6);
+  }
+
+  /* A labeled group of choices. The legend is never smaller than its options. */
+  .cap-filter-group {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .cap-filter-group-label {
+    float: none;
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    color: var(--text);
+    font-size: var(--fs-body);
+    font-weight: var(--weight-semibold);
+  }
+  .cap-filter-group-options {
+    display: grid;
+    gap: 0;
+    padding-inline-start: var(--space-3);
+  }
+  .cap-filter-option {
+    width: 100%;
+    font-size: var(--fs-body);
+  }
+  .cap-filter-option-n {
+    margin-inline-start: auto;
+    color: var(--dim);
+    font-size: var(--fs-detail);
+    font-variant-numeric: var(--figures);
+  }
+  .cap-filter-option[data-empty] {
+    color: var(--dim);
+    cursor: not-allowed;
+  }
+
+  /* The phone drawer (drawer prop). Wide, the drawer wrapper vanishes and its fields and actions sit in the row
+     as always. Narrow, the fields live in a panel that slides in from the side over the page (the top layer, so
+     the list never moves), with its own header, scroll and a footer that keeps Apply and Clear in reach. It is a
+     popover, so it opens and closes with no script, and Escape and a tap outside close it. */
+  .cap-filter-bar-search {
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+  }
+  .cap-filter-bar-open,
+  .cap-filter-bar-drawer-head {
+    display: none;
+  }
+  .cap-filter-bar-drawer {
+    display: contents;
+  }
+  .cap-filter-bar-badge {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.25rem;
+    margin-inline-start: var(--space-2);
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-full);
+    background: var(--primary);
+    color: var(--primary-fg);
+    font-size: var(--fs-label);
+    font-variant-numeric: var(--figures);
+  }
+  @container cap-filter-bar (inline-size < 40rem) {
+    .cap-filter-bar-open {
+      display: inline-flex;
+    }
+    .cap-filter-bar-drawer {
+      display: none;
+    }
+    .cap-filter-bar-drawer:popover-open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0 0 0 auto;
+      inline-size: min(24rem, 92vw);
+      block-size: 100dvh;
+      max-block-size: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-inline-start: var(--line-w) solid var(--line-strong);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-l);
+    }
+    .cap-filter-bar-drawer::backdrop {
+      background: var(--scrim);
+    }
+    .cap-filter-bar-drawer:popover-open .cap-filter-bar-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-5);
+      border-bottom: var(--line-w) solid var(--line);
+    }
+    .cap-filter-bar-drawer-title {
+      margin: 0;
+      font-size: var(--fs-lead);
+      font-weight: var(--weight-semibold);
+    }
+    .cap-filter-bar-drawer:popover-open .cap-filter-bar-fields {
+      flex: 1 1 auto;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: var(--space-5);
+      padding: var(--space-5);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+
+      & > * {
+        flex: none;
+      }
+    }
+    .cap-filter-bar-drawer:popover-open .cap-filter-bar-actions {
+      flex-direction: row-reverse;
+      padding: var(--space-4) var(--space-5);
+      border-top: var(--line-w) solid var(--line);
+      background: var(--surface);
+
+      & > * {
+        flex: 1 1 0;
+        justify-content: center;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cap-filter-bar-drawer:popover-open {
+      animation: cap-filter-drawer-in var(--dur-fast) var(--ease-out);
+    }
+    @keyframes cap-filter-drawer-in {
+      from {
+        translate: 100% 0;
+      }
+    }
+  }
 }
