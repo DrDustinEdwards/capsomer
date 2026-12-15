@@ -73,7 +73,11 @@ function Default() {
         accept="image/*"
       />
       <p>Markdown the app is given:</p>
-      <pre className="cap-mono" id="rich-md">
+      <pre
+        className="cap-mono"
+        id="rich-md"
+        style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
+      >
         {text}
       </pre>
     </>
