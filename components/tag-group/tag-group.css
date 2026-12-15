@@ -58,6 +58,11 @@
     color: var(--muted);
     cursor: pointer;
 
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color var(--dur-fast) var(--ease-out),
+        color var(--dur-fast) var(--ease-out);
+    }
     &:hover,
     &[data-force="hover"] {
       background: var(--line);

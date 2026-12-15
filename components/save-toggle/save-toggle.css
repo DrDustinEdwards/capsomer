@@ -17,6 +17,23 @@
   .cap-chip.cap-save.cap-save[aria-pressed="true"]::before {
     content: none;
   }
+  /* Saving fills the bookmark (the fill eases in) and gives it one small pop on a spring; unsaving only fades the fill. */
+  @media (prefers-reduced-motion: no-preference) {
+    .cap-save-icon {
+      transition: fill var(--dur-base) var(--ease-out);
+    }
+    .cap-save[aria-pressed="true"] .cap-save-icon {
+      animation: cap-save-pop var(--dur-slow) var(--ease-spring);
+    }
+    @keyframes cap-save-pop {
+      from {
+        scale: 0.8;
+      }
+      to {
+        scale: 1;
+      }
+    }
+  }
   @media (forced-colors: active) {
     .cap-save[aria-pressed="true"] .cap-save-icon {
       fill: ButtonText;
