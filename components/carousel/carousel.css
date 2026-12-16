@@ -151,6 +151,31 @@
     }
   }
 
+  /* On a phone a slide fills the width and its text starts a few pixels in, so arrows laid over its edges hid the
+     first letters. With a row of dots, the arrows go into that row, either side of the dots, and the slide is
+     clear; wider than a phone they stay over the slide's edges. */
+  @media (max-width: 40rem) {
+    .cap-carousel:has(> .cap-carousel-markers):not([data-axis="block"]) {
+      /* The controls are placed against the carousel, not its viewport, so they can sit in the dots' row. */
+      & > .cap-carousel-viewport {
+        position: static;
+      }
+      & .cap-carousel-controls {
+        inset: auto 0 0;
+        block-size: max(var(--target), 1.5rem);
+        & > button:first-child {
+          margin-inline-start: 0;
+        }
+        & > button:last-child {
+          margin-inline-end: 0;
+        }
+      }
+      & > .cap-carousel-markers {
+        padding-inline: calc(var(--target) + var(--space-2));
+      }
+    }
+  }
+
   .cap-carousel-markers {
     display: flex;
     flex-wrap: wrap;
