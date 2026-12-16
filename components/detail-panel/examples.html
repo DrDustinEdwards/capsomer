@@ -92,6 +92,19 @@
     <button type="button" class="cap-btn cap-dialog-close" data-variant="quiet" data-icon-only data-cap-part="close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg></button>
   </dialog>
 </template>
+<template data-specimen="tab" data-title="Closed: a tab on the screen's edge opens a panel about the page" data-height="360">
+  <main class="specimen-page" tabindex="-1">
+    <h1>Meetings</h1>
+    <p>The tab on the right edge opens the panel; Esc or Close returns to the tab.</p>
+  </main>
+  <button type="button" class="cap-btn cap-detail-tab" data-cap-detail-open="job-chart">Chart</button>
+  <dialog class="cap-dialog cap-detail" data-placement="right" data-size="md" data-cap="detail-panel" id="job-chart" aria-label="Chart">
+    <div class="cap-dialog-body cap-detail-body">
+      <p>Whatever the page's summary is: a chart, a count, a map.</p>
+    </div>
+    <button type="button" class="cap-btn cap-dialog-close" data-variant="quiet" data-icon-only data-cap-part="close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </dialog>
+</template>
 
 <template data-specimen="open" data-title="Open: a blocked job with its command" data-height="640">
   <main class="specimen-page" tabindex="-1">

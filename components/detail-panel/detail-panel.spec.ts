@@ -241,4 +241,24 @@ eachTheme((theme) => {
     await expect(mention(page)).toBeVisible();
     await expectNoAxeViolations(page);
   });
+
+  test("behavior: a tab on the screen's edge opens the panel, and Close returns to the tab", async ({
+    page,
+  }) => {
+    await visitStates(page, "detail-panel", theme, "tab");
+    const tab = page.getByRole("button", { name: "Chart" });
+    const box = await tab.boundingBox();
+    const view = page.viewportSize()!;
+    // On the right edge of the screen, midway down, at least a touch target wide.
+    expect(Math.round(box!.x + box!.width)).toBe(view.width);
+    expect(Math.abs(box!.y + box!.height / 2 - view.height / 2)).toBeLessThan(2);
+    expect(box!.width).toBeGreaterThanOrEqual(24);
+    await expectNoAxeViolations(page);
+    await tab.click();
+    const chart = page.getByRole("dialog", { name: "Chart" });
+    await expect(chart).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(chart).toBeHidden();
+    await expect(tab).toBeFocused();
+  });
 });
