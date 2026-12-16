@@ -213,6 +213,27 @@ versions are picked. */
     }
   }
 
+  /* A phone: the time moves under the summary, so the title and the destinations keep the row's width rather than
+     sharing it with a no-wrap time column. */
+  @container cap-rows (max-width: 30rem) {
+    .cap-hist-list :is(.cap-row-title, .cap-row-detail) {
+      grid-column: 2 / -1;
+    }
+    .cap-hist-list .cap-row-meta {
+      grid-column: 2 / -1;
+      grid-row: 4;
+      justify-self: start;
+    }
+    .cap-hist-list .cap-hist-when {
+      justify-items: start;
+      grid-auto-flow: column;
+      gap: var(--space-2);
+    }
+    .cap-hist-list .cap-row-actions {
+      grid-row: 5;
+    }
+  }
+
   @media (forced-colors: active) {
     .cap-hist-bar {
       border-color: CanvasText;

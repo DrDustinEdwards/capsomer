@@ -16,6 +16,17 @@
     gap: var(--space-1) var(--space-3);
     font-variant-numeric: var(--figures);
   }
+  /* A phone: hits and last seen go under the path as a line of their own, so the path keeps the row's width. */
+  @container cap-rows (max-width: 30rem) {
+    .cap-row:has(.cap-nf-meta) > .cap-row-meta {
+      grid-column: 2 / -1;
+      grid-row: 3;
+      justify-self: start;
+    }
+    .cap-nf-meta {
+      justify-content: flex-start;
+    }
+  }
   .cap-nf-reason {
     margin: 0;
   }
