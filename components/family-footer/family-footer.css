@@ -142,6 +142,8 @@
   .cap-family-footer-site-name {
     font-weight: var(--weight-semibold);
     font-size: var(--fs-lead);
+    /* A long name (a domain) breaks inside its tile rather than running out of it. */
+    overflow-wrap: anywhere;
   }
 
   .cap-family-footer-site-role {
