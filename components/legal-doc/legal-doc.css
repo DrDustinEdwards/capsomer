@@ -68,9 +68,8 @@
   .cap-legal-contents-title {
     margin: 0 0 var(--space-3);
     color: var(--muted);
-    font: var(--weight-semibold) var(--fs-detail) / var(--leading-snug) var(--ui);
-    letter-spacing: var(--tracking-widest);
-    text-transform: uppercase;
+    /* Never smaller than the links under it. */
+    font: var(--weight-semibold) var(--fs-body) / var(--leading-snug) var(--ui);
   }
   .cap-legal-sections {
     margin: 0;
