@@ -5,6 +5,30 @@
 dialog owns the surface, backdrop, slide, header, Close and body; this file adds what a record
 needs inside it. */
 @layer cap.components {
+  /* A tab fixed to the right edge of the screen, midway down, that opens a panel: for a panel about the
+  whole page (a chart of it) that has no row to open from. A vertical label on the screen's edge instead
+  of a button in the content, so it takes no room from the page and a thumb reaches it. Used with
+  .cap-btn; the button's own target size is its width. */
+  .cap-detail-tab {
+    /* Physical edges on purpose: the label runs down, which turns the logical ones a quarter turn. */
+    position: fixed;
+    top: 50%;
+    right: 0;
+    translate: 0 -50%;
+    z-index: 2;
+    writing-mode: vertical-rl;
+    padding: var(--space-4) 0;
+    min-height: 0;
+    border-right-width: 0;
+    border-radius: var(--radius-control) 0 0 var(--radius-control);
+    box-shadow: var(--shadow-s);
+  }
+  @media print {
+    .cap-detail-tab {
+      display: none;
+    }
+  }
+
   .cap-detail-heading {
     display: grid;
     gap: var(--space-1);

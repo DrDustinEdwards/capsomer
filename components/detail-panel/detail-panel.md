@@ -59,6 +59,12 @@ replaces:
 </dialog>
 ```
 
+```html
+<!-- A panel about the whole page (a chart of it) opens from a tab fixed to the screen's right edge, midway down.
+     Keep the label to one word. -->
+<button type="button" class="cap-btn cap-detail-tab" data-cap-detail-open="chart-panel">Chart</button>
+```
+
 ## Accessibility
 
 | Key | Does |
