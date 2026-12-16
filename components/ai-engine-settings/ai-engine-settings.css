@@ -46,6 +46,9 @@
     font-size: var(--fs-detail);
     font-weight: var(--weight-regular);
   }
+  .cap-ai-engine-table :is(th, td):first-child {
+    min-inline-size: 12rem;
+  }
   .cap-ai-engine-table td > * {
     min-inline-size: 12rem;
   }

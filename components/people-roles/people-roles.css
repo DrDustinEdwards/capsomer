@@ -53,6 +53,12 @@
     color: var(--text);
   }
 
+  /* The table scrolls sideways on a phone, so the person's column keeps a readable width instead of being squeezed to
+     a name per line and an email broken every few letters. */
+  .cap-people-who {
+    min-inline-size: 12rem;
+  }
+
   .cap-people-name {
     display: block;
     font-weight: var(--weight-semibold);
