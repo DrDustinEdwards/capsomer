@@ -7,7 +7,10 @@
   .cap-qr {
     display: inline-grid;
     gap: var(--space-2);
-    inline-size: 6.5rem;
+    /* The code keeps its size; the address under it may run wider (up to 20rem), so it wraps in fewer lines. */
+    --_code: 6.5rem;
+    justify-items: center;
+    max-inline-size: min(100%, 20rem);
     margin: 0;
     font-size: var(--fs-label);
     line-height: var(--leading-snug);
@@ -17,14 +20,14 @@
     font-family: var(--ui);
 
     &[data-size="lg"] {
-      inline-size: 10rem;
+      --_code: 10rem;
     }
   }
 
   /* The ground is drawn in the SVG, so a dark theme or forced colors never invert the code. */
   .cap-qr-code {
     display: block;
-    inline-size: 100%;
+    inline-size: var(--_code, 6.5rem);
     block-size: auto;
     forced-color-adjust: none;
   }
@@ -39,5 +42,6 @@
     font-family: var(--mono);
     color: var(--text);
     overflow-wrap: anywhere;
+    text-wrap: balance;
   }
 }
