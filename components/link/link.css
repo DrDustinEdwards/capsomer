@@ -29,9 +29,9 @@
   }
   /* "#", the fragment's own character: a place on this page. A down arrow would repeat the
      download's mark, and point the wrong way to a place above. Found in running text only, never
-     in a nav (a table of contents), a footnote or a component. */
+     in a nav (a table of contents), a footnote or a component (the error summary, a summary row's actions, an entry's tags, a session's or attention row's link, an attachment, a search result's links). */
   a[data-link="jump"],
-  :is(p, li, dd, td, blockquote, figcaption) > a:not([data-link], [class*="cap-"], [href="#"], [data-footnote-ref], [data-footnote-backref], nav a)[href^="#"] {
+  :is(p, li, dd, td, blockquote, figcaption) > a:not([data-link], [class*="cap-"], [href="#"], [data-footnote-ref], [data-footnote-backref], nav a, :is(.cap-error-summary-list, .cap-summary-actions, .cap-entry-tags, .cap-session-now, .cap-attention-link, .cap-attach-item, .cap-search-context, .cap-search-empty) a)[href^="#"] {
     --link-after: "#";
   }
   a[data-link="email"],
