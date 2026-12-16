@@ -3,7 +3,9 @@
 
 /* The media library: one page of one site's files, assembled from the shared parts (tabs, field, chips, drop zone, bulk bar, media grid and inspector, message, empty, confirm dialog, and the content components' result box), whose stylesheets it needs beside this one. */
 @layer cap.components {
+  /* A container, for the single-column pick query below. */
   .cap-media-lib {
+    container-type: inline-size;
     display: grid;
     gap: var(--space-4);
     min-inline-size: 0;

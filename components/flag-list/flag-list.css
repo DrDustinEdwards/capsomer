@@ -8,7 +8,9 @@
    CSS over the real radios, so the whole record is in the delivered HTML and the filter works
    before any script runs. Requires row-list.css, status.css, button.css, segmented.css. */
 @layer cap.components {
+  /* A container: the head below stacks by this list's own width (the query further down needs one). */
   .cap-flags {
+    container-type: inline-size;
     display: grid;
     gap: var(--space-4);
     min-width: 0;
