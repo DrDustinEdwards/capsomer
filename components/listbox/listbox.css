@@ -42,12 +42,13 @@
     }
   }
 
-  /* The muted heading of a group, or of a whole list. */
+  /* The heading of a group, or of a whole list: never smaller than the options under it (Dustin's rule for menus and
+     lists), so it is set apart by weight and a bit more air above, not by a smaller size. */
   .cap-listbox-label {
-    padding: calc(var(--space-2) + var(--space-1)) var(--pad-x);
+    padding: calc(var(--space-2) + var(--space-1)) var(--pad-x) var(--space-1);
     color: var(--muted);
-    font-size: var(--fs-detail);
-    font-weight: var(--weight-medium);
+    font-size: var(--fs-body);
+    font-weight: var(--weight-semibold);
   }
 
   .cap-listbox-separator {
