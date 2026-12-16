@@ -292,6 +292,26 @@
     }
   }
 
+  /* A phone: the time goes under the quote instead of beside it, so the sender and the quote keep the row's
+     width, and the decisions follow it. */
+  @container cap-rows (max-width: 30rem) {
+    .cap-mq-list :is(.cap-row-title, .cap-row-detail) {
+      grid-column: 2 / -1;
+    }
+    /* Over the row list's own placement of a row that has a status. */
+    .cap-mq-list .cap-row:has(> .cap-row-status) > .cap-row-meta {
+      grid-column: 2 / -1;
+      grid-row: 4;
+      justify-self: start;
+    }
+    .cap-mq-list .cap-row-actions {
+      grid-row: 5;
+    }
+    .cap-mq-list .cap-mq-check {
+      grid-row: 1 / span 5;
+    }
+  }
+
   @media (forced-colors: active) {
     .cap-mq-quote {
       border-color: CanvasText;
