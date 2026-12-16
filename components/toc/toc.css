@@ -11,11 +11,10 @@
   }
   .cap-toc-title {
     margin: 0 0 var(--space-3);
-    font-family: var(--readout);
-    font-size: var(--fs-detail);
-    letter-spacing: var(--tracking-widest);
-    text-transform: uppercase;
-    color: var(--muted);
+    /* Never smaller than the links under it, and in the page's own face: the seven-segment readout font was hard to read at this size. */
+    font-size: var(--fs-body);
+    font-weight: var(--weight-semibold);
+    color: var(--text);
   }
   .cap-toc-list {
     display: flex;
@@ -71,8 +70,8 @@
       margin: 0;
       padding: var(--space-2) var(--space-4);
       font-family: inherit;
-      font-size: var(--fs-label);
-      font-weight: var(--weight-medium);
+      font-size: var(--fs-body);
+      font-weight: var(--weight-semibold);
       letter-spacing: 0;
       text-transform: none;
       color: var(--text);
