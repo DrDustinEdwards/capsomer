@@ -28,3 +28,22 @@ test("behavior: with reduced motion the line is full at once", async ({ page }) 
     .evaluate((el) => getComputedStyle(el, "::after").scale);
   expect(scale).toMatch(/^(none|1)$/);
 });
+
+test("styling: the manual theme's ruler and indent do not land on the timeline", async ({
+  page,
+}) => {
+  // Control: the manual page's own plain list does get the ruler and indent,
+  // so a pass below means the rule is off the Timeline, not absent.
+  await visitStates(page, "manual", "light");
+  const manual = await page.locator("#m-timeline").evaluate((el) => ({
+    ruler: getComputedStyle(el).backgroundImage !== "none",
+    ml: getComputedStyle(el).marginLeft,
+  }));
+  expect(manual).toEqual({ ruler: true, ml: "20px" });
+  await visitStates(page, "timeline", "light");
+  const style = await page.locator("#tl-default").evaluate((el) => ({
+    bg: getComputedStyle(el).backgroundImage,
+    ml: getComputedStyle(el).marginLeft,
+  }));
+  expect(style).toEqual({ bg: "none", ml: "0px" });
+});
