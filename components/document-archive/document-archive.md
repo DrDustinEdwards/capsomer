@@ -43,8 +43,8 @@ replaces:
     <div class="cap-docview-actions">
       <p class="cap-docview-download"><a href="/documents/fall-2026/download" class="cap-btn" data-variant="primary" download>Download the PDF</a> <a href="/documents/fall-2026/inline" class="cap-btn">Open the PDF</a> <span class="cap-link-meta">PDF, 2.4 MB</span></p>
       <nav class="cap-docview-pager" aria-label="More in Programs">
-        <a class="cap-btn" rel="prev" href="/archive/programs/spring-2027">Previous<span class="cap-sr-only">: Spring 2027 program</span></a>
-        <a class="cap-btn" rel="next" href="/archive/programs/spring-2026">Next<span class="cap-sr-only">: Spring 2026 program</span></a>
+        <a class="cap-btn" rel="prev" href="/archive/programs/spring-2027"><span aria-hidden="true">Previous</span><span class="cap-sr-only">Previous: Spring 2027 program</span></a>
+        <a class="cap-btn" rel="next" href="/archive/programs/spring-2026"><span aria-hidden="true">Next</span><span class="cap-sr-only">Next: Spring 2026 program</span></a>
       </nav>
     </div>
   </header>

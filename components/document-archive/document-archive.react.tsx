@@ -166,8 +166,10 @@ export function DocumentViewer({
                     rel: "prev",
                     children: (
                       <>
-                        {prevLabel}
-                        <span className="cap-sr-only">: {prev.title}</span>
+                        <span aria-hidden="true">{prevLabel}</span>
+                        <span className="cap-sr-only">
+                          {prevLabel}: {prev.title}
+                        </span>
                       </>
                     ),
                   })
@@ -179,8 +181,10 @@ export function DocumentViewer({
                     rel: "next",
                     children: (
                       <>
-                        {nextLabel}
-                        <span className="cap-sr-only">: {next.title}</span>
+                        <span aria-hidden="true">{nextLabel}</span>
+                        <span className="cap-sr-only">
+                          {nextLabel}: {next.title}
+                        </span>
                       </>
                     ),
                   })
