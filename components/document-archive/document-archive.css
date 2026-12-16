@@ -62,6 +62,21 @@ the app's viewer and Previous and Next. */
     overflow-wrap: anywhere;
   }
 
+  /* Download and Open on the left, Previous and Next on the right, one row that wraps on a phone. */
+  .cap-docview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .cap-docview-pager {
+    display: flex;
+    gap: var(--space-3);
+    margin-inline-start: auto;
+  }
+
   .cap-docview-download {
     display: flex;
     flex-wrap: wrap;
