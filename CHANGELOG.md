@@ -3,6 +3,35 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 1.3.0
+
+### Minor Changes
+
+- `Detail panel`: a panel about a whole page (a chart of it) can open from a tab on the right edge of the screen. Put `cap-detail-tab` beside `cap-btn` on the trigger button: it is fixed at the edge, midway down, its one-word label running down, and takes no room from the page. Hidden in print. No existing class or HTML changes.
+- `DocumentViewer`: Previous and Next are now buttons in the same row as Download and Open, above the viewer's own bar, so a reader can browse a category without scrolling past the document. The `nav.cap-signs` after the viewer is gone. New HTML: `div.cap-docview-actions` wraps `p.cap-docview-download` and `nav.cap-docview-pager`; the pager's links are `a.cap-btn` with `rel="prev"` and `rel="next"` and the neighbor's title as screen-reader text. A reader now reaches them with Tab after Open and before the viewer.
+- FilterBar gains applied-filter chips with Clear all, the result count on Apply, FilterGroup and FilterOption (grayed when a choice has no results), and a phone drawer that slides in from the side without moving the list.
+- Motion: the save bookmark fills and pops, the star rating sweeps to a new value, and a tag's remove button fades on hover. All three stay still under reduced motion.
+
+### Patch Changes
+
+- The breadcrumb trail on a phone fades at the end that has more to scroll to, as tab rows already do, instead of cutting a name off mid-letter.
+- A link that wraps a whole card no longer gets the "#", arrow or mail mark after it, which hung below the card and stretched the link past it.
+- On a phone, a carousel with dots puts its arrows in the dots' row, so they no longer cover the first letters of a slide.
+- Group titles over a list are no longer smaller than the items under them: the shortcuts groups, the flag-list groups, the legal page contents, the family-footer column headings and the series-nav title are now body size. On a phone the document archive puts a document's type and size under its detail instead of beside it.
+- Links to a place on the same page no longer get the "#" mark inside the error summary, a summary row's actions, an entry's tags, a session row, an attachment or a search result, where it read as stray text.
+- A listbox, select, combobox and command-menu group heading is now as large as its options, set apart by weight instead of a smaller size.
+- A status matrix that scrolls sideways now fades its last visible column, so a cut-off column reads as more to scroll to. A long site name in the family footer breaks inside its tile instead of running out of it.
+- Moderation queue and mentions list give the quote the full row width on a phone with the time underneath. The QR code block is wider than its code so the address no longer breaks mid-word.
+- Phone layouts: the flag list's heading stacks above its filter instead of being squeezed one word per line (its container query had no container), the people table and the AI engine table keep a readable first column while they scroll sideways, and the media library's pick row gets the container its single-column query needs.
+- Share row and route splash words use the page font. The seven-segment readout face is for digits, and it made "Bluesky", "Facebook" and "Loading" hard to read.
+- A table that reflows into cards on a phone now lays a row's cells out two to a line when they fit, instead of one column name and value per line, so a card is about half as tall.
+- On a phone the 404 report and the history list put the hits and times under each row's text instead of beside it, so long paths, titles and publish destinations keep the full width.
+- The component demo pages no longer borrow each other's styles: one component's dark checker background and fixed heights were landing on other pages' examples (freshness, range slider, scroll area, lightbox and more).
+- In a narrow column the step indicator's ticked names no longer run into the next step, and the stations rule ends at the card's edge when the stops stack in one column.
+- The Timeline component no longer gets the manual theme's ruler, tick marks and indent when both stylesheets are loaded: the two lists share a class name, and the manual's rules now skip a list made of timeline steps.
+- A test now fails if the manual theme's timeline ruler and indent land on the Timeline component again.
+- The table of contents heading is no longer smaller than the links under it: the sidebar title is in the page's own face at body size instead of small seven-segment capitals, and the inline one is body size and semibold.
+
 ## 1.2.1
 
 ### Patch Changes
