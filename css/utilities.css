@@ -236,7 +236,7 @@
 }
 @layer cap.utilities {
   @supports (animation-timeline: scroll()) {
-    :where(.cap-tabs-list, .cap-anchors-list, .cap-breadcrumb-list, .cap-site-header-sections, [data-context="prose"] .table-scroll) {
+    :where(.cap-tabs-list, .cap-anchors-list, .cap-breadcrumb-list, .cap-site-header-sections, [data-context="prose"] .table-scroll, .cap-table-wrap.cap-matrix) {
       --cap-fade: 2rem;
       --cap-fade-dir: right;
       --cap-fade-start-at: 0;
@@ -269,6 +269,11 @@
     :where([data-orientation="vertical"]) > :where(.cap-tabs-list) {
       mask: none;
       animation: none;
+    }
+    /* A matrix keeps its row headers stuck at the start, so only the end fades: a start fade would wash the headers out. */
+    :where(.cap-table-wrap.cap-matrix) {
+      animation-name: cap-fade-end-out;
+      animation-range: calc(100% - var(--cap-fade)) 100%;
     }
     /* A breadcrumb trail scrolls only on a phone (breadcrumb.css); wider it wraps, and a mask would clip its folded popover. */
     @media (min-width: 40.0625rem) {
