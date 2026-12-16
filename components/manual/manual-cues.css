@@ -5,7 +5,9 @@
    10px, each step's mark (a year, a time or a number) at its tick, the step beside it. */
 @layer cap.components {
   /* Not the Timeline component's list (its steps are .cap-timeline-step): the two share the class name, and this
-     ruler was drawn down its numbered steps wherever both stylesheets loaded. */
+     ruler was drawn down its numbered steps wherever both stylesheets loaded. The :not(:has()) also lifts this rule's
+     specificity above timeline.css's bare `.cap-timeline { margin: 0 }`, which would otherwise win by load order and
+     drop the manual list's indent; wrapping it in :where() loses that (checked). */
   .cap-timeline:not(:has(> .cap-timeline-step)) {
     margin: 0 0 0 calc(var(--space-5) + var(--space-2));
     padding: 0;

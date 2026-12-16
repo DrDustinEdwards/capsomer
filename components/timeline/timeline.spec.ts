@@ -28,3 +28,16 @@ test("behavior: with reduced motion the line is full at once", async ({ page }) 
     .evaluate((el) => getComputedStyle(el, "::after").scale);
   expect(scale).toMatch(/^(none|1)$/);
 });
+
+test("styling: the manual theme's ruler and indent do not land on the timeline", async ({
+  page,
+}) => {
+  await visitStates(page, "timeline", "light");
+  const style = await page
+    .locator("#tl-default")
+    .evaluate((el) => ({
+      bg: getComputedStyle(el).backgroundImage,
+      ml: getComputedStyle(el).marginLeft,
+    }));
+  expect(style).toEqual({ bg: "none", ml: "0px" });
+});
