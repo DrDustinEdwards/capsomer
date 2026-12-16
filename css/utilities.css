@@ -211,7 +211,7 @@
 
 /* A row that scrolls sideways fades out at an end that has more to show, and is sharp at an end that has none, with
    no script: a mask whose two bands grow with a scroll-driven animation over the first and last --cap-fade of
-   scrolling (Modern Web Guidance, scrollability-affordance-hints). Tab rows, the anchor bar, the
+   scrolling (Modern Web Guidance, scrollability-affordance-hints). Tab rows, the anchor bar, the phone breadcrumb trail, the
    letterhead's links row on a phone and wide prose tables.
    Only where scroll timelines exist: without one the animations would end at the wrong state. */
 @property --cap-fade-start {
@@ -236,7 +236,7 @@
 }
 @layer cap.utilities {
   @supports (animation-timeline: scroll()) {
-    :where(.cap-tabs-list, .cap-anchors-list, .cap-site-header-sections, [data-context="prose"] .table-scroll) {
+    :where(.cap-tabs-list, .cap-anchors-list, .cap-breadcrumb-list, .cap-site-header-sections, [data-context="prose"] .table-scroll) {
       --cap-fade: 2rem;
       --cap-fade-dir: right;
       --cap-fade-start-at: 0;
@@ -269,6 +269,13 @@
     :where([data-orientation="vertical"]) > :where(.cap-tabs-list) {
       mask: none;
       animation: none;
+    }
+    /* A breadcrumb trail scrolls only on a phone (breadcrumb.css); wider it wraps, and a mask would clip its folded popover. */
+    @media (min-width: 40.0625rem) {
+      :where(.cap-breadcrumb-list) {
+        mask: none;
+        animation: none;
+      }
     }
   }
 }
