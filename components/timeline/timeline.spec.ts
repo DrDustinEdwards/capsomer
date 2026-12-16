@@ -33,11 +33,9 @@ test("styling: the manual theme's ruler and indent do not land on the timeline",
   page,
 }) => {
   await visitStates(page, "timeline", "light");
-  const style = await page
-    .locator("#tl-default")
-    .evaluate((el) => ({
-      bg: getComputedStyle(el).backgroundImage,
-      ml: getComputedStyle(el).marginLeft,
-    }));
+  const style = await page.locator("#tl-default").evaluate((el) => ({
+    bg: getComputedStyle(el).backgroundImage,
+    ml: getComputedStyle(el).marginLeft,
+  }));
   expect(style).toEqual({ bg: "none", ml: "0px" });
 });
