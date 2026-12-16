@@ -17,7 +17,6 @@
     border-block-end: var(--line-w) solid var(--line);
   }
   .cap-share-label {
-    font-family: var(--readout);
     font-size: var(--fs-detail);
     letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
@@ -33,7 +32,6 @@
     border: 0;
     background: none;
     color: var(--muted);
-    font-family: var(--readout);
     font-size: var(--fs-label);
     font-weight: var(--link-weight);
     text-decoration: none;

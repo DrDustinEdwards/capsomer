@@ -19,7 +19,6 @@
   }
   .cap-route-splash-label {
     margin: 0;
-    font-family: var(--readout);
     font-size: var(--fs-label);
     letter-spacing: var(--tracking-widest);
     color: var(--muted);
