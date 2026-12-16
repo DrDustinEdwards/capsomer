@@ -43,11 +43,13 @@ function splitExamples(src) {
 // The site's CSP allows no inline style, so a style attribute in examples.html would be dropped:
 // each one becomes a rule in the page's own states.css, keyed by a data attribute.
 // Specimens inside a <template> are cloned into this same page's frames, so they are lifted too.
-function liftStyles(body) {
+// The key carries the component's name: the site build bundles every page's states.css into one file, and bare
+// numbers made one component's rules (the picture's dark checker, a 30rem height) land on other pages' examples.
+function liftStyles(body, name) {
   const rules = [];
   const out = body.replace(/\sstyle="([^"]*)"/g, (_, css) => {
-    rules.push(`[data-states-style="${rules.length}"] { ${css} }`);
-    return ` data-states-style="${rules.length - 1}"`;
+    rules.push(`[data-states-style="${name}-${rules.length}"] { ${css} }`);
+    return ` data-states-style="${name}-${rules.length - 1}"`;
   });
   return { body: out, css: rules.join("\n") };
 }
@@ -148,7 +150,7 @@ export async function generateStates(root = PKG) {
     const mdPath = join(base, `${d.name}.md`);
     const { title } = docMeta(existsSync(mdPath) ? readFileSync(mdPath, "utf8") : "", d.name);
     const examples = await loadExamples(base);
-    const lifted = liftStyles(examples);
+    const lifted = liftStyles(examples, d.name);
     if (lifted.css) writeFileSync(join(base, "states.css"), `${lifted.css}\n`);
     writeFileSync(
       join(base, "states.html"),
