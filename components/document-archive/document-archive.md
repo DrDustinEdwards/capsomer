@@ -40,13 +40,15 @@ replaces:
   <header class="cap-docview-head">
     [breadcrumb]
     <h1 class="cap-docview-title">Fall 2026 program</h1>
-    <p class="cap-docview-download"><a href="/documents/fall-2026/download" class="cap-btn" data-variant="primary" download>Download the PDF</a> <a href="/documents/fall-2026/inline" class="cap-btn">Open the PDF</a> <span class="cap-link-meta">PDF, 2.4 MB</span></p>
+    <div class="cap-docview-actions">
+      <p class="cap-docview-download"><a href="/documents/fall-2026/download" class="cap-btn" data-variant="primary" download>Download the PDF</a> <a href="/documents/fall-2026/inline" class="cap-btn">Open the PDF</a> <span class="cap-link-meta">PDF, 2.4 MB</span></p>
+      <nav class="cap-docview-pager" aria-label="More in Programs">
+        <a class="cap-btn" rel="prev" href="/archive/programs/spring-2027">Previous<span class="cap-sr-only">: Spring 2027 program</span></a>
+        <a class="cap-btn" rel="next" href="/archive/programs/spring-2026">Next<span class="cap-sr-only">: Spring 2026 program</span></a>
+      </nav>
+    </div>
   </header>
   <div class="cap-docview-body">[the app's PDF viewer]</div>
-  <nav class="cap-docpager" aria-label="More in Programs">
-    <a class="cap-docpager-link" rel="prev" href="/archive/programs/spring-2027"><span class="cap-docpager-dir">Previous</span> <span class="cap-docpager-title">Spring 2027 program</span></a>
-    <a class="cap-docpager-link" rel="next" href="/archive/programs/spring-2026"><span class="cap-docpager-dir">Next</span> <span class="cap-docpager-title">Spring 2026 program</span></a>
-  </nav>
 </article>
 ```
 
@@ -68,11 +70,10 @@ replaces:
 
 | Key | Does |
 | --- | --- |
-| Tab, Shift+Tab | Moves through the rows' links, or on a page through the download, the viewer's controls, Previous and Next |
+| Tab, Shift+Tab | Moves through the rows' links, or on a page through the download, Open, Previous, Next and the viewer's controls |
 | Enter | Follows the focused link |
 | `j`, `k` | Move between the rows of a category's list (row-list) |
 
 - Each category's list is named by its heading (`aria-labelledby`); a lone list takes `label`.
-- The pager is a `nav` named "More in <category>"; its links carry `rel="prev"` and `rel="next"`.
-- Contrast: the empty line, the size and the direction words in `--muted` (4.5:1), the titles in `--accent-text`, the pager links' edge `--line` beside their text.
-- Forced colors: the pager links keep a `LinkText` edge.
+- The pager is a `nav` named "More in <category>", in the same row as Download; its links carry `rel="prev"` and `rel="next"`.
+- Contrast: the empty line, the size and the direction words in `--muted` (4.5:1), the titles in `--accent-text`.

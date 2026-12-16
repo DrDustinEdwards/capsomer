@@ -1,7 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { Row, RowList } from "../row-list/row-list.react.tsx";
 import { fileMeta } from "../generated-file/generated-file.ts";
-import { Signs } from "../manual/manual.react.tsx";
 import { plainLink } from "../hooks/hooks.react.tsx";
 
 export interface ArchiveDoc {
@@ -142,29 +141,55 @@ export function DocumentViewer({
       <header className="cap-docview-head">
         {before}
         <H className="cap-docview-title">{title}</H>
-        {download && (
-          <p className="cap-docview-download">
-            <a href={download.href} className="cap-btn" data-variant="primary" download>
-              {download.label ?? `Download the ${format}`}
-            </a>{" "}
-            {open ? (
-              <>
-                <a href={open.href} className="cap-btn">
-                  {open.label ?? `Open the ${format}`}
-                </a>{" "}
-              </>
-            ) : null}
-            <span className="cap-link-meta">{fileMeta(format, download.bytes ?? null)}</span>
-          </p>
-        )}
+        <div className="cap-docview-actions">
+          {download && (
+            <p className="cap-docview-download">
+              <a href={download.href} className="cap-btn" data-variant="primary" download>
+                {download.label ?? `Download the ${format}`}
+              </a>{" "}
+              {open ? (
+                <>
+                  <a href={open.href} className="cap-btn">
+                    {open.label ?? `Open the ${format}`}
+                  </a>{" "}
+                </>
+              ) : null}
+              <span className="cap-link-meta">{fileMeta(format, download.bytes ?? null)}</span>
+            </p>
+          )}
+          {prev || next ? (
+            <nav className="cap-docview-pager" aria-label={`More in ${collection}`}>
+              {prev
+                ? renderLink({
+                    href: prev.href,
+                    className: "cap-btn",
+                    rel: "prev",
+                    children: (
+                      <>
+                        {prevLabel}
+                        <span className="cap-sr-only">: {prev.title}</span>
+                      </>
+                    ),
+                  })
+                : null}
+              {next
+                ? renderLink({
+                    href: next.href,
+                    className: "cap-btn",
+                    rel: "next",
+                    children: (
+                      <>
+                        {nextLabel}
+                        <span className="cap-sr-only">: {next.title}</span>
+                      </>
+                    ),
+                  })
+                : null}
+            </nav>
+          ) : null}
+        </div>
       </header>
       {children != null && <div className="cap-docview-body">{children}</div>}
-      <Signs
-        label={`More in ${collection}`}
-        prev={prev ? { ...prev, label: prevLabel } : null}
-        next={next ? { ...next, label: nextLabel } : null}
-        renderLink={renderLink}
-      />
     </article>
   );
 }

@@ -19,7 +19,7 @@ eachTheme((theme) => {
     await expect(page.getByRole("link", { name: "All 3 annual reports" })).toBeVisible();
   });
 
-  test("keyboard: Tab goes from the download to Open, the viewer, then Previous, then Next", async ({
+  test("keyboard: Tab goes from the download to Open, Previous, Next, then the viewer", async ({
     page,
   }) => {
     await visitStates(page, "document-archive", theme);
@@ -28,19 +28,19 @@ eachTheme((theme) => {
     await page.keyboard.press("Tab");
     await expect(doc.getByRole("link", { name: "Open the PDF" })).toBeFocused();
     await page.keyboard.press("Tab");
-    await expect(doc.getByRole("link", { name: "A link in the viewer" })).toBeFocused();
-    await page.keyboard.press("Tab");
     await expect(doc.getByRole("link", { name: "Previous: Annual report 2026" })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(doc.getByRole("link", { name: "Next: Annual report 2024" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(doc.getByRole("link", { name: "A link in the viewer" })).toBeFocused();
   });
 
   test("behavior: an end has only its one neighbor", async ({ page }) => {
     await visitStates(page, "document-archive", theme);
-    await expect(page.locator("#s-first ~ * .cap-signs").getByRole("link")).toHaveText([
+    await expect(page.locator("#s-first ~ * .cap-docview-pager").getByRole("link")).toHaveText([
       "Next: Annual report 2025",
     ]);
-    await expect(page.locator("#s-last ~ * .cap-signs").getByRole("link")).toHaveText([
+    await expect(page.locator("#s-last ~ * .cap-docview-pager").getByRole("link")).toHaveText([
       "Previous: Annual report 2025",
     ]);
   });
