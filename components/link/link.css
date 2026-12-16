@@ -42,6 +42,13 @@
   a:not([data-link], [class*="cap-"])[href^="tel:" i] {
     --link-before: "\260E\FE0E";
   }
+  /* A link that wraps a whole card carries no mark: the card is the destination, and a "#", an arrow or a
+     mail glyph after it hung below the card and stretched the link's box past it. The attribute is
+     repeated to outweigh the kinds above, which count the link's own attributes. */
+  a[href][href][href]:has(> .cap-card) {
+    --link-before: none;
+    --link-after: none;
+  }
   :where(a[data-link], a:not([class*="cap-"]))::before {
     content: var(--link-before) / "";
     margin-inline-end: 0.25em;
