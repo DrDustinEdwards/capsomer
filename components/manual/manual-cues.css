@@ -4,7 +4,9 @@
 /* Dated steps on the Apollo flight plan's time line: a ruled scale down the left, ticked every
    10px, each step's mark (a year, a time or a number) at its tick, the step beside it. */
 @layer cap.components {
-  .cap-timeline {
+  /* Not the Timeline component's list (its steps are .cap-timeline-step): the two share the class name, and this
+     ruler was drawn down its numbered steps wherever both stylesheets loaded. */
+  .cap-timeline:not(:has(> .cap-timeline-step)) {
     margin: 0 0 0 calc(var(--space-5) + var(--space-2));
     padding: 0;
     border-inline-start: var(--line-w) solid var(--text);
@@ -50,7 +52,7 @@
   }
 
   @media (max-width: 40rem) {
-    .cap-timeline > li {
+    .cap-timeline:not(:has(> .cap-timeline-step)) > li {
       grid-template-columns: minmax(0, 1fr);
     }
   }
