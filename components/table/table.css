@@ -287,7 +287,7 @@
       }
       & > tbody > tr {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
         gap: var(--space-3) var(--space-5);
         align-items: start;
         padding: var(--space-4) var(--space-5);
@@ -339,7 +339,7 @@
       }
       & > tbody > tr {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
         gap: var(--space-3) var(--space-5);
         align-items: start;
         padding: var(--space-4) var(--space-5);
@@ -391,7 +391,7 @@
       }
       & > tbody > tr {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
         gap: var(--space-3) var(--space-5);
         align-items: start;
         padding: var(--space-4) var(--space-5);
