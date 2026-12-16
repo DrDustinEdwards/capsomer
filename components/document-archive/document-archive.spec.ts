@@ -37,11 +37,11 @@ eachTheme((theme) => {
 
   test("behavior: an end has only its one neighbor", async ({ page }) => {
     await visitStates(page, "document-archive", theme);
-    await expect(page.locator("#s-first ~ * .cap-docview-pager").getByRole("link")).toHaveText([
-      "Next: Annual report 2025",
-    ]);
-    await expect(page.locator("#s-last ~ * .cap-docview-pager").getByRole("link")).toHaveText([
-      "Previous: Annual report 2025",
-    ]);
+    const first = page.locator("#s-first ~ * .cap-docview-pager").getByRole("link");
+    await expect(first).toHaveCount(1);
+    await expect(first).toHaveAccessibleName("Next: Annual report 2025");
+    const last = page.locator("#s-last ~ * .cap-docview-pager").getByRole("link");
+    await expect(last).toHaveCount(1);
+    await expect(last).toHaveAccessibleName("Previous: Annual report 2025");
   });
 });
