@@ -35,6 +35,14 @@ the app's viewer and Previous and Next. */
     min-height: var(--target);
   }
 
+  /* A phone: the type and size go under the document's detail, so the title and the editor line keep the row's width. */
+  @container cap-rows (max-width: 30rem) {
+    .cap-archive .cap-row > .cap-row-meta {
+      grid-column: 2 / -1;
+      grid-row: 3;
+      justify-self: start;
+    }
+  }
   .cap-archive-empty {
     margin: 0;
     color: var(--muted);

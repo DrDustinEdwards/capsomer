@@ -43,12 +43,11 @@
     display: grid;
     gap: var(--space-2);
   }
+  /* A group's title is never smaller than the shortcuts under it. */
   .cap-keys-group-title {
     margin: 0;
-    font-size: var(--fs-label);
+    font-size: var(--fs-body);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-caps);
-    text-transform: uppercase;
     color: var(--muted);
   }
   .cap-keys-list {
