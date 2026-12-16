@@ -15,7 +15,7 @@ needs inside it. */
     top: 50%;
     right: 0;
     translate: 0 -50%;
-    z-index: 2;
+    z-index: var(--z-raise);
     writing-mode: vertical-rl;
     padding: var(--space-4) 0;
     min-height: 0;
