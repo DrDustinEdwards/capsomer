@@ -5,6 +5,7 @@
 current step a filled bar and a heavier name, a step to come an empty bar: never color alone. */
 @layer cap.components {
   .cap-steps {
+    container-type: inline-size;
     display: grid;
     gap: var(--space-4);
   }
@@ -20,13 +21,16 @@ current step a filled bar and a heavier name, a step to come an empty bar: never
   }
   .cap-step {
     display: flex;
+    /* A tick and a long name that do not fit one line stack, rather than the name running into the next step. */
+    flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-2);
     padding-block-start: var(--space-3);
     border-block-start: var(--space-3) solid var(--line-strong);
     color: var(--muted);
     font-size: var(--fs-detail);
-    overflow-wrap: break-word;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     hyphens: auto;
 
     &:is([data-state="complete"], [aria-current="step"]) {
@@ -100,6 +104,13 @@ current step a filled bar and a heavier name, a step to come an empty bar: never
     &:last-child::before {
       inset-inline-end: auto;
       inline-size: var(--space-5);
+    }
+    /* One column (two 10rem stops and their gap do not fit): there is no next stop for the rule to reach, so it ends at the card's edge. */
+    @container (max-width: 20.99rem) {
+      &::before {
+        inset-inline-end: auto;
+        inline-size: var(--space-5);
+      }
     }
     &[data-state="complete"]::before {
       border-color: var(--line-strong);
