@@ -31,7 +31,7 @@ Build overlays and lists from these, never again from scratch: `dialog` (modal, 
 
 ## Inline primitives
 
-A chart a person reads on its own goes in the chart frame (`.cap-chart`) with its title, finding, source, CSV and table. A small drawing that belongs to a line of text, a sparkline in a stat tile or an uptime strip in a table row, is an inline primitive and needs no frame, title or table when either:
+A chart a person reads on its own goes in the chart frame (`.cap-chart`) with its title, source, CSV and table. A small drawing that belongs to a line of text, a sparkline in a stat tile or an uptime strip in a table row, is an inline primitive and needs no frame, title or table when either:
 
 - it is `role="img"` with an `aria-label` that states its values or its finding ("Uptime of foxhound.app, 7 days: 96.1% up; down on Tuesday, September 29, from 11:50 to 18:20 UTC."). Enarratio's `inline: true` output is this; pass `alt` when its own sentence is not the one the reader needs, and keep its numbers the same as the visible ones beside it; or
 - it is `aria-hidden="true"` beside visible text that gives the numbers it draws.

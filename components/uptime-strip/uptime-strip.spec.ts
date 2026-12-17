@@ -16,14 +16,13 @@ eachTheme((theme) => {
     await expectNoAxeViolations(page);
   });
 
-  test("accessibility: the title, window, finding, legend and inline percent reach their contrast", async ({
+  test("accessibility: the title, window, legend and inline percent reach their contrast", async ({
     page,
   }) => {
     await visitStates(page, "uptime-strip", theme);
     await expectContrast(page, [
       { sel: "#up-2 .enarratio-title", what: "the strip's title" },
       { sel: "#up-2 .enarratio-subtitle", what: "the uptime and its window" },
-      { sel: "#up-2 .enarratio-finding", what: "the finding" },
       { sel: ".cap-uptime-legend li", what: "the legend" },
       { sel: `${section("s-line")} .cap-uptime-pct`, what: "the percent beside an inline strip" },
       { sel: `${section("s-line")} .cap-status`, what: "no data in a cell" },
