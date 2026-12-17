@@ -32,7 +32,13 @@
     font-size: var(--fs-detail);
   }
 
-  .cap-chart :is(.enarratio-finding, .cap-chart-reason) {
+  /* Enarratio's finding line repeats what the chart's alt text says, for sighted readers only (it is aria-hidden):
+     the frame leaves it out, so a chart reads title, chart, source. */
+  .cap-chart .enarratio-finding {
+    display: none;
+  }
+
+  .cap-chart .cap-chart-reason {
     margin: 0;
     color: var(--muted);
     font-size: var(--fs-detail);
@@ -48,9 +54,6 @@
     & .enarratio-subtitle {
       margin-inline-start: auto;
       font-variant-numeric: var(--figures);
-    }
-    & .enarratio-finding {
-      flex-basis: 100%;
     }
   }
 

@@ -1,7 +1,7 @@
 ---
 name: chart-frame
 title: Chart frame
-summary: The layout every chart sits in, with its title, finding, toolbar, summary, source and data table.
+summary: The layout every chart sits in, with its title, toolbar, summary, source and data table.
 parts: [css, react]
 tool: native
 states: [bar with its toolbar, line, area, sparkline, uptime strip, heat strip with a gap, progress ring, timeline, notes, source and byline, no data, redrawn to its width, refused, comfortable density, narrow column, every family]
@@ -49,6 +49,6 @@ import { barChart } from "enarratio/lite/bar";
 | ArrowDown on Download | Opens the menu on Download CSV; ArrowDown and ArrowUp move |
 | Arrow keys, Home, End, Page Up, Page Down in an enhanced chart | Move between points (Enarratio's keys) |
 
-- Enarratio's `figure` is named by its `figcaption` (the title); the SVG is `role="img"` named by the finding, which is shown once for the eye and read once by a screen reader; a hidden overview states the type, series and axes before the chart.
+- Enarratio's `figure` is named by its `figcaption` (the title); the SVG is `role="img"` named by the finding, which a screen reader reads once and the frame does not show; a hidden overview states the type, series and axes before the chart.
 - The table has row and column headers and a caption, and is visually hidden; the CSV link is built from the same rows.
 - The no-data state is a `figure` named by its title, with the reason as text.
