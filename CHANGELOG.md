@@ -3,6 +3,16 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 1.4.0
+
+### Minor Changes
+
+- `Chart frame`: the finding line under a chart's title is no longer shown. It repeated the chart's alt text, which still names the drawing for assistive technology, so a chart now reads title, chart, source. `.enarratio-finding` is hidden inside `.cap-chart`; nothing else in the HTML changes.
+
+### Patch Changes
+
+- Accepts enarratio 0.18 as the peer, so sites can update enarratio without a peer conflict. No class, token or HTML contract changes.
+
 ## 1.3.0
 
 ### Minor Changes
