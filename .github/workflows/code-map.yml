@@ -23,7 +23,7 @@ jobs:
       group: code-map
       cancel-in-progress: false
     # Pinned to a full sha of devkit, as devkit's scripts/check-callers.mjs requires.
-    uses: DrDustinEdwards/devkit/.github/workflows/code-map.yml@aead129c6e662298e46636b340046f7d3cd05882 # v1.0.3
+    uses: DrDustinEdwards/devkit/.github/workflows/code-map.yml@7eec4763da6186efa81cb8ae3a2a7505383c46e1 # v1.0.4
     with:
       node-version-file: .nvmrc
       install: npm ci
