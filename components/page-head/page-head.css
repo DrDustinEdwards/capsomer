@@ -27,8 +27,10 @@
     font-size: var(--fs-h2);
     /* 22px, a heading's size, so Medium (NASA's Helvetica Medium); Light is for titles from 24px. */
     font-weight: var(--weight-heading);
+    font-stretch: var(--title-stretch);
     letter-spacing: var(--tracking-snug);
-    line-height: var(--leading-tight);
+    line-height: var(--title-leading, var(--leading-tight));
+    text-transform: var(--title-case);
     overflow-wrap: anywhere;
     text-wrap: balance;
   }

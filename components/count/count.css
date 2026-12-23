@@ -12,7 +12,7 @@
     min-inline-size: var(--space-5);
     block-size: var(--space-5);
     padding-inline: var(--space-1-5);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-pill);
     background: var(--muted);
     color: var(--ground);
     font-size: var(--fs-tiny);

@@ -45,7 +45,16 @@ export const SCALE = {
     ["radius-l-5", "12px", "half a step: a card on a product site"],
     ["radius-xl", "14px", "cards (shadcn's rounded-xl)"],
     ["radius-xl-5", "16px", "half a step: a large card or a hero image"],
-    ["radius-full", "999px", "pills and switches"],
+    [
+      "radius-full",
+      "999px",
+      "what is round whatever the site: a switch, an avatar, a dot, a track",
+    ],
+    [
+      "radius-pill",
+      "var(--radius-full)",
+      "a labelled control drawn as a pill: a chip, a tag, a count, a pill tab; a site with squared controls sets its control corner here",
+    ],
   ],
   type: [
     ["fs-h3", "1.125rem", "a panel or dialog title"],
@@ -95,6 +104,12 @@ export const SCALE = {
     ],
     ["text-strong", "600", 'the strong text role\'s weight (.cap-text data-weight="strong")'],
     ["title-weight", "var(--weight-heading)", "the title role's weight (.cap-title)"],
+    [
+      "title-stretch",
+      "normal",
+      "a headline's width (font-stretch), for a site whose display face has a width axis: .cap-title sizes 1 to 3, a page head, a feature, an archive and a prose page's title",
+    ],
+    ["title-case", "none", "a headline's case (text-transform), on the same titles"],
     [
       "title-1",
       "2.25rem",

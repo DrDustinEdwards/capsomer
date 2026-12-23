@@ -55,7 +55,7 @@
     min-block-size: var(--target);
     padding: var(--space-2) var(--space-5);
     border: var(--line-w) solid var(--line-strong);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-pill);
     font-weight: var(--weight-semibold);
     cursor: pointer;
 

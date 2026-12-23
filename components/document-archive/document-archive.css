@@ -65,8 +65,10 @@ the app's viewer and Previous and Next. */
     font-family: var(--display);
     font-size: var(--fs-h2);
     font-weight: var(--weight-heading);
+    font-stretch: var(--title-stretch);
     letter-spacing: var(--tracking-snug);
-    line-height: var(--leading-tight);
+    line-height: var(--title-leading, var(--leading-tight));
+    text-transform: var(--title-case);
     overflow-wrap: anywhere;
   }
 
