@@ -30,7 +30,7 @@ export function RelatedLinks({ title, kind, items }: RelatedLinksProps) {
   if (items.length === 0) return null;
   const Box = kind === "internal" ? "nav" : "section";
   return (
-    <Box className="cap-related" data-kind={kind} aria-labeledby={headingId}>
+    <Box className="cap-related" data-kind={kind} aria-labelledby={headingId}>
       <h2 className="cap-related-title" id={headingId}>
         {title}
       </h2>

@@ -95,7 +95,7 @@ export function AddressCopy({
     window.setTimeout(() => setCopied(null), ok ? COPIED_MS : COPY_FAILED_MS);
   };
   return (
-    <div className="cap-media-section" role="group" aria-labeledby={`${base}-addr-l`}>
+    <div className="cap-media-section" role="group" aria-labelledby={`${base}-addr-l`}>
       <label className="cap-field-label" id={`${base}-addr-l`} htmlFor={`${base}-addr`}>
         Address
       </label>
@@ -152,7 +152,7 @@ export function FactsUsed({
         <dt>Uploaded</dt>
         <dd>{item.uploaded ?? "ships with the site"}</dd>
       </dl>
-      <section className="cap-media-section" aria-labeledby={`${base}-used-l`}>
+      <section className="cap-media-section" aria-labelledby={`${base}-used-l`}>
         <h3 id={`${base}-used-l`}>Used in</h3>
         <div data-cap-part="used">
           {item.usedUnknown ? (

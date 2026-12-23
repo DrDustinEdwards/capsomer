@@ -307,7 +307,7 @@ test("renderPatch: a literal sign and a word on each changed line, text escaped,
   );
   assert.ok(html.includes("extra &lt;b&gt;line&lt;/b&gt;"));
   assert.ok(!html.includes("<b>line</b>"));
-  assert.match(html, /role="region" aria-labeledby="p1-file-1" tabindex="0"/);
+  assert.match(html, /role="region" aria-labelledby="p1-file-1" tabindex="0"/);
   assert.match(html, /Binary file changed/);
   assert.match(html, /no newline at end of file/);
 });

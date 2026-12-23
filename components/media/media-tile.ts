@@ -178,7 +178,7 @@ export function syncTile(tile: HTMLElement): void {
     bar.className = "cap-meter-bar";
     bar.max = 100;
     bar.value = pct;
-    bar.setAttribute("aria-labeledby", label.id);
+    bar.setAttribute("aria-labelledby", label.id);
     bar.setAttribute("aria-valuetext", `${pct} percent of ${r.name} uploaded`);
     meter.append(label, value, bar);
     block.append(meter);

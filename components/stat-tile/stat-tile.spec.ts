@@ -7,7 +7,7 @@ import {
 } from "../../test/helpers.ts";
 import { tileAttributes, tileColumns, tileSteps } from "./stat-tile-columns.ts";
 
-const grid = "section[aria-labeledby='s-grid']";
+const grid = "section[aria-labelledby='s-grid']";
 
 // The distinct vertical positions of the tiles in a list: how many rows they sit on.
 function rowTops(page: Page, sel: string): Promise<number[]> {
@@ -36,25 +36,25 @@ eachTheme((theme) => {
     await visitStates(page, "stat-tile", theme);
     await expectContrast(page, [
       { sel: `${grid} .cap-tile-label`, what: "a tile's label" },
-      { sel: "section[aria-labeledby='s-ok'] .cap-tile-figure", what: "an ok figure" },
-      { sel: "section[aria-labeledby='s-ok'] .cap-tile-word", what: "an ok word" },
+      { sel: "section[aria-labelledby='s-ok'] .cap-tile-figure", what: "an ok figure" },
+      { sel: "section[aria-labelledby='s-ok'] .cap-tile-word", what: "an ok word" },
       { sel: `${grid} .cap-tile-figure small`, what: "a figure's unit" },
-      { sel: "section[aria-labeledby='s-warn'] .cap-tile-figure", what: "a warning figure" },
-      { sel: "section[aria-labeledby='s-warn'] .cap-tile-word", what: "a warning word" },
-      { sel: "section[aria-labeledby='s-crit'] .cap-tile-figure", what: "a critical figure" },
-      { sel: "section[aria-labeledby='s-crit'] .cap-tile-word", what: "a critical word" },
-      { sel: "section[aria-labeledby='s-nodata'] .cap-tile-figure", what: "a no-data figure" },
-      { sel: "section[aria-labeledby='s-nodata'] .cap-tile-detail", what: "a detail line" },
+      { sel: "section[aria-labelledby='s-warn'] .cap-tile-figure", what: "a warning figure" },
+      { sel: "section[aria-labelledby='s-warn'] .cap-tile-word", what: "a warning word" },
+      { sel: "section[aria-labelledby='s-crit'] .cap-tile-figure", what: "a critical figure" },
+      { sel: "section[aria-labelledby='s-crit'] .cap-tile-word", what: "a critical word" },
+      { sel: "section[aria-labelledby='s-nodata'] .cap-tile-figure", what: "a no-data figure" },
+      { sel: "section[aria-labelledby='s-nodata'] .cap-tile-detail", what: "a detail line" },
       {
-        sel: "section[aria-labeledby='s-force'] [data-force='hover'] .cap-tile-detail",
+        sel: "section[aria-labelledby='s-force'] [data-force='hover'] .cap-tile-detail",
         what: "a detail line on a hovered tile",
       },
       {
-        sel: "section[aria-labeledby='s-force'] [data-force='hover'] .cap-tile-label",
+        sel: "section[aria-labelledby='s-force'] [data-force='hover'] .cap-tile-label",
         what: "a label on a hovered tile",
       },
       {
-        sel: "section[aria-labeledby='s-force'] [data-force='pressed'] .cap-tile-detail",
+        sel: "section[aria-labelledby='s-force'] [data-force='pressed'] .cap-tile-detail",
         what: "a detail line on a pressed tile",
       },
     ]);
@@ -151,7 +151,7 @@ eachTheme((theme) => {
     page,
   }) => {
     await visitStates(page, "stat-tile", theme);
-    const sec = "section[aria-labeledby='s-static']";
+    const sec = "section[aria-labelledby='s-static']";
     await expect(page.locator(`${sec} .cap-tile`)).toHaveCount(6);
     await expect(page.locator(`${sec} a, ${sec} button`)).toHaveCount(0);
     // The label comes before the figure, so it reads "Open rate 41% up 8%".
@@ -165,7 +165,7 @@ eachTheme((theme) => {
       { sel: `${sec} .cap-delta[data-tone='bad']`, what: "a bad delta" },
       { sel: `${sec} [data-tone='crit'] .cap-tile-figure`, what: "a critical static figure" },
       {
-        sel: "section[aria-labeledby='s-static-lg'] [data-tone='accent'] .cap-tile-figure",
+        sel: "section[aria-labelledby='s-static-lg'] [data-tone='accent'] .cap-tile-figure",
         what: "an accent figure",
       },
     ]);

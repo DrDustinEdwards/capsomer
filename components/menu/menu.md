@@ -69,7 +69,7 @@ import { Menu } from "capsomer/react/menu";
 | Esc | Closes the menu; focus returns to the trigger |
 | Tab | Closes the menu and moves on |
 
-- The menu is named by its trigger (`aria-labeledby`, from Base UI). Checkbox and radio items are `menuitemcheckbox` and `menuitemradio` with `aria-checked`; a submenu item has `aria-haspopup="menu"`; a group is named by its label.
+- The menu is named by its trigger (`aria-labelledby`, from Base UI). Checkbox and radio items are `menuitemcheckbox` and `menuitemradio` with `aria-checked`; a submenu item has `aria-haspopup="menu"`; a group is named by its label.
 - Disabled items carry `aria-disabled="true"` and stay focusable (Base UI's `focusableWhenDisabled`), so the reason is heard.
 - Forced colors: the highlighted item gets a Highlight outline, the separator a CanvasText rule.
 - Inside a modal `dialog`, pass the dialog as `container`, or the popup renders under the top layer, out of sight.

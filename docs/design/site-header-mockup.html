@@ -1566,7 +1566,7 @@
   <div class="controls" role="toolbar" aria-label="View">
     <div class="seg">
       <span id="l-th">Theme</span>
-      <div class="opts" role="group" aria-labeledby="l-th">
+      <div class="opts" role="group" aria-labelledby="l-th">
         <button class="x" id="th-light" data-k="th" data-v="light" aria-pressed="false">
           Light
         </button>
@@ -1576,14 +1576,14 @@
     </div>
     <div class="seg">
       <span id="l-w">Width</span>
-      <div class="opts" role="group" aria-labeledby="l-w">
+      <div class="opts" role="group" aria-labelledby="l-w">
         <button class="x" id="w-desk" data-k="w" data-v="desk" aria-pressed="true">Desktop</button>
         <button class="x" id="w-phone" data-k="w" data-v="phone" aria-pressed="false">Phone</button>
       </div>
     </div>
     <div class="seg">
       <span id="l-m">Hold open</span>
-      <div class="opts" role="group" aria-labeledby="l-m">
+      <div class="opts" role="group" aria-labelledby="l-m">
         <button class="x" id="m-none" data-k="m" data-v="none" aria-pressed="true">Nothing</button>
         <button class="x" id="m-sw" data-k="m" data-v="sw" aria-pressed="false">Switcher</button>
         <button class="x" id="m-acct" data-k="m" data-v="acct" aria-pressed="false">Account</button>
@@ -2172,7 +2172,7 @@
       let html = "";
       for (const id of ["fh", "fx"]) {
         const site = SITES[id];
-        html += `<section class="site" aria-labeledby="h-${id}"><div class="site-head"><h2 id="h-${id}">${site.name}</h2><p>${site.intro}</p></div>`;
+        html += `<section class="site" aria-labelledby="h-${id}"><div class="site-head"><h2 id="h-${id}">${site.name}</h2><p>${site.intro}</p></div>`;
         for (const key of ["public", "app", "admin"]) {
           const s = site.surfaces[key];
           html += `<div class="spec"><div class="spec-label"><h3>${s.title}</h3><p>${s.note}</p></div><div class="frames">`;

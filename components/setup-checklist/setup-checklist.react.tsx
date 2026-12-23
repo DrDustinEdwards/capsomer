@@ -36,7 +36,7 @@ export function SetupChecklist({
       headingId={headingId}
       meta={`${done} of ${steps.length} done`}
     >
-      <RowList labeledBy={headingId} gap="sm">
+      <RowList labelledBy={headingId} gap="sm">
         {steps.map((s) => (
           <Row
             key={s.id}

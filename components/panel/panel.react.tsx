@@ -19,7 +19,7 @@ export interface PanelProps {
   actions?: ReactNode;
   footer?: ReactNode;
   size?: "sm";
-  // Given, the panel is wired to its title with aria-labeledby and becomes a named landmark; give it only to panels worth jumping to.
+  // Given, the panel is wired to its title with aria-labelledby and becomes a named landmark; give it only to panels worth jumping to.
   headingId?: string;
   ref?: Ref<HTMLElement>;
   flush?: boolean;
@@ -102,7 +102,7 @@ export function Panel({
       id={id}
       data-section={section}
       data-size={size}
-      aria-labeledby={title != null ? headingId : undefined}
+      aria-labelledby={title != null ? headingId : undefined}
       aria-busy={reading || undefined}
     >
       {inner}
@@ -134,7 +134,7 @@ export function TablePanel({
       {isEmpty ? (
         empty
       ) : (
-        <Table caption={caption} captionHidden labeledBy={headingId} reflow={reflow}>
+        <Table caption={caption} captionHidden labelledBy={headingId} reflow={reflow}>
           {children}
         </Table>
       )}

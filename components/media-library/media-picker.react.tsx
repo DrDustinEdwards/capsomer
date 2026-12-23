@@ -167,7 +167,7 @@ export function MediaPicker({
         placement="center"
         size="lg"
         returnTo={opener}
-        aria-labeledby={titleId}
+        aria-labelledby={titleId}
       >
         <DialogHeader divider>
           <DialogTitle id={titleId}>{words.title}</DialogTitle>
@@ -243,7 +243,7 @@ export function ImageField({
     else thumb.current?.style.removeProperty("aspect-ratio");
   }, [ratio]);
   return (
-    <div className="cap-image-field" role="group" aria-labeledby={labelId}>
+    <div className="cap-image-field" role="group" aria-labelledby={labelId}>
       <span className="cap-field-label" id={labelId}>
         {label}
       </span>

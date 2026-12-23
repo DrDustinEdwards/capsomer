@@ -109,7 +109,7 @@ export function Feed({ days, headingLevel = 4 }: FeedProps) {
               { className: "cap-feed-day-title", id: headId },
               day.label,
             )}
-            <ol className="cap-feed-list" aria-labeledby={headId}>
+            <ol className="cap-feed-list" aria-labelledby={headId}>
               {day.events.map((e) => {
                 const kind = e.kind ?? "event";
                 return (

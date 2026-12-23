@@ -74,7 +74,7 @@ export function pageTabHref(
 
 // A disabled tab's panel cannot be chosen, so a match must not open it: it stays plainly hidden.
 function disabledTabOf(panel: HTMLElement): boolean {
-  const id = panel.getAttribute("aria-labeledby");
+  const id = panel.getAttribute("aria-labelledby");
   const tab = id ? panel.ownerDocument.getElementById(id) : null;
   return !!tab && isDisabled(tab);
 }
@@ -226,7 +226,7 @@ export function upgrade(root: HTMLElement): boolean {
     tab.setAttribute("aria-selected", String(on));
     tab.tabIndex = on ? 0 : -1;
     panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labeledby", tab.id);
+    panel.setAttribute("aria-labelledby", tab.id);
     if (!panel.hasAttribute("tabindex")) panel.tabIndex = 0;
     panel.hidden = !on;
   }

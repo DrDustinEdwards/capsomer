@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="./specimen/selected-row.css" />
 
-<section class="cap-specimen" aria-labeledby="s-words">
+<section class="cap-specimen" aria-labelledby="s-words">
   <h2 id="s-words">Every tone as a word</h2>
   <ul class="status-sample-list" aria-label="Statuses as words">
     <li><span class="cap-status" data-tone="crit"><svg class="cap-status-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M5 1h6l4 4v6l-4 4H5l-4-4V5zM7.2 4h1.6v5H7.2zM7.2 10.4h1.6V12H7.2z"/></svg>Critical</span></li>
@@ -12,7 +12,7 @@
   </ul>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-pills">
+<section class="cap-specimen" aria-labelledby="s-pills">
   <h2 id="s-pills">Every tone as a pill</h2>
   <ul class="status-sample-list" aria-label="Statuses as pills">
     <li><span class="cap-pill" data-tone="crit"><svg class="cap-status-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M5 1h6l4 4v6l-4 4H5l-4-4V5zM7.2 4h1.6v5H7.2zM7.2 10.4h1.6V12H7.2z"/></svg>Failed</span></li>
@@ -24,7 +24,7 @@
   </ul>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-marks">
+<section class="cap-specimen" aria-labelledby="s-marks">
   <h2 id="s-marks">States and kinds with a mark of their own</h2>
   <p class="cap-muted">The tone sets the color; the shape names the state (queued, unknown, blocked) or the kind of item (a question, a pull request, a report, a proposal, a site that is down). The quiet gray, <code>data-tone="muted"</code>, is for a state that is neither good nor bad.</p>
   <ul class="status-sample-list" aria-label="State marks as words" id="sample-marks">
@@ -45,7 +45,7 @@
   </ul>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-wrap">
+<section class="cap-specimen" aria-labelledby="s-wrap">
   <h2 id="s-wrap">A phrase that wraps</h2>
   <p class="cap-muted">A hold reason is a sentence, so it wraps in its own column (<code>data-wrap</code>) and the glyph stays by its first line.</p>
   <div class="status-sample-narrow">
@@ -53,7 +53,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-glyph">
+<section class="cap-specimen" aria-labelledby="s-glyph">
   <h2 id="s-glyph">A glyph on its own</h2>
   <p class="cap-muted">A status icon beside a name, with no word of its own, takes its tone's color (<code>data-tone</code> on the glyph). The name beside it, or a hidden word, says the state.</p>
   <ul class="status-sample-list" aria-label="Glyphs on their own" id="sample-glyph">
@@ -62,7 +62,7 @@
   </ul>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-accent">
+<section class="cap-specimen" aria-labelledby="s-accent">
   <h2 id="s-accent">Accent and series badges</h2>
   <p class="cap-muted">The accent variant is a category that is not a state, with no glyph; <code>data-family</code> gives it another family's accent. A series dot colors a label a person made, the word beside it carrying the meaning.</p>
   <div class="cap-specimen-row" id="sample-accent">
@@ -85,7 +85,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-selected">
+<section class="cap-specimen" aria-labelledby="s-selected">
   <h2 id="s-selected">On a selected row</h2>
   <div class="status-sample-row" id="sample-selected">
     <span class="cap-pill" data-tone="warn"><svg class="cap-status-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 1.2 15.4 14H.6zM7.3 6h1.4v4H7.3zM7.3 11h1.4v1.4H7.3z"/></svg>Blocked</span>
@@ -94,17 +94,17 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-reason">
+<section class="cap-specimen" aria-labelledby="s-reason">
   <h2 id="s-reason">No data, with its reason</h2>
   <p id="sample-reason"><span class="cap-status" data-tone="nodata"><svg class="cap-status-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 8h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>No data</span> <span class="cap-status-reason">The uptime checker has not reported since 09:00.</span></p>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-brief">
+<section class="cap-specimen" aria-labelledby="s-brief">
   <h2 id="s-brief">No data in a table cell</h2>
   <p id="sample-brief"><span class="cap-status" data-tone="nodata" title="No Cloudflare token for this site"><svg class="cap-status-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 8h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>No data<span class="cap-sr-only">: no Cloudflare token for this site</span></span></p>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-variants">
+<section class="cap-specimen" aria-labelledby="s-variants">
   <h2 id="s-variants">Badge variants</h2>
   <div class="cap-specimen-row" id="sample-variants">
     <span class="cap-pill" data-variant="default">Default</span>
@@ -122,7 +122,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-interactive">
+<section class="cap-specimen" aria-labelledby="s-interactive">
   <h2 id="s-interactive">A badge that is a link or a button: hover, disabled</h2>
   <div class="cap-specimen-row" id="sample-interactive">
     <a class="cap-pill" data-variant="default" href="#s-interactive" data-force="hover">Hover</a>
@@ -134,7 +134,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-count">
+<section class="cap-specimen" aria-labelledby="s-count">
   <h2 id="s-count">A count, with no glyph</h2>
   <div class="cap-specimen-row">
     <span class="cap-pill" data-variant="default">3<span class="cap-sr-only"> waiting</span></span>
@@ -142,7 +142,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-comfortable">
+<section class="cap-specimen" aria-labelledby="s-comfortable">
   <h2 id="s-comfortable">Comfortable density</h2>
   <div class="cap-specimen-row" data-density="comfortable" id="sample-comfortable">
     <span class="cap-status" data-tone="ok"><svg class="cap-status-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 1a7 7 0 1 0 0 14A7 7 0 1 0 8 1zM3.9 9l3 3 5.2-5.6-1.4-1.4-3.8 4.2-1.6-1.6z"/></svg>Healthy</span>

@@ -58,7 +58,7 @@ export interface TreeNode {
 export interface TreeProps {
   nodes: TreeNode[];
   "aria-label"?: string;
-  "aria-labeledby"?: string;
+  "aria-labelledby"?: string;
   selection?: TreeSelection;
   selected?: string[];
   defaultSelected?: string[];

@@ -96,7 +96,7 @@ export function ask(container: HTMLElement, options: AskOptions): AskHandle {
   const sourcesHeading = h("p", { class: "cap-ask-sources-heading" }, w.sources);
   sourcesHeading.id = uid("cap-ask-sources");
   const sourceList = h("ol");
-  sourceList.setAttribute("aria-labeledby", sourcesHeading.id);
+  sourceList.setAttribute("aria-labelledby", sourcesHeading.id);
   sources.append(sourcesHeading, sourceList);
   const followUp = h("p", { class: "cap-ask-followup" });
   followUp.hidden = true;

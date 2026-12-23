@@ -49,7 +49,7 @@ export function FilterChips<V extends string>({
   };
 
   return (
-    <div className="cap-chips" role="group" aria-labeledby={labelId}>
+    <div className="cap-chips" role="group" aria-labelledby={labelId}>
       <span className="cap-chips-label" id={labelId}>
         {label}
       </span>
@@ -126,7 +126,7 @@ export function LinkChips({
   return (
     <nav
       aria-label={showLabel ? undefined : label}
-      aria-labeledby={showLabel ? labelId : undefined}
+      aria-labelledby={showLabel ? labelId : undefined}
       className={showLabel ? "cap-chips" : undefined}
     >
       {showLabel ? (

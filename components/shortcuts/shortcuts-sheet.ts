@@ -52,7 +52,7 @@ export function buildSheet(): HTMLDialogElement {
   d.dataset.cap = "shortcuts";
   d.dataset.placement = "center";
   d.dataset.size = "md";
-  d.setAttribute("aria-labeledby", `${id}-title`);
+  d.setAttribute("aria-labelledby", `${id}-title`);
 
   const head = document.createElement("div");
   head.className = "cap-dialog-header";

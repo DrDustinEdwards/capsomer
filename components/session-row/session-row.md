@@ -20,14 +20,14 @@ replaces:
 ## Usage
 
 ```html
-<ul class="cap-session-list" data-cap="session-row" aria-labeledby="sess-h">
+<ul class="cap-session-list" data-cap="session-row" aria-labelledby="sess-h">
   <li class="cap-session" data-session="sess_push">
     <div class="cap-session-head">
       <span class="cap-pill" data-tone="warn">[warning glyph]Needs you</span>
       <span class="cap-session-agent">capsomer-driver</span>
       <span class="cap-session-age">waiting <time class="cap-time" datetime="2026-09-30T14:10Z">3 minutes</time></span>
     </div>
-    <div class="cap-session-ask" role="group" aria-labeledby="q-push">
+    <div class="cap-session-ask" role="group" aria-labelledby="q-push">
       <p class="cap-session-question" id="q-push">Asks to push a branch and open a pull request:</p>
       <pre class="cap-session-cmd"><code>git push -u origin design/capsomer</code></pre>
       <div class="cap-session-answers">

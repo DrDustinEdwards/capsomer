@@ -168,7 +168,7 @@ export function MediaInspector(props: MediaInspectorProps) {
       data-placement="right"
       data-size="md"
       id={base}
-      aria-labeledby={titleId}
+      aria-labelledby={titleId}
       open={open && mode === "pane" && !!item}
     >
       {item ? (

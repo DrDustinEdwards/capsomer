@@ -31,7 +31,7 @@ export function SubscribeLinks({
   const id = headingId ?? ownId;
   if (!links.length) return null;
   return (
-    <section className="cap-subscribe" aria-labeledby={id}>
+    <section className="cap-subscribe" aria-labelledby={id}>
       <H className="cap-subscribe-title" id={id}>
         {title}
       </H>

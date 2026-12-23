@@ -22,7 +22,7 @@ replaces:
 <div class="cap-drop" data-cap="drop-zone" data-max-bytes="5242880" data-max-files="4" data-paste>
   <label class="cap-drop-label">
     <input class="cap-drop-input" type="file" multiple accept="image/*,.pdf" data-cap-part="input"
-           aria-labeledby="up-title" aria-describedby="up-hint" />
+           aria-labelledby="up-title" aria-describedby="up-hint" />
     <span class="cap-drop-icon" aria-hidden="true"><svg>…</svg></span>
     <span class="cap-drop-title" id="up-title">
       <span class="cap-drop-idle">Drop files here, or <span class="cap-drop-browse">browse</span></span>

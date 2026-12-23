@@ -23,7 +23,7 @@ replaces:
     <span class="cap-settings-row-label" id="r1-label">Failure alerts</span>
   </div>
   <div class="cap-settings-row-control">
-    <label class="cap-switch"><input type="checkbox" role="switch" name="alerts" aria-labeledby="r1-label" checked /> <span class="cap-switch-state" aria-hidden="true">On</span></label>
+    <label class="cap-switch"><input type="checkbox" role="switch" name="alerts" aria-labelledby="r1-label" checked /> <span class="cap-switch-state" aria-hidden="true">On</span></label>
   </div>
 </div>
 <!-- A setting the viewer cannot change: the reason under its name describes the disabled control. -->
@@ -33,7 +33,7 @@ replaces:
     <p class="cap-settings-row-reason" id="r2-reason">Only the account owner can change this.</p>
   </div>
   <div class="cap-settings-row-control">
-    <label class="cap-switch"><input type="checkbox" role="switch" name="auto" aria-labeledby="r2-label" aria-describedby="r2-reason" disabled /> <span class="cap-switch-state" aria-hidden="true">Off</span></label>
+    <label class="cap-switch"><input type="checkbox" role="switch" name="auto" aria-labelledby="r2-label" aria-describedby="r2-reason" disabled /> <span class="cap-switch-state" aria-hidden="true">Off</span></label>
   </div>
 </div>
 ```

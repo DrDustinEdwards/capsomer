@@ -17,7 +17,7 @@ replaces:
 ## Usage
 
 ```html
-<nav class="cap-toc" data-variant="sidebar" data-cap="toc" aria-labeledby="toc-t">
+<nav class="cap-toc" data-variant="sidebar" data-cap="toc" aria-labelledby="toc-t">
   <p class="cap-toc-title" id="toc-t">Contents</p>
   <ol class="cap-toc-list">
     <li class="cap-toc-item"><a class="cap-toc-link" href="#why">Why it fails</a></li>

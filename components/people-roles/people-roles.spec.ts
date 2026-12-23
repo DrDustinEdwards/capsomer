@@ -6,7 +6,7 @@ import {
   visitStates,
 } from "../../test/helpers.ts";
 
-const lead = (page: Page) => page.locator("[aria-labeledby='s-lead'] [data-cap='people-roles']");
+const lead = (page: Page) => page.locator("[aria-labelledby='s-lead'] [data-cap='people-roles']");
 // A row's Actions menu trigger. Chromium does not give a summary the button role, so it is found by tag.
 const actionsFor = (page: Page, name: string) =>
   lead(page).locator(`tr[data-name='${name}'] summary`);
@@ -35,38 +35,38 @@ eachTheme((theme) => {
     await visitStates(page, "people-roles", theme);
     await expectContrast(page, [
       { sel: "#pr-lead-h ~ .cap-people-count", what: "the count" },
-      { sel: "[aria-labeledby='s-lead'] .cap-people-lead", what: "the lead line" },
+      { sel: "[aria-labelledby='s-lead'] .cap-people-lead", what: "the lead line" },
       {
-        sel: "[aria-labeledby='s-lead'] tr[data-name='Rosa Park'] .cap-people-email",
+        sel: "[aria-labelledby='s-lead'] tr[data-name='Rosa Park'] .cap-people-email",
         what: "an email",
       },
       {
-        sel: "[aria-labeledby='s-lead'] tr[data-name='Rosa Park'] .cap-people-end",
+        sel: "[aria-labelledby='s-lead'] tr[data-name='Rosa Park'] .cap-people-end",
         what: "an end date close enough to mark",
       },
       {
-        sel: "[aria-labeledby='s-lead'] tr[data-name='Jo Kim'] .cap-people-name",
+        sel: "[aria-labelledby='s-lead'] tr[data-name='Jo Kim'] .cap-people-name",
         what: "a removed person's name",
       },
       {
-        sel: "[aria-labeledby='s-lead'] tr[data-name='Ana Ruiz'] td",
+        sel: "[aria-labelledby='s-lead'] tr[data-name='Ana Ruiz'] td",
         what: "an expired person's title",
       },
-      { sel: "[aria-labeledby='s-review'] .cap-people-review-who", what: "a title in the review" },
-      { sel: "[aria-labeledby='s-review'] [data-cap-part='tally']", what: "the review's tally" },
-      { sel: "[aria-labeledby='s-history'] .cap-people-history-when", what: "a history time" },
+      { sel: "[aria-labelledby='s-review'] .cap-people-review-who", what: "a title in the review" },
+      { sel: "[aria-labelledby='s-review'] [data-cap-part='tally']", what: "the review's tally" },
+      { sel: "[aria-labelledby='s-history'] .cap-people-history-when", what: "a history time" },
       {
-        sel: "[aria-labeledby='s-history'] .cap-people-history-reason",
+        sel: "[aria-labelledby='s-history'] .cap-people-history-reason",
         what: "a recorded reason",
       },
-      { sel: "[aria-labeledby='s-refused'] .cap-people-result", what: "a refused result" },
+      { sel: "[aria-labelledby='s-refused'] .cap-people-result", what: "a refused result" },
       {
-        sel: "[aria-labeledby='s-review'] .cap-people-card",
+        sel: "[aria-labelledby='s-review'] .cap-people-card",
         what: "the review card's edge",
         part: "border",
       },
       {
-        sel: "[aria-labeledby='s-review'] input[type='radio']",
+        sel: "[aria-labelledby='s-review'] input[type='radio']",
         what: "a review choice's edge",
         part: "border",
       },
@@ -87,14 +87,14 @@ eachTheme((theme) => {
       "Actions for Rosa Park",
     );
     await expect(lead(page).getByRole("region", { name: "Lab members" })).toBeVisible();
-    await expect(page.locator("[aria-labeledby='s-owner'] .cap-people-result")).toHaveRole(
+    await expect(page.locator("[aria-labelledby='s-owner'] .cap-people-result")).toHaveRole(
       "status",
     );
-    await expect(page.locator("[aria-labeledby='s-refused'] .cap-people-result")).toHaveRole(
+    await expect(page.locator("[aria-labelledby='s-refused'] .cap-people-result")).toHaveRole(
       "alert",
     );
     await expect(
-      page.locator("[aria-labeledby='s-change']").getByRole("textbox", { name: "Reason" }),
+      page.locator("[aria-labelledby='s-change']").getByRole("textbox", { name: "Reason" }),
     ).toHaveAccessibleDescription("One line, recorded with the change.");
   });
 
@@ -142,14 +142,14 @@ eachTheme((theme) => {
     const posts = await catchPosts(page);
     await visitStates(page, "people-roles", theme);
     const reason = page
-      .locator("[aria-labeledby='s-change']")
+      .locator("[aria-labelledby='s-change']")
       .getByRole("textbox", { name: "Reason" });
     await reason.focus();
     await page.keyboard.press("Enter");
     await expect(reason).toBeFocused();
     await expect(reason).toHaveAttribute("aria-invalid", "true");
     await expect(
-      page.locator("[aria-labeledby='s-change'] .cap-people-change .cap-field-error").last(),
+      page.locator("[aria-labelledby='s-change'] .cap-people-change .cap-field-error").last(),
     ).toHaveText("Type a reason. It is recorded with the change.");
     expect(posts).toHaveLength(0);
   });
@@ -158,7 +158,7 @@ eachTheme((theme) => {
     page,
   }) => {
     await visitStates(page, "people-roles", theme);
-    const review = page.locator("[aria-labeledby='s-review'] form.cap-people-review");
+    const review = page.locator("[aria-labelledby='s-review'] form.cap-people-review");
     const tally = review.locator("[data-cap-part='tally']");
     await expect(tally).toHaveText("0 to keep, 0 to remove, 2 not answered.");
     // A group with nothing chosen is :indeterminate; its radios must still paint as unchosen.
@@ -187,7 +187,7 @@ eachTheme((theme) => {
     page,
   }) => {
     await visitStates(page, "people-roles", theme);
-    const add = page.locator("[aria-labeledby='s-owner'] form.cap-people-add");
+    const add = page.locator("[aria-labelledby='s-owner'] form.cap-people-add");
     // Found by name attribute: a hidden field leaves the accessibility tree.
     const end = add.locator("input[name='end_date']");
     await expect(end).toHaveAccessibleName("Access ends");

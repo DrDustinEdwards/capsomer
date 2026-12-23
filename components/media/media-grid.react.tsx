@@ -225,7 +225,7 @@ function ProgressBar({ labelId, pct, name }: { labelId: string; pct: number; nam
       className="cap-meter-bar"
       max={100}
       value={pct}
-      aria-labeledby={labelId}
+      aria-labelledby={labelId}
       aria-valuetext={`${pct} percent of ${name} uploaded`}
     />
   );
@@ -408,7 +408,7 @@ function GroupSection({
 }) {
   const id = useId();
   return (
-    <section className="cap-media-group" aria-labeledby={id}>
+    <section className="cap-media-group" aria-labelledby={id}>
       <h2 className="cap-media-group-title" id={id}>
         {label} <span className="cap-media-group-count">{count} on this page</span>
       </h2>

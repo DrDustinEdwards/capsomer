@@ -1,6 +1,6 @@
-<section class="cap-specimen" aria-labeledby="s-live">
+<section class="cap-specimen" aria-labelledby="s-live">
   <h2 id="s-live">None pressed (live)</h2>
-  <div class="cap-chips" data-cap="chips" data-param="status" role="group" aria-labeledby="chips-live-l" id="chips-live">
+  <div class="cap-chips" data-cap="chips" data-param="status" role="group" aria-labelledby="chips-live-l" id="chips-live">
     <span class="cap-chips-label" id="chips-live-l">Status</span>
     <button type="button" class="cap-chip" aria-pressed="false" data-value="blocked">Blocked</button>
     <button type="button" class="cap-chip" aria-pressed="false" data-value="running">Running</button>
@@ -15,9 +15,9 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-some">
+<section class="cap-specimen" aria-labelledby="s-some">
   <h2 id="s-some">Some pressed, with the count</h2>
-  <div class="cap-chips" role="group" aria-labeledby="chips-some-l" id="chips-some">
+  <div class="cap-chips" role="group" aria-labelledby="chips-some-l" id="chips-some">
     <span class="cap-chips-label" id="chips-some-l">Status</span>
     <button type="button" class="cap-chip" aria-pressed="true" data-value="blocked" id="chip-pressed">Blocked</button>
     <button type="button" class="cap-chip" aria-pressed="true" data-value="running">Running</button>
@@ -28,7 +28,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-links">
+<section class="cap-specimen" aria-labelledby="s-links">
   <h2 id="s-links">Link chips: a filter kept in the address, with no script</h2>
   <nav aria-label="Tags" id="chips-links">
     <ul class="cap-chips">
@@ -39,7 +39,7 @@
   </nav>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-boxes">
+<section class="cap-specimen" aria-labelledby="s-boxes">
   <h2 id="s-boxes">Checkbox chips: a filter in a form, with no script</h2>
   <form id="chips-boxes-form" action="#">
     <fieldset class="cap-chips" id="chips-boxes">
@@ -51,10 +51,10 @@
   </form>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-focus">
+<section class="cap-specimen" aria-labelledby="s-focus">
   <h2 id="s-focus">Keyboard focus and hover</h2>
   <p class="cap-muted">Tab to a chip to see focus. The second chip is shown hovered.</p>
-  <div class="cap-chips" role="group" aria-labeledby="chips-focus-l">
+  <div class="cap-chips" role="group" aria-labelledby="chips-focus-l">
     <span class="cap-chips-label" id="chips-focus-l">Kind</span>
     <button type="button" class="cap-chip" aria-pressed="false">Reply</button>
     <button type="button" class="cap-chip" aria-pressed="false" data-force="hover" id="chip-hover">Link</button>
@@ -63,9 +63,9 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-empty">
+<section class="cap-specimen" aria-labelledby="s-empty">
   <h2 id="s-empty">An empty result</h2>
-  <div class="cap-chips" role="group" aria-labeledby="chips-empty-l">
+  <div class="cap-chips" role="group" aria-labelledby="chips-empty-l">
     <span class="cap-chips-label" id="chips-empty-l">Status</span>
     <button type="button" class="cap-chip" aria-pressed="true">Blocked</button>
     <button type="button" class="cap-chip" aria-pressed="false">Running</button>
@@ -80,9 +80,9 @@
   <p class="cap-muted">In an app this is the empty component's no-match kind, which names the filter and offers Clear.</p>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-more">
+<section class="cap-specimen" aria-labelledby="s-more">
   <h2 id="s-more">Pressed and hovered, small and large, disabled, with a count and an icon</h2>
-  <div class="cap-chips" role="group" aria-labeledby="chips-more-l" id="chips-more">
+  <div class="cap-chips" role="group" aria-labelledby="chips-more-l" id="chips-more">
     <span class="cap-chips-label" id="chips-more-l">States</span>
     <button type="button" class="cap-chip" aria-pressed="true" data-force="hover" id="chip-pressed-hover">Blocked</button>
     <button type="button" class="cap-chip" aria-pressed="false" data-size="sm" id="chip-sm">Small</button>
@@ -93,7 +93,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-comfortable">
+<section class="cap-specimen" aria-labelledby="s-comfortable">
   <h2 id="s-comfortable">Comfortable density</h2>
   <div class="cap-chips" role="group" aria-label="Kind" data-density="comfortable" id="chips-comf">
     <button type="button" class="cap-chip" aria-pressed="true">Reply</button>
@@ -122,7 +122,7 @@
   document.querySelector("#live-empty-clear").addEventListener("click", () => clearAll(live));
 </script>
 
-<section class="cap-specimen" aria-labeledby="s-solid">
+<section class="cap-specimen" aria-labelledby="s-solid">
   <h2 id="s-solid">Solid, one of a few with All</h2>
   <div class="cap-chips" data-variant="solid" role="group" aria-label="Filter features by product" id="chips-solid">
     <button type="button" class="cap-chip" aria-pressed="true" data-value="All">All</button>

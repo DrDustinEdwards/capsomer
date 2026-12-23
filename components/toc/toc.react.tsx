@@ -46,7 +46,7 @@ export function Toc({ items, variant, title = "Contents", min = MIN_ITEMS }: Toc
       </details>
     );
   return (
-    <nav ref={ref} className="cap-toc" data-variant="sidebar" data-cap="toc" aria-labeledby={id}>
+    <nav ref={ref} className="cap-toc" data-variant="sidebar" data-cap="toc" aria-labelledby={id}>
       <p className="cap-toc-title" id={id}>
         {title}
       </p>

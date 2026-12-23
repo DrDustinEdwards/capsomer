@@ -75,7 +75,7 @@ export function HeaderSheet({
       placement="bottom"
       id={`${id}-sheet`}
       className="cap-site-header-sheet"
-      aria-labeledby={`${id}-sheet-title`}
+      aria-labelledby={`${id}-sheet-title`}
       initialFocus={titleRef}
     >
       <DialogHeader>
@@ -89,7 +89,7 @@ export function HeaderSheet({
         </h2>
       </DialogHeader>
       <DialogBody>
-        <nav aria-labeledby={`${id}-sheet-title`}>
+        <nav aria-labelledby={`${id}-sheet-title`}>
           {part(start, closeSheet)}
           {switchers.map((s) =>
             s.groups.map((g, i) => (

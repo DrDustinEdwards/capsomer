@@ -18,14 +18,14 @@ replaces:
 ## Usage
 
 ```html
-<nav class="cap-related" data-kind="internal" aria-labeledby="linked-from">
+<nav class="cap-related" data-kind="internal" aria-labelledby="linked-from">
   <h2 class="cap-related-title" id="linked-from">Linked from</h2>
   <ul class="cap-related-list">
     <li><a class="cap-related-name" href="/writing/getting-started">Getting started</a></li>
   </ul>
 </nav>
 
-<section class="cap-related" data-kind="mentions" aria-labeledby="mentions">
+<section class="cap-related" data-kind="mentions" aria-labelledby="mentions">
   <h2 class="cap-related-title" id="mentions">Mentions</h2>
   <ul class="cap-related-list">
     <li>
@@ -50,6 +50,6 @@ import { RelatedLinks } from "capsomer/react/related-links";
 | --- | --- |
 | Tab | Moves through the links in reading order. A row whose address failed is text and takes no focus. |
 
-- Each block is a landmark named by its title: a `nav` for internal links, a `section` otherwise, `aria-labeledby` its `h2`.
+- Each block is a landmark named by its title: a `nav` for internal links, a `section` otherwise, `aria-labelledby` its `h2`.
 - The date is a `time` with its ISO `datetime`.
 - Screen readers: no manual run, by decision; the axe scan and a front-end review stand in.

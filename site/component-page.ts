@@ -90,7 +90,7 @@ function installation(d: Data, c: Component): string {
   const tab = (id: string, text: string, on: boolean) =>
     `<button type="button" class="cap-tab" role="tab" id="inst-t-${id}" aria-selected="${on}" aria-controls="inst-p-${id}" tabindex="${on ? 0 : -1}">${text}</button>`;
   const panel = (id: string, body: string, on: boolean) =>
-    `<div class="cap-tabs-panel" role="tabpanel" id="inst-p-${id}" aria-labeledby="inst-t-${id}"${on ? "" : " hidden"}>${codeBox(`Install, ${id === "react" ? "React" : "HTML and CSS"}`, body)}</div>`;
+    `<div class="cap-tabs-panel" role="tabpanel" id="inst-p-${id}" aria-labelledby="inst-t-${id}"${on ? "" : " hidden"}>${codeBox(`Install, ${id === "react" ? "React" : "HTML and CSS"}`, body)}</div>`;
   return `<div class="cap-tabs" data-cap="tabs">
       <div class="cap-tabs-list" role="tablist" aria-label="Installation">${tab("html", "HTML and CSS", true)}${tab("react", "React", false)}</div>
       ${panel("html", html, true)}${panel("react", react, false)}

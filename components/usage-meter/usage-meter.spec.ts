@@ -13,7 +13,7 @@ const NOW = Date.UTC(2026, 8, 30, 17, 0);
 const RESET = Date.UTC(2026, 9, 1, 0, 0);
 const WEEK = [52_000, 58_000, 61_000, 49_000, 66_000, 70_000, 63_000];
 
-const section = (id: string) => `section[aria-labeledby='${id}']`;
+const section = (id: string) => `section[aria-labelledby='${id}']`;
 
 eachTheme((theme) => {
   test("accessibility: no axe violations", async ({ page }) => {

@@ -22,7 +22,7 @@ replaces:
 <button type="button" class="cap-btn" data-cap-opens="approve-sheet">Review 2 gates</button>
 
 <dialog class="cap-dialog cap-approval" data-cap="approval-sheet" data-size="lg" data-cap-modal-lock data-cap-destructive
-        id="approve-sheet" aria-labeledby="ap-title" aria-describedby="ap-lead">
+        id="approve-sheet" aria-labelledby="ap-title" aria-describedby="ap-lead">
   <form class="cap-approval-form">
     <div class="cap-dialog-header">
       <h2 class="cap-dialog-title" id="ap-title">2 gates are waiting</h2>

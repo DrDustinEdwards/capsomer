@@ -161,7 +161,7 @@ export function ChartBuilder({
         placement="center"
         size="lg"
         returnTo={opener}
-        aria-labeledby={titleId}
+        aria-labelledby={titleId}
       >
         <DialogHeader divider>
           <DialogTitle id={titleId}>Insert a chart</DialogTitle>

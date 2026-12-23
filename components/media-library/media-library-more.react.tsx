@@ -85,7 +85,7 @@ export function MediaMore({
       {o.twins && item.twins && item.twins.length > 0 ? (
         <section
           className="cap-media-section"
-          aria-labeledby={`${base}-twins-l`}
+          aria-labelledby={`${base}-twins-l`}
           data-cap-part="twins"
         >
           <h3 id={`${base}-twins-l`}>Same file as</h3>
@@ -106,7 +106,7 @@ export function MediaMore({
       {taken || altFromFile ? (
         <section
           className="cap-media-section"
-          aria-labeledby={`${base}-embedded-l`}
+          aria-labelledby={`${base}-embedded-l`}
           data-cap-part="embedded"
         >
           <h3 id={`${base}-embedded-l`}>From the file</h3>
@@ -172,7 +172,7 @@ export function MediaMore({
       (o.credit || item.credit || item.license || item.sourceUrl || item.licenseExpires) ? (
         <section
           className="cap-media-section"
-          aria-labeledby={`${base}-credit-l`}
+          aria-labelledby={`${base}-credit-l`}
           data-cap-part="credit"
         >
           <h3 id={`${base}-credit-l`}>Credit and license</h3>
@@ -297,7 +297,7 @@ export function MediaMore({
       {img && live && versioned && (o.transform || oversized(item, o.resize)) ? (
         <section
           className="cap-media-section"
-          aria-labeledby={`${base}-turn-l`}
+          aria-labelledby={`${base}-turn-l`}
           data-cap-part="turns"
         >
           <h3 id={`${base}-turn-l`}>Turn and size</h3>
@@ -357,7 +357,7 @@ export function MediaMore({
       {history.length > 0 ? (
         <section
           className="cap-media-section"
-          aria-labeledby={`${base}-history-l`}
+          aria-labelledby={`${base}-history-l`}
           data-cap-part="history"
         >
           <h3 id={`${base}-history-l`}>History</h3>

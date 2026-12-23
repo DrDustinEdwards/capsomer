@@ -18,7 +18,7 @@ export function SeriesNav({ name, href, parts, current }: SeriesNavProps) {
   const { index, previous, next } = seriesPlace(parts, current);
   if (index < 0) return null;
   return (
-    <nav className="cap-series" aria-labeledby={headingId}>
+    <nav className="cap-series" aria-labelledby={headingId}>
       <h2 className="cap-series-title" id={headingId}>
         Part {index + 1} of {parts.length}: <Link to={href}>{name}</Link>
       </h2>

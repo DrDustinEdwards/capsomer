@@ -49,7 +49,7 @@ replaces:
   <div class="cap-bulk" data-cap="bulk-bar" role="region" aria-label="Bulk actions on posts" data-position="top">
     ...the bulk bar in form mode: submit buttons with form="bulk", the tag field, and .cap-bulk-results after a post...
   </div>
-  <div class="cap-table-wrap cap-posts-wrap" role="region" aria-labeledby="cap" tabindex="0">
+  <div class="cap-table-wrap cap-posts-wrap" role="region" aria-labelledby="cap" tabindex="0">
     <table class="cap-table cap-posts-table">
       <caption id="cap" class="cap-sr-only">Posts on example.com</caption>
       <thead><tr><th class="cap-posts-check">...</th><th>Title</th><th>Status</th><th>Updated</th><th><span class="cap-sr-only">Actions</span></th></tr></thead>

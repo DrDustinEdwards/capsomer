@@ -26,7 +26,7 @@ export function MediaSuggest({
   return (
     <section
       className="cap-media-section"
-      aria-labeledby={`${base}-suggest-l`}
+      aria-labelledby={`${base}-suggest-l`}
       data-cap-part="suggestions"
     >
       <h3 id={`${base}-suggest-l`}>Suggestions</h3>

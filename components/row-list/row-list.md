@@ -19,7 +19,7 @@ replaces:
 ## Usage
 
 ```html
-<ul class="cap-rows" data-cap="row-list" role="list" aria-labeledby="attention-h" data-cap-primary>
+<ul class="cap-rows" data-cap="row-list" role="list" aria-labelledby="attention-h" data-cap-primary>
   <li class="cap-row" data-tone="crit">
     <span class="cap-row-status" id="r1-s"><span class="cap-status" data-tone="crit">[glyph] Critical</span></span>
     <div class="cap-row-title"><a href="/sites/example-org" aria-describedby="r1-s r1-d">example.org is not answering</a></div>
@@ -52,6 +52,6 @@ replaces:
 - **A reply opens in its row** (`reply`, with `RowReply`): answering a question or saying what unblocked a job happens where the row is, not on another page. The box is labeled for what the words are for ("Your answer, sent to its driver"), takes focus when it opens, says why an empty or refused reply was not sent (announced), sends on Ctrl or Cmd+Enter (not during an IME composition) and cancels on Esc. It sits under the row's text, across the row and above the stretched link.
 
 - A `ul` with `role="list"`: Safari drops list semantics from a list with `list-style: none` otherwise.
-- The list is named by the heading above it (`aria-labeledby`).
+- The list is named by the heading above it (`aria-labelledby`).
 - One focus indicator, on the row, as an outline, so it survives forced colors; the critical edge turns CanvasText there.
 - The stretched hit area makes the whole row at least `--target` high.

@@ -20,7 +20,7 @@ replaces:
 ## Usage
 
 ```html
-<div class="cap-table-wrap" data-cap="table" role="region" aria-labeledby="apps-cap" tabindex="0">
+<div class="cap-table-wrap" data-cap="table" role="region" aria-labelledby="apps-cap" tabindex="0">
   <table class="cap-table">
     <caption id="apps-cap">Capsomer across the apps</caption>
     <thead>

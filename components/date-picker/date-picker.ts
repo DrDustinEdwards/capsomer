@@ -112,7 +112,7 @@ function build(lang: string): {
   const grid = h("table", {
     class: "cap-date-picker-grid",
     role: "grid",
-    "aria-labeledby": heading.id,
+    "aria-labelledby": heading.id,
   });
   const row = h("tr");
   const long = new Intl.DateTimeFormat(lang, { weekday: "long", timeZone: "UTC" });

@@ -68,7 +68,7 @@ export function start(root: HTMLElement, options: RunOptions = {}): () => void {
   if (stepItems.length === 0) throw new Error("checklist-run: this page has no steps to run");
   // A step is addressed by its own id, else its section and number (numbering restarts per list).
   const stepSection = (li: HTMLElement) =>
-    li.closest("section[aria-labeledby]")?.getAttribute("aria-labeledby") ?? "";
+    li.closest("section[aria-labelledby]")?.getAttribute("aria-labelledby") ?? "";
   const keyOf = (li: HTMLElement) => li.id || `${stepSection(li)}.${li.dataset.step}`;
   const stepKeys = stepItems.map(keyOf);
   const timerStep = new Map<string, string>();
@@ -142,7 +142,7 @@ export function start(root: HTMLElement, options: RunOptions = {}): () => void {
   const summaryNoteId = uid("cap-run-summary-note");
   const summary = h("section", {
     class: "cap-run-summary",
-    "aria-labeledby": summaryHeadingId,
+    "aria-labelledby": summaryHeadingId,
     hidden: "",
   });
   let startNote: HTMLElement | null = null;

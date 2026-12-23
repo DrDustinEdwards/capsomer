@@ -258,7 +258,7 @@ export function DataPreview({
     <aside
       className="cap-card cap-data-preview"
       id={id}
-      aria-labeledby={id ? `${id}-heading` : undefined}
+      aria-labelledby={id ? `${id}-heading` : undefined}
     >
       <Heading className="cap-data-preview-heading" id={id ? `${id}-heading` : undefined}>
         {heading}

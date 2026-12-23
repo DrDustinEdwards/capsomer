@@ -9,9 +9,9 @@ import {
   type AttentionItem,
 } from "./attention-list.ts";
 
-const mixed = "section[aria-labeledby='s-mixed']";
-const expanded = "section[aria-labeledby='s-expanded']";
-const more = "section[aria-labeledby='s-more']";
+const mixed = "section[aria-labelledby='s-mixed']";
+const expanded = "section[aria-labelledby='s-expanded']";
+const more = "section[aria-labelledby='s-more']";
 
 eachTheme((theme) => {
   test("accessibility: no axe violations", async ({ page }) => {

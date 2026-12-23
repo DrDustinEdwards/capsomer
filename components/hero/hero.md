@@ -18,7 +18,7 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-hero" aria-labeledby="h" data-aside>
+<section class="cap-hero" aria-labelledby="h" data-aside>
   <div class="cap-hero-text"><h1 id="h" class="cap-hero-title">Every change, written down once</h1>
     <p class="cap-hero-lead">...</p><div class="cap-hero-actions">[button links]</div></div>
   <div class="cap-hero-aside">[card or picture]</div>

@@ -54,7 +54,7 @@ export function LegalDoc(props: LegalDocProps) {
       </header>
       {intro ? <div className="cap-legal-intro">{intro}</div> : null}
       {sections.length > 1 ? (
-        <nav className="cap-legal-contents" aria-labeledby={contentsId}>
+        <nav className="cap-legal-contents" aria-labelledby={contentsId}>
           <S id={contentsId} className="cap-legal-contents-title">
             {contentsLabel}
           </S>
@@ -70,7 +70,7 @@ export function LegalDoc(props: LegalDocProps) {
       <ol className="cap-legal-sections">
         {sections.map((s, i) => (
           <li key={s.id}>
-            <section aria-labeledby={s.id}>
+            <section aria-labelledby={s.id}>
               <S id={s.id} className="cap-legal-section-title">
                 <span className="cap-legal-num">{i + 1}.</span> {s.title}
               </S>

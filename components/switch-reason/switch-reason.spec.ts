@@ -51,7 +51,7 @@ eachTheme((theme) => {
       { sel: "#sr-loop input[role='switch']", what: "the track's edge, on", part: "border" },
       { sel: "#sr-backups input[role='switch']", what: "the track's edge, off", part: "border" },
       {
-        sel: "[aria-labeledby='s-pending'] input[role='switch']",
+        sel: "[aria-labelledby='s-pending'] input[role='switch']",
         what: "the pending switch's outline",
         part: "outline",
       },

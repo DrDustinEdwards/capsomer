@@ -18,7 +18,7 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-subscribe" aria-labeledby="subscribe">
+<section class="cap-subscribe" aria-labelledby="subscribe">
   <h2 class="cap-subscribe-title" id="subscribe">Listen and subscribe</h2>
   <ul class="cap-subscribe-list">
     <li><a class="cap-chip cap-subscribe-link" data-size="sm" href="https://podcasts.example.com/show" rel="external" data-link="away"><svg aria-hidden="true">...</svg>Example Podcasts</a></li>

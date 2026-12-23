@@ -142,11 +142,11 @@ export function createSelect(wrap: HTMLElement, select: HTMLSelectElement): Sele
   if (select.dataset.force) trigger.dataset.force = select.dataset.force;
   if (label) {
     if (!label.id) label.id = `${triggerId}-label`;
-    trigger.setAttribute("aria-labeledby", label.id);
+    trigger.setAttribute("aria-labelledby", label.id);
   } else if (select.getAttribute("aria-label"))
     trigger.setAttribute("aria-label", select.getAttribute("aria-label") as string);
-  else if (select.getAttribute("aria-labeledby"))
-    trigger.setAttribute("aria-labeledby", select.getAttribute("aria-labeledby") as string);
+  else if (select.getAttribute("aria-labelledby"))
+    trigger.setAttribute("aria-labelledby", select.getAttribute("aria-labelledby") as string);
   const value = document.createElement("span");
   value.className = "cap-select-value";
   trigger.append(value, chevron());
@@ -164,7 +164,7 @@ export function createSelect(wrap: HTMLElement, select: HTMLSelectElement): Sele
   list.className = "cap-listbox";
   list.id = listId;
   list.setAttribute("role", "listbox");
-  if (label) list.setAttribute("aria-labeledby", label.id);
+  if (label) list.setAttribute("aria-labelledby", label.id);
   else if (trigger.getAttribute("aria-label"))
     list.setAttribute("aria-label", trigger.getAttribute("aria-label") as string);
   popup.append(list);
@@ -210,7 +210,7 @@ export function createSelect(wrap: HTMLElement, select: HTMLSelectElement): Sele
         gl.id = `${listId}-g${++k}`;
         gl.setAttribute("role", "presentation");
         gl.textContent = entry.label;
-        g.setAttribute("aria-labeledby", gl.id);
+        g.setAttribute("aria-labelledby", gl.id);
         g.append(gl, ...entry.items.map((i) => optionEl(i)));
         list.append(g);
       }

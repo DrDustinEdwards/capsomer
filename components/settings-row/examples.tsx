@@ -24,7 +24,7 @@ function Rows() {
         />
         <SettingsRow label="Time zone">
           {({ labelId }) => (
-            <select className="cap-input" aria-labeledby={labelId}>
+            <select className="cap-input" aria-labelledby={labelId}>
               <option>UTC</option>
               <option>America/Chicago</option>
             </select>

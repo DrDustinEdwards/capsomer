@@ -63,7 +63,7 @@ export interface SortableListProps<T> extends CoreProps<T> {
   addLabel?: string;
   max?: number;
   "aria-label"?: string;
-  "aria-labeledby"?: string;
+  "aria-labelledby"?: string;
 }
 
 export interface SortLane<T> {
@@ -103,5 +103,5 @@ export interface CoreInput<T> extends CoreProps<T> {
   moveTo?: boolean;
   renderLaneHead?: (lane: SortLane<T>) => ReactNode;
   laneClassName?: string | ((lane: SortLane<T>) => string | undefined);
-  label: { "aria-label"?: string; "aria-labeledby"?: string };
+  label: { "aria-label"?: string; "aria-labelledby"?: string };
 }

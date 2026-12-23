@@ -60,7 +60,7 @@ export function CitedBy({ total, works, source, readAt, order, headingLevel = 2 
   if (works.length === 0) return null;
   const H = `h${headingLevel}` as const;
   return (
-    <section className="cap-cited-by" aria-labeledby={id}>
+    <section className="cap-cited-by" aria-labelledby={id}>
       <H className="cap-cited-by-title" id={id}>
         {citedByHeading(total, works.length)}
       </H>

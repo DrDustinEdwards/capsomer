@@ -60,7 +60,7 @@ You write `examples.html`; the generator writes `states.html`. `node bin/capsome
 `examples.html` holds the specimens and nothing else: no `<html>`, `<head>`, `<body>`, `<main>` or `<h1>` (the template supplies them; one `h1` and one `main` per page). Inline specimens:
 
 ```html
-<section class="cap-specimen" aria-labeledby="s-default">
+<section class="cap-specimen" aria-labelledby="s-default">
   <h2 id="s-default">Default</h2>
   <div class="cap-specimen-row">...</div>
 </section>

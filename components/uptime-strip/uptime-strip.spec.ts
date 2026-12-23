@@ -8,7 +8,7 @@ import {
 
 // Enarratio tests its strip, sentence and table; these cover what the component adds: the
 // percent, the legend, the inline form, and that its parts reach their contrast.
-const section = (id: string) => `section[aria-labeledby='${id}']`;
+const section = (id: string) => `section[aria-labelledby='${id}']`;
 
 eachTheme((theme) => {
   test("accessibility: no axe violations", async ({ page }) => {

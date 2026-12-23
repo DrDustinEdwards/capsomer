@@ -22,7 +22,7 @@ replaces:
 <a href="#detail-job_7f3a92c1d4e0" data-cap-detail-open="job-panel">Push the capsomer branch and open a pull request</a>
 
 <dialog class="cap-dialog cap-detail" data-cap="detail-panel" data-placement="right" data-size="md"
-        id="job-panel" data-cap-detail-id="job_7f3a92c1d4e0" data-cap-history="detail" aria-labeledby="job-title">
+        id="job-panel" data-cap-detail-id="job_7f3a92c1d4e0" data-cap-history="detail" aria-labelledby="job-title">
   <div class="cap-dialog-header" data-divider>
     <div class="cap-detail-heading">
       <p class="cap-detail-kind">Job, capsomer</p>
@@ -34,7 +34,7 @@ replaces:
     </div>
   </div>
   <div class="cap-dialog-body cap-detail-body">
-    <section class="cap-detail-section" aria-labeledby="job-first">
+    <section class="cap-detail-section" aria-labelledby="job-first">
       <h3 class="cap-detail-section-title" id="job-first">Do this first</h3>
       <pre class="cap-detail-cmd" id="job-cmd">git push -u origin build/c-overlays</pre>
       <div class="cap-detail-controls">
@@ -42,14 +42,14 @@ replaces:
         <span class="cap-detail-copied" role="status" data-cap-part="status"></span>
       </div>
     </section>
-    <section class="cap-detail-section" aria-labeledby="job-change">
+    <section class="cap-detail-section" aria-labelledby="job-change">
       <h3 class="cap-detail-section-title" id="job-change">Change it</h3>
       <div class="cap-detail-controls">
         <button type="button" class="cap-btn" data-variant="primary">Resume</button>
         <button type="button" class="cap-btn" data-variant="danger">Mark failed…</button>
       </div>
     </section>
-    <section class="cap-detail-section" aria-labeledby="job-record">
+    <section class="cap-detail-section" aria-labelledby="job-record">
       <h3 class="cap-detail-section-title" id="job-record">Record</h3>
       <dl class="cap-detail-record"><dt>Status</dt><dd>Blocked</dd></dl>
     </section>

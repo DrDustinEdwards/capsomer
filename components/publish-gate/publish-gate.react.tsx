@@ -307,7 +307,7 @@ export function PublishGate({
       <h3 className="cap-gate-group-title" id={headId}>
         {heading}
       </h3>
-      <ul className="cap-gate-section-rows" role="list" aria-labeledby={headId}>
+      <ul className="cap-gate-section-rows" role="list" aria-labelledby={headId}>
         {list.map(checkRow)}
       </ul>
     </li>
@@ -319,7 +319,7 @@ export function PublishGate({
       className="cap-gate"
       id={gateId}
       data-state={reading.state}
-      aria-labeledby={headingId}
+      aria-labelledby={headingId}
     >
       <header className="cap-gate-head">
         <h2 className="cap-gate-title" id={headingId}>
@@ -342,14 +342,14 @@ export function PublishGate({
         className="cap-rows cap-gate-all"
         data-cap="row-list"
         role="list"
-        aria-labeledby={headingId}
+        aria-labelledby={headingId}
         data-cap-primary={primary ? "" : undefined}
       >
         <li className="cap-gate-section" data-section="sites">
           <h3 className="cap-gate-group-title" id={`${gateId}-g-sites`}>
             {sites.length === 1 ? "Destination" : "Destinations"}
           </h3>
-          <ul className="cap-gate-section-rows" role="list" aria-labeledby={`${gateId}-g-sites`}>
+          <ul className="cap-gate-section-rows" role="list" aria-labelledby={`${gateId}-g-sites`}>
             {reading.sites.map(({ site, state, failing }) => {
               const adv = checks.filter(
                 (c) => appliesTo(c, site.id) && !c.required && !c.ok,

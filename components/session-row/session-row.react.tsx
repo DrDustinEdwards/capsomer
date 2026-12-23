@@ -35,7 +35,7 @@ export interface Session {
 export interface SessionListProps {
   sessions: Session[];
   label?: string;
-  labeledBy?: string;
+  labelledBy?: string;
   onAnswer?: (session: string, answer: string) => void;
 }
 
@@ -139,7 +139,7 @@ function Row({ s, onAnswer }: { s: Session; onAnswer?: SessionListProps["onAnswe
         <span className="cap-session-age">{s.age}</span>
       </div>
       {s.ask && (
-        <div className="cap-session-ask" role="group" aria-labeledby={qid}>
+        <div className="cap-session-ask" role="group" aria-labelledby={qid}>
           <p className="cap-session-question" id={qid}>
             {s.ask.question}
           </p>
@@ -182,13 +182,13 @@ function Row({ s, onAnswer }: { s: Session; onAnswer?: SessionListProps["onAnswe
   );
 }
 
-export function SessionList({ sessions, label, labeledBy, onAnswer }: SessionListProps) {
+export function SessionList({ sessions, label, labelledBy, onAnswer }: SessionListProps) {
   return (
     <ul
       className="cap-session-list"
       data-cap="session-row"
-      aria-label={labeledBy ? undefined : label}
-      aria-labeledby={labeledBy}
+      aria-label={labelledBy ? undefined : label}
+      aria-labelledby={labelledBy}
     >
       {order(sessions).map((s) => (
         <Row key={s.id} s={s} onAnswer={onAnswer} />

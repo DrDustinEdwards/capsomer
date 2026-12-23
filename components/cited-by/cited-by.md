@@ -21,7 +21,7 @@ replaces:
 ```html
 <p class="cap-cited-by-count"><a href="https://example.org/works?cites=example">Cited by 12</a> <span class="cap-cited-by-source">Example Index, read 2026-11-01</span></p>
 
-<section class="cap-cited-by" aria-labeledby="cb">
+<section class="cap-cited-by" aria-labelledby="cb">
   <h2 class="cap-cited-by-title" id="cb">Cited by 25 of 40</h2>
   <p class="cap-cited-by-source">Example Index, read 2026-11-01. Newest first.</p>
   <ol class="cap-cited-by-list">

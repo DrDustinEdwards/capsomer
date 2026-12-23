@@ -169,7 +169,7 @@ export function stepRecordsOf(
 ): StepInfo[] {
   const clean = (text: string | null | undefined) => oneLine(text ?? "");
   return items.map((li) => {
-    const id = li.closest("section[aria-labeledby]")?.getAttribute("aria-labeledby");
+    const id = li.closest("section[aria-labelledby]")?.getAttribute("aria-labelledby");
     return {
       key: keyOf(li),
       number: Number(li.dataset.step),

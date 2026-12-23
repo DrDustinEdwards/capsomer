@@ -63,7 +63,7 @@ treeFor(el).move(reverseMove(last)); // Undo
 | Alt + Right arrow | Moves the row into the branch just above it, at the end |
 | Alt + Left arrow | Moves the row out of its branch, to just after it |
 
-- `role="tree"` named by `aria-label` or `aria-labeledby`; each row `role="treeitem"` with `aria-level`, `aria-posinset` and `aria-setsize`; a branch `aria-expanded` and `aria-owns` naming its `role="group"`; the list items `role="none"`. `aria-selected` on every row that can be chosen; `aria-multiselectable` with `data-selection="multi"`; `aria-disabled="true"` on one that cannot.
+- `role="tree"` named by `aria-label` or `aria-labelledby`; each row `role="treeitem"` with `aria-level`, `aria-posinset` and `aria-setsize`; a branch `aria-expanded` and `aria-owns` naming its `role="group"`; the list items `role="none"`. `aria-selected` on every row that can be chosen; `aria-multiselectable` with `data-selection="multi"`; `aria-disabled="true"` on one that cannot.
 - The chevron is decoration (`aria-hidden`); the state is `aria-expanded`. The note at the end is part of the row's name ("Low water, Revised, 2,140").
 - A move, a refused move ("Low water is already first here.") and a canceled drag are said in a `role="status"` region that exists before it changes.
 - Dragging is never the only way: every drag has a keyboard move. A host whose people move rows by touch adds a one-pointer command (a "Move to" menu) that calls the same move, as WCAG 2.5.7 asks.

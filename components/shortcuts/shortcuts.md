@@ -18,7 +18,7 @@ replaces:
 ## Usage
 
 ```html
-<dialog class="cap-dialog cap-keys" data-cap="shortcuts" data-placement="center" data-size="md" aria-labeledby="keys-title">
+<dialog class="cap-dialog cap-keys" data-cap="shortcuts" data-placement="center" data-size="md" aria-labelledby="keys-title">
   <div class="cap-dialog-header" data-divider>
     <h2 class="cap-dialog-title" id="keys-title">Keyboard shortcuts</h2>
   </div>

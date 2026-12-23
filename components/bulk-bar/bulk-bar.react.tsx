@@ -234,7 +234,7 @@ export function BulkBar({
           className="cap-bulk-results"
           data-cap-part="results"
           role="group"
-          aria-labeledby={resultsId}
+          aria-labelledby={resultsId}
         >
           <p className="cap-bulk-results-summary" id={resultsId}>
             {outcomeSummary(outcomes)}

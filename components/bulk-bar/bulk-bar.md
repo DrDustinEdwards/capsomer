@@ -61,7 +61,7 @@ replaces:
 ```
 
 ```html
-<div class="cap-bulk-results" data-cap-part="results" role="group" aria-labeledby="bulk-results">
+<div class="cap-bulk-results" data-cap-part="results" role="group" aria-labelledby="bulk-results">
   <p class="cap-bulk-results-summary" id="bulk-results">2 done, 1 not done.</p>
   <ul class="cap-bulk-results-list">
     <li data-ok="false"><span class="cap-status" data-tone="crit">[glyph]Not done</span> <span class="cap-bulk-result-label">What a mention queue is for</span> <span class="cap-bulk-result-message">Changed on the site since this page was loaded.</span>

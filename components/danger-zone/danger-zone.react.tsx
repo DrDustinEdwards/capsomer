@@ -13,7 +13,7 @@ export interface DangerZoneProps {
 export function DangerZone({ title = "Danger", note, children }: DangerZoneProps) {
   const id = useId();
   return (
-    <div className="cap-danger" role="group" aria-labeledby={id}>
+    <div className="cap-danger" role="group" aria-labelledby={id}>
       <p className="cap-danger-title" id={id}>
         {title}
       </p>

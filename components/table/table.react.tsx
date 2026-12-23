@@ -12,7 +12,7 @@ export interface TableProps {
   captionHidden?: boolean;
   captionBottom?: boolean;
   // Name the region from a heading outside it instead of the caption (a panel's h2).
-  labeledBy?: string;
+  labelledBy?: string;
   // Card reflow below 640 px, or `medium` (860) or `wide` (1100). Opt-in (table.md).
   reflow?: Reflow;
   // The header row stays while the region scrolls inside --cap-table-max-h.
@@ -33,7 +33,7 @@ export function Table(props: TableProps) {
     caption,
     captionHidden = false,
     captionBottom = false,
-    labeledBy,
+    labelledBy,
     reflow,
     sticky = false,
     density,
@@ -48,7 +48,7 @@ export function Table(props: TableProps) {
       data-cap="table"
       data-cap-ready=""
       role="region"
-      aria-labeledby={labeledBy ?? captionId}
+      aria-labelledby={labelledBy ?? captionId}
       tabIndex={0}
       data-reflow={reflowAttr(reflow)}
       data-sticky={sticky ? "" : undefined}

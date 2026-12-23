@@ -18,7 +18,7 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-flags" data-cap="flag-list" aria-labeledby="fl-h" data-owner data-owner-name="Alex Rivera"
+<section class="cap-flags" data-cap="flag-list" aria-labelledby="fl-h" data-owner data-owner-name="Alex Rivera"
          data-viewer="Alex Rivera" data-text-source="#draft">
   <header class="cap-flags-head">
     <h2 class="cap-flags-title" id="fl-h">Flags on this draft</h2>
@@ -35,10 +35,10 @@ replaces:
       <button type="button" class="cap-btn" data-variant="primary" data-cap-part="apply-all">Apply 2 suggestions</button>
     </div>
   </header>
-  <ul class="cap-rows cap-flags-list" data-cap="row-list" role="list" aria-labeledby="fl-h">
+  <ul class="cap-rows cap-flags-list" data-cap="row-list" role="list" aria-labelledby="fl-h">
     <li class="cap-flag-group" data-group="blocking">
       <div class="cap-flag-group-head"><h3 class="cap-flag-group-title" id="fl-g-b">Blocking</h3><span class="cap-flag-group-count">1 open, 1 resolved</span></div>
-      <ul class="cap-flag-group-rows" role="list" aria-labeledby="fl-g-b">
+      <ul class="cap-flag-group-rows" role="list" aria-labelledby="fl-g-b">
         <li class="cap-row cap-flag" id="f1" data-flag="f1" data-kind="blocking" data-state="open" data-anchor="found" data-anchor-id="p-claim" data-tone="crit">
           <span class="cap-row-status" id="f1-s">[critical glyph] Blocking</span>
           <div class="cap-row-title"><a href="#p-claim" aria-describedby="f1-s f1-d"><span class="cap-flag-message">This claim has no source</span> <span class="cap-flag-goto">Go to passage</span></a></div>

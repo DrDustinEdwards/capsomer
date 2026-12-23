@@ -84,7 +84,7 @@ export function UploadDialog(props: UploadDialogProps) {
         data-placement="center"
         data-size="lg"
         open
-        aria-labeledby={`${uid}-title`}
+        aria-labelledby={`${uid}-title`}
       >
         <div className="cap-dialog-header">
           <h2 className="cap-dialog-title" id={`${uid}-title`}>

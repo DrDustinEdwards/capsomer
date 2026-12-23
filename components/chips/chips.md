@@ -18,7 +18,7 @@ replaces:
 ## Usage
 
 ```html
-<div class="cap-chips" data-cap="chips" data-param="status" role="group" aria-labeledby="status-l">
+<div class="cap-chips" data-cap="chips" data-param="status" role="group" aria-labelledby="status-l">
   <span class="cap-chips-label" id="status-l">Status</span>
   <button type="button" class="cap-chip" aria-pressed="false" data-value="blocked">Blocked</button>
   <button type="button" class="cap-chip" aria-pressed="false" data-value="running">Running</button>

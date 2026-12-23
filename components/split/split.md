@@ -18,7 +18,7 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-split" aria-labeledby="y2026">   <!-- data-flip puts the picture on the left -->
+<section class="cap-split" aria-labelledby="y2026">   <!-- data-flip puts the picture on the left -->
   <h3 class="cap-split-head" id="y2026">2026</h3>
   <ul class="cap-split-text" data-list="names"><li>Alex Rivera</li><li>Sam Lee</li></ul>
   <figure class="cap-split-media"><img src="..." alt="..." width="800" height="600" /></figure>

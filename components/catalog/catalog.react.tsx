@@ -19,7 +19,7 @@ export interface CatalogProps<T> {
   // A field's cell, when its plain words (the values joined) are not enough.
   cells?: Partial<Record<string, (item: T) => ReactNode>>;
   // The page's heading id, which names the results region.
-  labeledBy: string;
+  labelledBy: string;
   // Beside the count: downloads, a view switch.
   actions?: ReactNode;
 }
@@ -46,7 +46,7 @@ export function Catalog<T>({
   result,
   title,
   cells,
-  labeledBy,
+  labelledBy,
   actions,
 }: CatalogProps<T>) {
   const ref = useRef<HTMLFormElement>(null);
@@ -75,7 +75,7 @@ export function Catalog<T>({
       data-catalog-href={result.href()}
       method="get"
       action={def.basePath}
-      aria-labeledby={labeledBy}
+      aria-labelledby={labelledBy}
     >
       <div className="cap-field-row">
         <div className="cap-field cap-field-wide">
@@ -273,7 +273,7 @@ export function Catalog<T>({
                 data-cap="table"
                 data-reflow=""
                 role="region"
-                aria-labeledby={labeledBy}
+                aria-labelledby={labelledBy}
                 tabIndex={0}
               >
                 <table className="cap-table">

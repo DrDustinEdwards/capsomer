@@ -36,7 +36,7 @@ const title = sanitizeRichText(form.get("title"), ["em"]);
   <div class="cap-toolbar cap-rich-text-bar" role="toolbar" aria-label="Formatting" aria-controls="…-box">
     <button type="button" class="cap-btn" data-size="sm" aria-pressed="false" aria-label="Italic" aria-keyshortcuts="Control+I Meta+I">…</button>
   </div>
-  <div class="cap-input cap-rich-text-box" id="…-box" data-lines="single" role="textbox" aria-labeledby="…-label" contenteditable tabindex="0"></div>
+  <div class="cap-input cap-rich-text-box" id="…-box" data-lines="single" role="textbox" aria-labelledby="…-label" contenteditable tabindex="0"></div>
   <input type="hidden" name="title" value="…" />
 </div>
 ```
@@ -54,7 +54,7 @@ const title = sanitizeRichText(form.get("title"), ["em"]);
 | Tab | From the toolbar to the box, then on |
 | Left, Right, Home, End in the toolbar | Move between its buttons (one tab stop) |
 
-- The box is `role="textbox"` named by the label (`aria-labeledby`), described by the help, the error and the word count, with `aria-multiline` for a multi-line field, `aria-invalid` and `aria-required`.
+- The box is `role="textbox"` named by the label (`aria-labelledby`), described by the help, the error and the word count, with `aria-multiline` for a multi-line field, `aria-invalid` and `aria-required`.
 - Each button is named in words ("Italic"), its glyph hidden, with `aria-keyshortcuts` and `aria-pressed`.
 - The word count is a polite live region.
 - Screen readers: no manual NVDA or VoiceOver run, by decision (2026-11-07); the automated browser checks and a front-end review stand in. Automated: see the site's Tests page.

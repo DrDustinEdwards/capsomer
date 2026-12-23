@@ -60,5 +60,5 @@ A diagram is one image to a keyboard and a screen reader: nothing in it takes fo
 - Every color is a token pair that meets WCAG 2.2 AA in both themes; the specs check the callout titles, the bookmark, the button and the code title.
 - Links, footnote references and back links included, are styled by Capsomer's link system, not here.
 - The footnotes heading is `.sr-only`, GFM's name for it, hidden as `.cap-sr-only` is.
-- A diagram in the page is `role="img"` with an `aria-label` (or `aria-labeledby` its title and `aria-describedby` its description) that names its boxes and arrows; its SVG text is not read on its own. Its tones are colors only; the labels carry the words.
+- A diagram in the page is `role="img"` with an `aria-label` (or `aria-labelledby` its title and `aria-describedby` its description) that names its boxes and arrows; its SVG text is not read on its own. Its tones are colors only; the labels carry the words.
 - A site's look tokens are its own to check: a muted body must still meet 4.5:1 on the ground (Capsomer's `--muted` does).

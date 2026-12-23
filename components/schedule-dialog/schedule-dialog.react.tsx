@@ -89,7 +89,7 @@ export function ScheduleDialog({
       placement="center"
       size="sm"
       returnTo={returnTo}
-      aria-labeledby={titleId}
+      aria-labelledby={titleId}
       busy={busy}
     >
       <DialogHeader divider>

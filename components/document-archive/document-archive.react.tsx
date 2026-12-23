@@ -21,7 +21,7 @@ export interface ArchiveLinkProps {
 
 export interface DocumentListProps {
   docs: readonly ArchiveDoc[];
-  labeledBy?: string;
+  labelledBy?: string;
   label?: string;
   empty?: ReactNode;
   renderLink?: (props: ArchiveLinkProps) => ReactNode;
@@ -29,14 +29,14 @@ export interface DocumentListProps {
 
 export function DocumentList({
   docs,
-  labeledBy,
+  labelledBy,
   label,
   empty = "Nothing here.",
   renderLink = plainLink,
 }: DocumentListProps) {
   if (docs.length === 0) return <p className="cap-archive-empty">{empty}</p>;
   return (
-    <RowList labeledBy={labeledBy} label={label}>
+    <RowList labelledBy={labelledBy} label={label}>
       {docs.map((d) => (
         <Row
           key={d.key}
@@ -91,7 +91,7 @@ export function DocumentArchive({
                   })
                 : null}
             </div>
-            <DocumentList docs={g.docs} labeledBy={id} empty={g.empty} renderLink={renderLink} />
+            <DocumentList docs={g.docs} labelledBy={id} empty={g.empty} renderLink={renderLink} />
           </section>
         );
       })}

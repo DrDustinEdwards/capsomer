@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="./specimen/sortable.css" />
 
-<section class="cap-specimen" aria-labeledby="s-rows">
+<section class="cap-specimen" aria-labelledby="s-rows">
   <h2 id="s-rows">Rows: the scenes of a chapter</h2>
   <p>Drag a row by its grip; or press Space on the grip, move it with the arrow keys and press Space to drop it (Escape puts it back); or use Move up and Move down. The page hears the new order and writes it below.</p>
   <div class="sortable-sample">
@@ -31,7 +31,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-cards">
+<section class="cap-specimen" aria-labelledby="s-cards">
   <h2 id="s-cards">Cards: a corkboard, rendered by the React wrapper</h2>
   <p>One card per scene with its summary. In cards every arrow key means previous or next in reading order.</p>
   <div class="sortable-sample" data-wide>
@@ -39,7 +39,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-lifted">
+<section class="cap-specimen" aria-labelledby="s-lifted">
   <h2 id="s-lifted">An item that is up, and one under the pointer</h2>
   <p>Set from the page: a raised item with an accent edge, its grip pressed.</p>
   <div class="sortable-sample">
@@ -60,7 +60,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-group">
+<section class="cap-specimen" aria-labelledby="s-group">
   <h2 id="s-group">Lists that share a group: items move between them</h2>
   <p>Two lists with the same <code>data-group</code>. Drag a grip into the other list, press Space on a grip and an arrow past the end of its list, or choose the list in the item's select. Remove asks the page first (<code>cap:sortable-remove</code>); with <code>data-alt-keys</code>, Alt and an arrow anywhere in an item moves it too.</p>
   <div class="sortable-sample">
@@ -92,7 +92,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-repeat">
+<section class="cap-specimen" aria-labelledby="s-repeat">
   <h2 id="s-repeat">Repeatable rows in React: add, remove, put in order</h2>
   <p>Rows with fields of their own, kept by the page as a plain array; <code>useRows</code> gives each row an id that follows it, so what is typed in a row moves with it. Add puts focus in the new row's first field; Remove puts it on the next row; at three rows Add is off; at none the list says so.</p>
   <div class="sortable-sample">
@@ -100,7 +100,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-own">
+<section class="cap-specimen" aria-labelledby="s-own">
   <h2 id="s-own">A site's own rows: no grip, Up and Down in words, no box, a red Remove, an excluded row, the site's own checkbox</h2>
   <p>Props (<code>grip={false}</code>, <code>steps="labeled"</code>, <code>itemClassName</code>, <code>renderControls</code>) and tokens (<code>--sortable-item-border</code>, <code>--sortable-item-bg</code>, <code>--sortable-item-pad</code>, <code>--sortable-remove-ink</code>) only.</p>
   <div class="sortable-sample">
@@ -108,7 +108,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-steps">
+<section class="cap-specimen" aria-labelledby="s-steps">
   <h2 id="s-steps">Steps as cards: a head line, Alt and an arrow, the list's own words</h2>
   <p>The stack layout puts the grip, the head and the buttons over the content. Alt and Up or Down anywhere in a step moves it, and the list says "Moved to step 2 of 3." in its host's words.</p>
   <div class="sortable-sample">
@@ -116,7 +116,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-board">
+<section class="cap-specimen" aria-labelledby="s-board">
   <h2 id="s-board">Sections in React: items between lists, and locked</h2>
   <p>A board of three lists. Locking it (a published book) leaves the order with no grip and no buttons.</p>
   <div class="sortable-sample" data-wide>
@@ -124,7 +124,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-form">
+<section class="cap-specimen" aria-labelledby="s-form">
   <h2 id="s-form">As delivered with no script: a form the server reorders</h2>
   <p>Move up and Move down are submit buttons (<code>up=&lt;id&gt;</code>, <code>down=&lt;id&gt;</code>), and every item posts its id as <code>order</code>, so Save order sends the whole list. The ends' buttons are disabled.</p>
   <form class="sortable-sample sortable-sample-form" method="post" action="#reorder" id="reorder-form">
@@ -144,7 +144,7 @@
   </form>
 </section>
 
-<section class="cap-specimen" aria-labeledby="s-react">
+<section class="cap-specimen" aria-labelledby="s-react">
   <h2 id="s-react">Rows in React, inside a form</h2>
   <p>The React wrapper with <code>name="order"</code>: hidden fields and submit buttons, as a server renders it; with script the moves happen in place and the page saves the order.</p>
   <div class="sortable-sample">

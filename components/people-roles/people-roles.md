@@ -18,12 +18,12 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-people" data-cap="people-roles" aria-labeledby="pr-h">
+<section class="cap-people" data-cap="people-roles" aria-labelledby="pr-h">
   <div class="cap-people-head"><h2 id="pr-h">Lab members</h2><p class="cap-people-count">5 people have access</p></div>
   <p class="cap-people-lead">You manage Lab workers and Safety officers.</p>
   <p class="cap-people-result" role="status" data-tone="ok"><span class="cap-status" data-tone="ok">[ok glyph]<span class="cap-sr-only">Done:</span></span><span>Added Sam Ortiz.</span></p>
 
-  <form class="cap-people-card cap-people-review" data-variant="review" method="post" action="/lab/members" aria-labeledby="pr-rv">
+  <form class="cap-people-card cap-people-review" data-variant="review" method="post" action="/lab/members" aria-labelledby="pr-rv">
     <input type="hidden" name="intent" value="review">
     <h3 id="pr-rv">Still on your team?</h3>
     <div class="cap-people-review-list">
@@ -36,7 +36,7 @@ replaces:
     <div class="cap-people-review-foot"><button type="submit" class="cap-btn" data-variant="primary">Save review</button><p class="cap-people-tally" data-cap-part="tally" aria-live="polite">0 to keep, 0 to remove, 1 not answered.</p></div>
   </form>
 
-  <div class="cap-table-wrap" role="region" aria-labeledby="pr-h" tabindex="0">
+  <div class="cap-table-wrap" role="region" aria-labelledby="pr-h" tabindex="0">
     <table class="cap-table cap-people-table">
       <thead><tr><th scope="col">Person</th><th scope="col">Title</th><th scope="col">Access</th><th scope="col"><span class="cap-sr-only">Actions</span></th></tr></thead>
       <tbody>
@@ -60,9 +60,9 @@ replaces:
     </table>
   </div>
 
-  <section class="cap-people-history" aria-labeledby="pr-hi">...<ol class="cap-people-history-list"><li class="cap-people-history-item"><time class="cap-people-history-when">...</time><div><p class="cap-people-history-what">Renewed, until May 14, 2027</p><span class="cap-people-history-by">By Maya Chen</span></div></li></ol></section>
+  <section class="cap-people-history" aria-labelledby="pr-hi">...<ol class="cap-people-history-list"><li class="cap-people-history-item"><time class="cap-people-history-when">...</time><div><p class="cap-people-history-what">Renewed, until May 14, 2027</p><span class="cap-people-history-by">By Maya Chen</span></div></li></ol></section>
 
-  <form class="cap-people-card cap-people-add" data-cap="field" method="post" aria-labeledby="pr-add">...email, name, title (each option's data-end), end date (max is the title's default)...</form>
+  <form class="cap-people-card cap-people-add" data-cap="field" method="post" aria-labelledby="pr-add">...email, name, title (each option's data-end), end date (max is the title's default)...</form>
 </section>
 ```
 

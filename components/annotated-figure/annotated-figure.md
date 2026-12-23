@@ -19,7 +19,7 @@ replaces:
 
 ```html
 <figure class="cap-annotated-figure" id="parts" data-cap="annotated-figure" data-draw>
-  <svg class="cap-annotated-figure-drawing" data-layout="wide" viewBox="-240 -96 480 192" role="group" aria-labeledby="parts-wide-title parts-wide-desc">
+  <svg class="cap-annotated-figure-drawing" data-layout="wide" viewBox="-240 -96 480 192" role="group" aria-labelledby="parts-wide-title parts-wide-desc">
     <title id="parts-wide-title">Figure 1. The parts of a page.</title>
     <desc id="parts-wide-desc">A page with four numbered parts: 1, header; 2, sidebar; 3, content; 4, search.</desc>
     <!-- the site's art -->

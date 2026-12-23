@@ -19,7 +19,7 @@ replaces:
 ## Usage
 
 ```html
-<form class="cap-catalog" data-cap="catalog" data-catalog="articles" method="get" action="/library/articles" aria-labeledby="h">
+<form class="cap-catalog" data-cap="catalog" data-catalog="articles" method="get" action="/library/articles" aria-labelledby="h">
   <div class="cap-field-row">
     <div class="cap-field cap-field-wide">
       <label class="cap-field-label" for="articles-q">Search articles</label>
@@ -57,7 +57,7 @@ import { defineCatalog, parseCatalogParams, queryCatalog } from "capsomer/behavi
 
 const def = defineCatalog({ id: "articles", noun: ["article", "articles"], basePath: "/library/articles", itemKey: (p) => p.id, fields: [/* ... */] });
 // in the loader: queryCatalog(def, items, parseCatalogParams(def, new URL(request.url).searchParams))
-<Catalog definition={def} result={result} labeledBy="page-title" title={(p) => <a className="cap-table-open" href={p.path}>{p.title}</a>} />
+<Catalog definition={def} result={result} labelledBy="page-title" title={(p) => <a className="cap-table-open" href={p.path}>{p.title}</a>} />
 ```
 
 ## Accessibility

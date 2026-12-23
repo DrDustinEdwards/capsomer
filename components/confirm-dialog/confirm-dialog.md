@@ -20,7 +20,7 @@ replaces:
 
 ```html
 <dialog class="cap-dialog" data-cap="confirm-dialog" data-placement="center" data-size="md" role="alertdialog"
-        id="revoke" aria-labeledby="revoke-title" aria-describedby="revoke-desc revoke-list">
+        id="revoke" aria-labelledby="revoke-title" aria-describedby="revoke-desc revoke-list">
   <div class="cap-dialog-header">
     <div class="cap-dialog-media" data-tone="crit" aria-hidden="true"><svg>…</svg></div>
     <h2 class="cap-dialog-title" id="revoke-title">Revoke deploy-agent?</h2>
@@ -64,7 +64,7 @@ const done = await confirm({
 
 ```html
 <form class="cap-confirm-page" data-cap="confirm-page" action="/admin/sites/example" method="post"
-      aria-labeledby="del-title" aria-describedby="del-desc del-list">
+      aria-labelledby="del-title" aria-describedby="del-desc del-list">
   <input type="hidden" name="intent" value="delete" /><input type="hidden" name="site" value="example" />
   <div class="cap-dialog-header">
     <div class="cap-dialog-media" data-tone="crit" aria-hidden="true"><svg>…</svg></div>
@@ -108,7 +108,7 @@ const done = await confirm({
 | Enter in the typed-word field | Performs once the word matches |
 | Esc | Closes, unless the action is running |
 
-- A native `dialog` opened with `showModal()` with `role="alertdialog"`: the page behind is inert, and the dialog is named by its title (`aria-labeledby`) and described by its lead and its list of changes (`aria-describedby`).
+- A native `dialog` opened with `showModal()` with `role="alertdialog"`: the page behind is inert, and the dialog is named by its title (`aria-labelledby`) and described by its lead and its list of changes (`aria-describedby`).
 - The confirm page is a `form` named by its title and described by its lead and its list of changes, so it is a named `form` landmark. It carries no `role`: `group` is not an allowed role for `form` (ARIA in HTML; axe `aria-allowed-role`).
 - The error is `role="alert"`, present and empty until it is needed, so it is announced when filled.
 - The guard's reason is the perform button's description, so a screen reader hears why it is off.

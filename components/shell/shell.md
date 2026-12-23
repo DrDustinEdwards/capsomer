@@ -29,7 +29,7 @@ replaces:
       <a class="cap-btn cap-shell-settings" data-icon-only data-hide="phone" href="/settings" aria-label="Settings">[icon]</a> [Sign out]</div>
   </header>
   <nav class="cap-shell-rail" id="cap-rail" aria-label="Sections">
-    <div class="cap-shell-group" role="group" aria-labeledby="g-watch"> <!-- optional -->
+    <div class="cap-shell-group" role="group" aria-labelledby="g-watch"> <!-- optional -->
       <div class="cap-shell-group-label" id="g-watch">Watch</div>
       <a href="/" aria-current="page">[icon]<span class="cap-shell-label">Overview</span> <span class="cap-shell-count"></span></a>
       <a href="/queue" aria-label="Queue, 3 blocked">[icon]<span class="cap-shell-label">Queue</span> <span class="cap-shell-count" data-tone="warn">3</span></a>
@@ -46,10 +46,10 @@ replaces:
     <a href="/" aria-current="page">[icon]Overview</a> [... up to four links]
     <button type="button" data-cap-part="more" aria-haspopup="dialog" aria-expanded="false" aria-controls="cap-more">[icon]More</button>
   </nav>
-  <dialog class="cap-dialog cap-shell-more" data-cap="dialog" data-placement="bottom" id="cap-more" aria-labeledby="cap-more-title">
+  <dialog class="cap-dialog cap-shell-more" data-cap="dialog" data-placement="bottom" id="cap-more" aria-labelledby="cap-more-title">
     <div class="cap-dialog-header"><h2 class="cap-dialog-title" id="cap-more-title">More views</h2></div>
     <div class="cap-dialog-body">
-      <nav aria-labeledby="cap-more-title"><ul class="cap-shell-more-list">
+      <nav aria-labelledby="cap-more-title"><ul class="cap-shell-more-list">
         <li><a href="/namespaces">[icon]<span class="cap-shell-more-name">Namespaces</span> <span class="cap-shell-count">1 paused</span></a></li>
       </ul></nav>
     </div>

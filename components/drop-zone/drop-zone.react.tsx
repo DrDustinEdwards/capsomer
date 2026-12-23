@@ -91,7 +91,7 @@ export function DropZone({
           accept={accept}
           disabled={disabled}
           data-cap-part="input"
-          aria-labeledby={`${base}-title`}
+          aria-labelledby={`${base}-title`}
           aria-describedby={`${base}-hint`}
         />
         <span className="cap-drop-icon" aria-hidden="true">

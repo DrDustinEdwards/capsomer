@@ -63,12 +63,12 @@ eachTheme((theme) => {
 
   test("accessibility: the group rows' roles and names", { tag: "@markup" }, async ({ page }) => {
     await visitStates(page, "disclosure", theme);
-    await expect(page.locator("section[aria-labeledby='s-collapsed']")).toMatchAriaSnapshot(`
+    await expect(page.locator("section[aria-labelledby='s-collapsed']")).toMatchAriaSnapshot(`
       - region "Group row, collapsed, with its count":
         - heading "Group row, collapsed, with its count" [level=2]
         - button /^Notices\\s*,\\s*4$/
     `);
-    await expect(page.locator("section[aria-labeledby='s-expanded']")).toMatchAriaSnapshot(`
+    await expect(page.locator("section[aria-labelledby='s-expanded']")).toMatchAriaSnapshot(`
       - region "Group row, expanded, two levels":
         - heading "Group row, expanded, two levels" [level=2]
         - button /^Dependency updates\\s*,\\s*5$/ [expanded]

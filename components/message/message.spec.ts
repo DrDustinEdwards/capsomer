@@ -33,7 +33,7 @@ eachTheme((theme) => {
     page,
   }) => {
     await visitStates(page, "message", theme);
-    const section = page.locator("section[aria-labeledby='s-action']");
+    const section = page.locator("section[aria-labelledby='s-action']");
     const save = section.getByRole("button", { name: "Save session", exact: true });
     await expect(section.locator(".cap-form-status.cap-alert")).toHaveCount(0);
     await save.focus();
@@ -47,7 +47,7 @@ eachTheme((theme) => {
     await expect(alert).toContainText("Choose a room for the session.");
     await expect(alert).toBeFocused();
     await expectContrast(page, [
-      { sel: "section[aria-labeledby='s-action'] .cap-alert", what: "the action's error" },
+      { sel: "section[aria-labelledby='s-action'] .cap-alert", what: "the action's error" },
     ]);
     // An answer with no sentence has nothing to show or say, and takes no focus.
     await section.getByRole("button", { name: "Move session up" }).click();

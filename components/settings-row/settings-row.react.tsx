@@ -82,7 +82,7 @@ export function SwitchRow({
             defaultChecked={defaultChecked}
             busy={busy}
             disabled={off}
-            aria-labeledby={labelId}
+            aria-labelledby={labelId}
             aria-describedby={reasonId}
             onCheckedChange={(on) => {
               onCheckedChange?.(on);

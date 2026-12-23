@@ -18,7 +18,7 @@ export type { ListboxMode, Selection } from "./listbox.ts";
 // `style` prop, so it renders on the server under style-src 'self'.
 
 export interface ListboxProps extends Omit<HTMLAttributes<HTMLDivElement>, "role"> {
-  // Name it: aria-label or aria-labeledby.
+  // Name it: aria-label or aria-labelledby.
   selection?: Selection;
   mode?: ListboxMode;
   // Draws its own border and surface, for a list on its own page.
@@ -164,7 +164,7 @@ export function OptionGroup({ label, className, children, ...rest }: OptionGroup
     <div
       {...rest}
       role="group"
-      aria-labeledby={labelId}
+      aria-labelledby={labelId}
       className={className ? `cap-listbox-group ${className}` : "cap-listbox-group"}
     >
       <div className="cap-listbox-label" id={labelId} role="presentation">

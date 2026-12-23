@@ -33,7 +33,7 @@ async function serveCatalog(page: Page): Promise<void> {
       createElement(Catalog<Article>, {
         definition: ssrCatalog,
         result,
-        labeledBy: "h",
+        labelledBy: "h",
         title: (p: Article) =>
           createElement("a", { className: "cap-table-open", href: `#${p.id}` }, p.title),
       }),

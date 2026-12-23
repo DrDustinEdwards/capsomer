@@ -146,5 +146,5 @@ export function graphSvg(o: GraphOptions): string {
       ];
   const w = Math.ceil(x1 - x0);
   const h = Math.ceil(y1 - y0);
-  return `<figure class="cap-graph"><figcaption id="${id}-caption">${esc(o.title)}</figcaption><div class="cap-graph-scroller" role="region" aria-labeledby="${id}-caption" tabindex="0"><svg class="cap-graph-svg" viewBox="${Math.floor(x0)} ${Math.floor(y0)} ${w} ${h}" width="${w}" height="${h}" aria-hidden="true" focusable="false"><defs><marker id="${id}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cap-graph-head"/></marker></defs>${edges.join("")}${nodes.join("")}</svg></div></figure>`;
+  return `<figure class="cap-graph"><figcaption id="${id}-caption">${esc(o.title)}</figcaption><div class="cap-graph-scroller" role="region" aria-labelledby="${id}-caption" tabindex="0"><svg class="cap-graph-svg" viewBox="${Math.floor(x0)} ${Math.floor(y0)} ${w} ${h}" width="${w}" height="${h}" aria-hidden="true" focusable="false"><defs><marker id="${id}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cap-graph-head"/></marker></defs>${edges.join("")}${nodes.join("")}</svg></div></figure>`;
 }

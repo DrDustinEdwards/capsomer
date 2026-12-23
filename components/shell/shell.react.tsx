@@ -226,7 +226,7 @@ export function Shell(props: ShellProps) {
               key={`g${i}`}
               className="cap-shell-group"
               role="group"
-              aria-labeledby={`${groupId}-${i}`}
+              aria-labelledby={`${groupId}-${i}`}
             >
               <div className="cap-shell-group-label" id={`${groupId}-${i}`}>
                 {g.label}
@@ -283,13 +283,13 @@ export function Shell(props: ShellProps) {
           placement="bottom"
           id="cap-more"
           className="cap-shell-more"
-          aria-labeledby="cap-more-title"
+          aria-labelledby="cap-more-title"
         >
           <DialogHeader>
             <DialogTitle id="cap-more-title">More views</DialogTitle>
           </DialogHeader>
           <DialogBody>
-            <nav aria-labeledby="cap-more-title">
+            <nav aria-labelledby="cap-more-title">
               <ul className="cap-shell-more-list">
                 {/* oxlint-disable-next-line react/refs -- closeMore reads moreButton only when a link is clicked, never while rendering */}
                 {more.map((e) => (

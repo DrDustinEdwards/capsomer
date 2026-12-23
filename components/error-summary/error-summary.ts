@@ -79,7 +79,7 @@ export function summaryFor(form: HTMLFormElement): HTMLElement {
   title.className = "cap-error-summary-title";
   title.id = `cap-error-summary-${++serial}`;
   title.textContent = "There is a problem";
-  summary.setAttribute("aria-labeledby", title.id);
+  summary.setAttribute("aria-labelledby", title.id);
   list.className = "cap-error-summary-list";
   summary.append(title, list);
   summary.hidden = true;

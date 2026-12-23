@@ -37,7 +37,7 @@ export function AnnotatedDrawing(props: AnnotatedDrawingProps) {
       data-layout={layout}
       viewBox={viewBox(view)}
       role="group"
-      aria-labeledby={`${t} ${d}`}
+      aria-labelledby={`${t} ${d}`}
     >
       <title id={t}>{title}</title>
       <desc id={d}>{description}</desc>
