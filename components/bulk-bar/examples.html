@@ -9,7 +9,7 @@
 </section><!-- /def -->
 <link rel="stylesheet" href="./specimen/bulk.css" />
 
-<section class="cap-specimen" aria-labelledby="s-selected">
+<section class="cap-specimen" aria-labeledby="s-selected">
   <h2 id="s-selected">Three selected, in the HTML</h2>
   <div class="cap-bulk" data-cap="bulk-bar" role="region" aria-label="Bulk actions" id="bulk-static">
     <p class="cap-bulk-count" role="status">3 selected <span class="cap-bulk-detail">2.4 MB</span></p>
@@ -25,7 +25,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labelledby="s-none">
+<section class="cap-specimen" aria-labeledby="s-none">
   <h2 id="s-none">Nothing selected: the bar is hidden</h2>
   <p>The bar below is in the HTML with the <code>hidden</code> attribute, so it takes no room and is not read. It appears when the first item is chosen.</p>
   <div class="bulk-head"><label class="cap-check"><input type="checkbox" data-cap-select-all data-cap-list="none-list" /> Select all drafts</label></div>
@@ -37,7 +37,7 @@
   <div class="cap-bulk" data-cap="bulk-bar" data-cap-list="none-list" role="region" aria-label="Bulk actions" id="bulk-none" hidden>
 <!-- use:bulk-bar-1 -->
 
-<section class="cap-specimen" aria-labelledby="s-live">
+<section class="cap-specimen" aria-labeledby="s-live">
   <h2 id="s-live">Choose, then act: archive runs at once with Undo, bin previews first</h2>
   <div class="bulk-head"><label class="cap-check"><input type="checkbox" data-cap-select-all data-cap-list="live-list" /> Select all drafts</label></div>
   <ul class="bulk-list" id="live-list">
@@ -50,7 +50,7 @@
   <div class="cap-bulk" data-cap="bulk-bar" data-cap-list="live-list" role="region" aria-label="Bulk actions" id="bulk-live" hidden>
 <!-- use:bulk-bar-1 -->
 
-<section class="cap-specimen" aria-labelledby="s-form">
+<section class="cap-specimen" aria-labeledby="s-form">
   <h2 id="s-form">A form: the actions are submit buttons and the server confirms</h2>
   <p>This bar is in the page and works with no script: the boxes are the form's own, each action is a submit button named <code>intent</code>, and the server decides (a destructive intent gets the server's own page listing every item). With script the bar counts, hides while nothing is ticked, and refuses a press with nothing ticked.</p>
   <form class="bulk-form" id="form-drafts" method="post" action="/admin/posts/bulk">
@@ -70,7 +70,7 @@
   </form>
 </section>
 
-<section class="cap-specimen" aria-labelledby="s-outcomes">
+<section class="cap-specimen" aria-labeledby="s-outcomes">
   <h2 id="s-outcomes">After an action: one outcome per item, refusals first</h2>
   <p>The page the server sent back after the form posted: nothing is ticked, and the bar stays in view to list what happened to each item. Dismiss results needs script, so it is hidden in the delivered HTML and shown on load.</p>
   <form class="bulk-form" id="outcome-drafts" method="post" action="/admin/posts/bulk">
@@ -84,7 +84,7 @@
         <button type="submit" class="cap-btn" name="intent" value="archive">Archive</button>
       </div>
       <button type="button" class="cap-btn cap-bulk-clear" data-variant="quiet">Clear selection</button>
-      <div class="cap-bulk-results" data-cap-part="results" role="group" aria-labelledby="bulk-outcomes-summary">
+      <div class="cap-bulk-results" data-cap-part="results" role="group" aria-labeledby="bulk-outcomes-summary">
         <p class="cap-bulk-results-summary" id="bulk-outcomes-summary">2 done, 1 not done.</p>
         <ul class="cap-bulk-results-list">
           <li data-ok="false"><span class="cap-status" data-tone="crit"><svg class="cap-status-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M5 1h6l4 4v6l-4 4H5l-4-4V5zM7.2 4h1.6v5H7.2zM7.2 10.4h1.6V12H7.2z"/></svg>Not done</span> <span class="cap-bulk-result-label">What a mention queue is for</span> <span class="cap-bulk-result-message">Changed on the site since this page was loaded. Open it to see the change.</span></li>
@@ -97,7 +97,7 @@
   </form>
 </section>
 
-<section class="cap-specimen" aria-labelledby="s-twelve">
+<section class="cap-specimen" aria-labeledby="s-twelve">
   <h2 id="s-twelve">Twelve selected: the preview lists every one</h2>
   <div class="bulk-head"><label class="cap-check"><input type="checkbox" data-cap-select-all data-cap-list="twelve-list" /> Select all drafts</label></div>
   <ul class="bulk-list" id="twelve-list">
@@ -125,7 +125,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labelledby="s-fail">
+<section class="cap-specimen" aria-labeledby="s-fail">
   <h2 id="s-fail">An action that fails</h2>
   <div class="bulk-head"><label class="cap-check"><input type="checkbox" data-cap-select-all data-cap-list="fail-list" /> Select all drafts</label></div>
   <ul class="bulk-list" id="fail-list">
@@ -144,7 +144,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labelledby="s-sticky">
+<section class="cap-specimen" aria-labeledby="s-sticky">
   <h2 id="s-sticky">Sticks to the bottom of its scroll area, or the top</h2>
   <div class="bulk-scroll" id="bulk-scroll" tabindex="0" role="group" aria-label="Drafts, scrolling">
   <div class="bulk-head"><label class="cap-check"><input type="checkbox" data-cap-select-all data-cap-list="sticky-list" /> Select all drafts</label></div>
@@ -195,7 +195,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labelledby="s-results">
+<section class="cap-specimen" aria-labeledby="s-results">
   <h2 id="s-results">Results, where Undo lives</h2>
   <div class="cap-message" data-cap="message" role="status" aria-label="Results and failures" aria-atomic="false"></div>
 </section>

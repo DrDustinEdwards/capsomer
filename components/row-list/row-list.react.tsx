@@ -5,7 +5,7 @@ import { attachRowList } from "./row-list.ts";
 import { plainLink } from "../hooks/hooks.react.tsx";
 
 export interface RowListProps {
-  labelledBy?: string;
+  labeledBy?: string;
   label?: string;
   // The page's main list: j and k work on it even before focus is inside it. One per page.
   primary?: boolean;
@@ -13,7 +13,7 @@ export interface RowListProps {
   children: ReactNode;
 }
 
-export function RowList({ labelledBy, label, primary = false, gap, children }: RowListProps) {
+export function RowList({ labeledBy, label, primary = false, gap, children }: RowListProps) {
   const ref = useRef<HTMLUListElement>(null);
   useEffect(() => (ref.current ? attachRowList(ref.current) : undefined), []);
   return (
@@ -23,8 +23,8 @@ export function RowList({ labelledBy, label, primary = false, gap, children }: R
       className="cap-rows"
       data-cap="row-list"
       role="list"
-      aria-labelledby={labelledBy}
-      aria-label={labelledBy ? undefined : label}
+      aria-labeledby={labeledBy}
+      aria-label={labeledBy ? undefined : label}
       data-cap-primary={primary ? "" : undefined}
       data-gap={gap === undefined ? undefined : gap === "default" ? "" : gap}
     >

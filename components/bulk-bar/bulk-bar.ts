@@ -182,7 +182,7 @@ export function showOutcomes(bar: HTMLElement, outcomes: readonly BulkOutcome[])
     summary.className = "cap-bulk-results-summary";
     summary.id = `${bar.id || "cap-bulk"}-results-${++resultsSeq}`;
     summary.textContent = outcomeSummary(outcomes);
-    box.setAttribute("aria-labelledby", summary.id);
+    box.setAttribute("aria-labeledby", summary.id);
     const list = document.createElement("ul");
     list.className = "cap-bulk-results-list";
     for (const o of orderOutcomes(outcomes)) {

@@ -18,7 +18,7 @@ export function PermissionList({ id, heading, items, allowed }: PermissionListPr
       <p className="cap-permissions-heading" id={id}>
         {heading}
       </p>
-      <ul className="cap-permissions-list" aria-labelledby={id}>
+      <ul className="cap-permissions-list" aria-labeledby={id}>
         {items.map((item, i) => (
           <li key={i}>
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">

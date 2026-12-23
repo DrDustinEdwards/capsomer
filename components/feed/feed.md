@@ -23,7 +23,7 @@ replaces:
 <div class="cap-feed" data-cap="feed">
   <div class="cap-feed-day">
     <h4 class="cap-feed-day-title" id="feed-today">Today</h4>
-    <ol class="cap-feed-list" aria-labelledby="feed-today">
+    <ol class="cap-feed-list" aria-labeledby="feed-today">
       <li class="cap-feed-row" data-tone="crit" data-kind="marker">
         <svg class="cap-feed-glyph" aria-hidden="true">[critical glyph]</svg>
         <div class="cap-feed-what">

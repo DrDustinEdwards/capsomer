@@ -21,7 +21,7 @@ replaces:
 ```html
 <span data-cap="popover">
   <button type="button" class="cap-btn" popovertarget="pop-dims" aria-haspopup="dialog" aria-expanded="false">Dimensions</button>
-  <div class="cap-popover" id="pop-dims" popover="auto" role="dialog" aria-labelledby="pop-dims-title" data-side="bottom" data-align="start">
+  <div class="cap-popover" id="pop-dims" popover="auto" role="dialog" aria-labeledby="pop-dims-title" data-side="bottom" data-align="start">
     <div class="cap-popover-header">
       <h2 class="cap-popover-title" id="pop-dims-title">Dimensions</h2>
       <p class="cap-popover-description">Set the size of the status badge.</p>
@@ -60,7 +60,7 @@ replaces:
 | Tab onto a tooltip's trigger | Shows the tooltip at once |
 | Esc with a tooltip shown | Hides only the tooltip; it stays hidden until focus or the pointer moves on |
 
-- A click popover is `role="dialog"` with a name (`aria-labelledby` its title, or `aria-label`); the trigger has `aria-haspopup="dialog"` and `aria-expanded`.
+- A click popover is `role="dialog"` with a name (`aria-labeledby` its title, or `aria-label`); the trigger has `aria-haspopup="dialog"` and `aria-expanded`.
 - A tooltip is `role="tooltip"`, linked with `aria-describedby`. The trigger keeps its own name.
 - WCAG 1.4.13: a tooltip is dismissible (Esc), hoverable (the pointer can move onto it) and persistent (it stays until dismissed, or hover and focus leave).
 - Touch: a tooltip never opens on touch hover and its content is never needed. Long press is not required.

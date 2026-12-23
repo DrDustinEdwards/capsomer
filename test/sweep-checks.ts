@@ -36,7 +36,7 @@ export function install(): void {
     );
   const clipsX = (el: Element) => getComputedStyle(el).overflowX !== "visible";
   const named = (el: Element | null) =>
-    !!el && (el.hasAttribute("aria-label") || el.hasAttribute("aria-labelledby"));
+    !!el && (el.hasAttribute("aria-label") || el.hasAttribute("aria-labeledby"));
 
   // Sideways scroll of the page, and what causes it: an element past the window's edge with no
   // clipping or scrolling ancestor. A region that scrolls sideways must be named.

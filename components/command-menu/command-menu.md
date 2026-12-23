@@ -27,7 +27,7 @@ replaces:
       role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-activedescendant="cmd-o-overview">
   </div>
   <div class="cap-listbox cap-cmd-list" id="cmd-list" role="listbox" aria-label="Commands" data-controlled>
-    <div class="cap-listbox-group" role="group" aria-labelledby="cmd-g0">
+    <div class="cap-listbox-group" role="group" aria-labeledby="cmd-g0">
       <div class="cap-listbox-label" id="cmd-g0" role="presentation">Go to</div>
       <div class="cap-option" id="cmd-o-overview" role="option" data-active data-cap-command="overview" data-href="/" data-keywords="home,dashboard">
         <span class="cap-option-label">Overview</span>
@@ -42,14 +42,14 @@ replaces:
 ```
 
 ```html
-<div class="cap-listbox-group" role="group" aria-labelledby="cmd-list-data-recent" data-recent>
+<div class="cap-listbox-group" role="group" aria-labeledby="cmd-list-data-recent" data-recent>
   <div class="cap-listbox-label" id="cmd-list-data-recent" role="presentation">Recent</div>
   <div class="cap-option" id="cmd-o-go-media-recent" role="option" data-cap-command="go-media" data-group="Recent">…</div>
 </div>
 <div class="cap-option" id="cmd-o-note-field" role="option" data-cap-command="note-field" data-label="Field notes">
   <span class="cap-option-label">Field notes<span class="cap-cmd-snippet">Notes from the <mark>spring</mark> survey of the north field.</span></span>
 </div>
-<div class="cap-listbox-group" role="group" aria-labelledby="cmd-list-data-ask-group" data-ask-group>
+<div class="cap-listbox-group" role="group" aria-labeledby="cmd-list-data-ask-group" data-ask-group>
   <div class="cap-listbox-label" id="cmd-list-data-ask-group" role="presentation">Ask</div>
   <div class="cap-option" id="cmd-list-ask" role="option" data-cap-ask data-group="Ask"><span class="cap-option-label">Ask about “when is the survey”</span></div>
 </div>

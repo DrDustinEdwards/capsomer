@@ -19,7 +19,7 @@ replaces:
 
 ```html
 <article data-cap="checklist-run" data-run-noun="procedure" data-run-path="/sample/field-day" data-run-version="1.0" data-run-title="Field day">
-  <section aria-labelledby="h-before">
+  <section aria-labeledby="h-before">
     <h3 id="h-before">Before you go</h3>
     <ol>
       <li data-step="1" id="before-1" data-timers='[{"label":"","text":"2 minutes","min":2,"max":null,"unit":"minutes"}]'>

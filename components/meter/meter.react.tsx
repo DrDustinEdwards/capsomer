@@ -113,7 +113,7 @@ export function Meter({
         className="cap-meter-bar"
         ref={bar}
         role="meter"
-        aria-labelledby={labelId}
+        aria-labeledby={labelId}
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={value}

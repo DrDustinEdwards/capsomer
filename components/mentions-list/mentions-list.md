@@ -18,7 +18,7 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-mq cap-mentions" data-cap="mentions-list" data-view="pending" aria-labelledby="m-h">
+<section class="cap-mq cap-mentions" data-cap="mentions-list" data-view="pending" aria-labeledby="m-h">
   <h2 class="cap-sr-only" id="m-h">Mentions on example.com</h2>
   <nav class="cap-tabs-list cap-mentions-tabs" aria-label="Mentions by state">
     <a class="cap-tab" href="/mentions?view=pending" aria-current="page">Waiting<span class="cap-tab-count">3</span></a>

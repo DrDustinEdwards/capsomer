@@ -13,7 +13,7 @@ function Demo({ id, query }: { id: string; query: string }) {
     <Catalog
       definition={{ ...def, id }}
       result={result}
-      labelledBy={id === "wide" ? "s-wide" : "s-narrow"}
+      labeledBy={id === "wide" ? "s-wide" : "s-narrow"}
       title={(p) => (
         <a className="cap-table-open" href={`#${p.id}`}>
           {p.title}

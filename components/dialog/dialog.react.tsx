@@ -95,7 +95,7 @@ export function Dialog(props: DialogProps) {
   const id = useId();
   const own = useRef<HTMLDialogElement | null>(null);
   const [hasDescription, setDescribed] = useState(described);
-  const labeled = rest["aria-label"] == null && rest["aria-labelledby"] == null;
+  const labeled = rest["aria-label"] == null && rest["aria-labeledby"] == null;
   const setRefs = useCallback(
     (el: HTMLDialogElement | null) => {
       own.current = el;
@@ -140,7 +140,7 @@ export function Dialog(props: DialogProps) {
         data-cap-history={history ? "" : undefined}
         data-cap-history-id={history ? historyId : undefined}
         role={alert ? "alertdialog" : undefined}
-        aria-labelledby={rest["aria-labelledby"] ?? (labeled ? `${id}-title` : undefined)}
+        aria-labeledby={rest["aria-labeledby"] ?? (labeled ? `${id}-title` : undefined)}
         aria-describedby={
           rest["aria-describedby"] ?? (hasDescription ? `${id}-description` : undefined)
         }

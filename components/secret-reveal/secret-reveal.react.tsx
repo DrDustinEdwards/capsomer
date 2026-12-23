@@ -24,7 +24,7 @@ export function SecretReveal({
     if (focusOnShow) block.current?.focus();
   }, [focusOnShow]);
   return (
-    <section className="cap-secret" aria-labelledby={heading}>
+    <section className="cap-secret" aria-labeledby={heading}>
       <H className="cap-secret-title" id={heading}>
         {title}
       </H>
@@ -32,7 +32,7 @@ export function SecretReveal({
         className="cap-secret-value"
         ref={block}
         tabIndex={-1}
-        aria-labelledby={heading}
+        aria-labeledby={heading}
         aria-describedby={noteId}
       >
         {secret}

@@ -67,7 +67,7 @@ const tidy = (html: string) => {
 /** The examples in a component's examples.html: each top-level specimen section (nested sections counted) and each page-level template. */
 function examplesOf(html: string): Example[] {
   const out: Example[] = [];
-  const open = /<section class="cap-specimen" aria-labelledby="([^"]+)">/g;
+  const open = /<section class="cap-specimen" aria-labeledby="([^"]+)">/g;
   for (let m = open.exec(html); m; m = open.exec(html)) {
     let depth = 1;
     const tag = /<(\/?)section\b/g;

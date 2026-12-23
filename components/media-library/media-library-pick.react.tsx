@@ -26,7 +26,7 @@ export function PickForm({ m }: { m: Model }) {
       action={action}
       className="cap-media-pick"
       data-cap-part="pick"
-      aria-labelledby={`${uid}-pick-h`}
+      aria-labeledby={`${uid}-pick-h`}
     >
       <input type="hidden" name="intent" value="pick" />
       <input type="hidden" name="ids" value={pick.key} />

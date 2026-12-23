@@ -1,9 +1,9 @@
-<section class="cap-specimen" aria-labelledby="s-click">
+<section class="cap-specimen" aria-labeledby="s-click">
   <h2 id="s-click">Click popover: press the button, then Esc, click outside, or Tab away</h2>
   <div class="cap-specimen-row">
     <span data-cap="popover" id="sample-click">
       <button type="button" class="cap-btn" id="sample-click-trigger" popovertarget="pop-dims" aria-haspopup="dialog" aria-expanded="false">Dimensions</button>
-      <div class="cap-popover" id="pop-dims" popover="auto" role="dialog" aria-labelledby="pop-dims-title" data-side="bottom" data-align="start">
+      <div class="cap-popover" id="pop-dims" popover="auto" role="dialog" aria-labeledby="pop-dims-title" data-side="bottom" data-align="start">
         <div class="cap-popover-header">
           <h2 class="cap-popover-title" id="pop-dims-title">Dimensions</h2>
           <p class="cap-popover-description">Set the size of the status badge for example.org.</p>
@@ -17,7 +17,7 @@
   </div>
 </section>
 
-<section class="cap-specimen" aria-labelledby="s-tip">
+<section class="cap-specimen" aria-labeledby="s-tip">
   <h2 id="s-tip">Tooltip: hover or focus; the second opens at once</h2>
   <div class="cap-specimen-row">
     <span data-cap="popover" id="sample-tip-a">
@@ -44,7 +44,7 @@
     <h1>Site settings</h1>
     <span data-cap="popover" data-specimen-open>
       <button type="button" class="cap-btn" aria-haspopup="dialog" aria-expanded="true" popovertarget="pop-open">Badge size</button>
-      <div class="cap-popover" id="pop-open" popover="manual" role="dialog" aria-labelledby="pop-open-title" data-side="bottom" data-align="start">
+      <div class="cap-popover" id="pop-open" popover="manual" role="dialog" aria-labeledby="pop-open-title" data-side="bottom" data-align="start">
         <div class="cap-popover-header">
           <h2 class="cap-popover-title" id="pop-open-title">Badge size</h2>
           <p class="cap-popover-description">Shown on the public status page of example.org.</p>
@@ -71,7 +71,7 @@
     <h1>Collisions</h1>
     <span data-cap="popover">
       <button type="button" class="cap-btn" id="flip-css" popovertarget="pop-flip-css" aria-haspopup="dialog" aria-expanded="false">Anchored</button>
-      <div class="cap-popover" id="pop-flip-css" popover="auto" role="dialog" aria-labelledby="pop-flip-css-t" data-side="bottom" data-size="lg">
+      <div class="cap-popover" id="pop-flip-css" popover="auto" role="dialog" aria-labeledby="pop-flip-css-t" data-side="bottom" data-size="lg">
         <h2 class="cap-popover-title" id="pop-flip-css-t">Placed by CSS</h2>
         <p class="cap-popover-description">Anchor positioning flips this above the button when there is no room below. Three lines of text give it some height to flip.</p>
         <button type="button" class="cap-btn" data-popover-close>Close</button>
@@ -79,7 +79,7 @@
     </span>
     <span data-cap="popover">
       <button type="button" class="cap-btn" id="flip-js" popovertarget="pop-flip-js" aria-haspopup="dialog" aria-expanded="false">Computed</button>
-      <div class="cap-popover" id="pop-flip-js" popover="auto" role="dialog" aria-labelledby="pop-flip-js-t" data-side="bottom" data-size="lg" data-engine="js">
+      <div class="cap-popover" id="pop-flip-js" popover="auto" role="dialog" aria-labeledby="pop-flip-js-t" data-side="bottom" data-size="lg" data-engine="js">
         <h2 class="cap-popover-title" id="pop-flip-js-t">Placed by script</h2>
         <p class="cap-popover-description">The fallback for browsers without anchor positioning computes the same flip and shift from the trigger's box.</p>
         <button type="button" class="cap-btn" data-popover-close>Close</button>
@@ -88,12 +88,12 @@
   </main>
 </template>
 
-<section class="cap-specimen" aria-labelledby="s-virtual">
+<section class="cap-specimen" aria-labeledby="s-virtual">
   <h2 id="s-virtual">At a virtual anchor: a text selection</h2>
   <div class="cap-specimen-row">
     <p id="virtual-text" tabindex="-1">Select a word in this sentence about the spring survey.</p>
     <button type="button" class="cap-btn" id="virtual-open">Note on "spring survey"</button>
-    <div class="cap-popover" id="pop-virtual" popover="auto" role="dialog" aria-labelledby="pop-virtual-t" data-side="bottom">
+    <div class="cap-popover" id="pop-virtual" popover="auto" role="dialog" aria-labeledby="pop-virtual-t" data-side="bottom">
       <h2 class="cap-popover-title" id="pop-virtual-t">A note on the selection</h2>
       <p class="cap-popover-description">Placed beside the selected words, not beside a button.</p>
     </div>

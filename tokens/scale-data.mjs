@@ -53,7 +53,7 @@ export const SCALE = {
     [
       "radius-pill",
       "var(--radius-full)",
-      "a labelled control drawn as a pill: a chip, a tag, a count, a pill tab; a site with squared controls sets its control corner here",
+      "a labeled control drawn as a pill: a chip, a tag, a count, a pill tab; a site with squared controls sets its control corner here",
     ],
   ],
   type: [

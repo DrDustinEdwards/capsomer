@@ -66,7 +66,7 @@ export interface DetailSectionProps {
 export function DetailSection({ title, children }: DetailSectionProps) {
   const id = useId();
   return (
-    <section className="cap-detail-section" aria-labelledby={id}>
+    <section className="cap-detail-section" aria-labeledby={id}>
       <h3 className="cap-detail-section-title" id={id}>
         {title}
       </h3>

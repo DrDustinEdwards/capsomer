@@ -1,9 +1,9 @@
 <link rel="stylesheet" href="./specimen/examples.css" />
 
-<section class="cap-specimen" aria-labelledby="s-default">
+<section class="cap-specimen" aria-labeledby="s-default">
   <h2 id="s-default">Default: two layouts and the key outside the figure</h2>
   <figure class="cap-annotated-figure" id="af-default" data-cap="annotated-figure">
-    <svg class="cap-annotated-figure-drawing" data-layout="wide" viewBox="-240 -96 480 192" role="group" aria-labelledby="fig-wide-title fig-wide-desc">
+    <svg class="cap-annotated-figure-drawing" data-layout="wide" viewBox="-240 -96 480 192" role="group" aria-labeledby="fig-wide-title fig-wide-desc">
       <title id="fig-wide-title">Figure 1. The parts of a page.</title>
       <desc id="fig-wide-desc">A page drawn as a window with four numbered parts, each on a leader to its label: 1, header; 2, sidebar; 3, content; 4, search.</desc>
       <rect class="sample-window" x="-120" y="-80" width="240" height="160" rx="6" />
@@ -16,7 +16,7 @@
       <g class="cap-annotated-figure-leader" data-callout="3"><line x1="40" y1="10" x2="128" y2="10" /><line x1="128" y1="10" x2="146" y2="10" /><text class="cap-annotated-figure-label" x="151" y="14" text-anchor="start" aria-hidden="true">3 · Content</text></g>
       <g class="cap-annotated-figure-leader" data-callout="4"><line x1="86" y1="-68" x2="128" y2="-68" /><line x1="128" y1="-68" x2="146" y2="-68" /><text class="cap-annotated-figure-label" x="151" y="-64" text-anchor="start" aria-hidden="true">4 · Search</text></g>
     </svg>
-    <svg class="cap-annotated-figure-drawing" data-layout="narrow" viewBox="-180 -70 360 140" role="group" aria-labelledby="fig-narrow-title fig-narrow-desc">
+    <svg class="cap-annotated-figure-drawing" data-layout="narrow" viewBox="-180 -70 360 140" role="group" aria-labeledby="fig-narrow-title fig-narrow-desc">
       <title id="fig-narrow-title">Figure 1. The parts of a page.</title>
       <desc id="fig-narrow-desc">A page drawn as a window with four numbered parts, each on a leader to its label: 1, header; 2, sidebar; 3, content; 4, search.</desc>
       <rect class="sample-window" x="-80" y="-53.3" width="160" height="106.7" rx="6" />
@@ -41,7 +41,7 @@
   </section>
 </section>
 
-<section class="cap-specimen" aria-labelledby="s-narrow">
+<section class="cap-specimen" aria-labeledby="s-narrow">
   <h2 id="s-narrow">A narrow container shows the narrow drawing, whose leaders draw in</h2>
   <!-- The same figure as the default, copied in by the script below with its ids renamed. -->
   <div class="sample-narrow" id="af-narrow-host"></div>
@@ -54,8 +54,8 @@
   copy.setAttribute("data-draw", "");
   copy.querySelector("figcaption")?.remove();
   for (const el of copy.querySelectorAll("[id]")) el.id = el.id.replace(/^fig-/, "fign-");
-  for (const el of copy.querySelectorAll("[aria-labelledby]"))
-    el.setAttribute("aria-labelledby", el.getAttribute("aria-labelledby").replaceAll("fig-", "fign-"));
+  for (const el of copy.querySelectorAll("[aria-labeledby]"))
+    el.setAttribute("aria-labeledby", el.getAttribute("aria-labeledby").replaceAll("fig-", "fign-"));
   document.getElementById("af-narrow-host").append(copy);
   enhance();
 </script>

@@ -178,12 +178,12 @@ function board(p: string, scheme?: "light" | "dark"): string {
     <div class="th-tile">
       <div class="cap-tabs" data-cap="tabs">
         <div class="cap-tabs-list" role="tablist" aria-label="Site sections">${tab("overview", "Overview", true)}${tab("runs", "Runs", false, "24")}</div>
-        <div class="cap-tabs-panel" role="tabpanel" id="${p}-p-overview" aria-labelledby="${p}-t-overview" tabindex="0">
+        <div class="cap-tabs-panel" role="tabpanel" id="${p}-p-overview" aria-labeledby="${p}-t-overview" tabindex="0">
           <div class="th-row">${status("ok", "Healthy")}${status("warn", "Needs you")}${status("crit", "Down")}</div>
           <label class="cap-switch"><input type="checkbox" role="switch" checked /> Publish on save <span class="cap-switch-state" aria-hidden="true">On</span></label>
           <div class="cap-chips" role="group" aria-label="Show"><button type="button" class="cap-chip" aria-pressed="true">Drafts</button><button type="button" class="cap-chip" aria-pressed="false">Published</button></div>
         </div>
-        <div class="cap-tabs-panel" role="tabpanel" id="${p}-p-runs" aria-labelledby="${p}-t-runs" tabindex="0" hidden>
+        <div class="cap-tabs-panel" role="tabpanel" id="${p}-p-runs" aria-labeledby="${p}-t-runs" tabindex="0" hidden>
           <p>24 runs today, none failed.</p>
         </div>
       </div>

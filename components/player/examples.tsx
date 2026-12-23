@@ -163,7 +163,7 @@ if (surface) {
         />
         <ChapterList track={track} />
         <Hosts hosts={hosts} />
-        <section id="transcript" aria-labelledby="transcript-h">
+        <section id="transcript" aria-labeledby="transcript-h">
           <h2 id="transcript-h">Transcript</h2>
           <PlayerTranscript
             cues={cues}

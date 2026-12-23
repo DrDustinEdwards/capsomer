@@ -79,7 +79,7 @@ export function attachSuggest(root: HTMLElement, opts: SuggestOptions): () => vo
   }
   list.id ||= uid("cap-suggest");
   list.hidden = true;
-  if (!list.hasAttribute("aria-label") && !list.hasAttribute("aria-labelledby"))
+  if (!list.hasAttribute("aria-label") && !list.hasAttribute("aria-labeledby"))
     list.setAttribute("aria-label", "Suggestions");
 
   let status = root.querySelector<HTMLElement>(":scope > [data-cap-part='count']");

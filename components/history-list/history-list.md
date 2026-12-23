@@ -20,7 +20,7 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-hist" data-cap="history-list" id="history" data-user="Alex Rivera" data-compare-href="/posts/spring-update/compare" aria-labelledby="history-h">
+<section class="cap-hist" data-cap="history-list" id="history" data-user="Alex Rivera" data-compare-href="/posts/spring-update/compare" aria-labeledby="history-h">
   <h2 id="history-h">History</h2>
   <div class="cap-hist-bar">
     <p class="cap-hist-picked" role="status" data-cap-part="picked">Pick two versions to compare.</p>
@@ -28,7 +28,7 @@ replaces:
     <button type="submit" form="history-compare" class="cap-btn" data-variant="primary" data-cap-part="compare-submit">Compare 2 versions</button>
     <a class="cap-btn" data-variant="primary" data-cap-part="compare" role="link" aria-disabled="true" tabindex="0" hidden>Compare 2 versions</a>
   </div>
-  <ul class="cap-rows cap-hist-list" role="list" aria-labelledby="history-h" data-cap-primary>
+  <ul class="cap-rows cap-hist-list" role="list" aria-labeledby="history-h" data-cap-primary>
     <li class="cap-row cap-hist-row" data-kind="edit" data-id="v-31" data-at="2026-10-02T14:52:00Z" data-words="1954" data-who="Alex Rivera" data-current>
       <span class="cap-hist-pick"><label class="cap-check"><input type="checkbox" name="compare" value="v-31" form="history-compare" data-cap-part="pick"><span class="cap-sr-only">Compare this version, Oct 2, 2:52 PM UTC, by Alex Rivera</span></label></span>
       <span class="cap-hist-who" id="h-v-31-who"><span class="cap-avatar" data-size="sm" aria-hidden="true"><span class="cap-avatar-fallback">AR</span></span><span class="cap-hist-name">Alex Rivera</span></span>
@@ -49,7 +49,7 @@ replaces:
 ```
 
 ```tsx
-<HistoryList entries={versions} labelledBy="history-h" user="Alex Rivera" compareBase="/posts/spring-update/compare"
+<HistoryList entries={versions} labeledBy="history-h" user="Alex Rivera" compareBase="/posts/spring-update/compare"
   onRestore={({ entry }) => addVersion(entry)} onUndoRestore={({ entry }) => removeVersion(entry)}
   olderHref="?before=v-15" primary />
 ```

@@ -125,7 +125,7 @@ export function FoldGroup({
 }) {
   if (!foldable || !onFold)
     return (
-      <div className="cap-admin-group" role="group" aria-labelledby={id}>
+      <div className="cap-admin-group" role="group" aria-labeledby={id}>
         <div className="cap-admin-group-label" id={id}>
           {label}
         </div>

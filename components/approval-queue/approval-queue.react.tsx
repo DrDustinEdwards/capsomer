@@ -129,7 +129,7 @@ export function ApprovalQueue({
     <section
       className="cap-mq cap-approvals"
       data-cap="approval-queue"
-      aria-labelledby={headingId}
+      aria-labeledby={headingId}
       ref={rootRef}
     >
       <h2 className={hideLabel ? "cap-sr-only" : "cap-approvals-title"} id={headingId}>
@@ -146,7 +146,7 @@ export function ApprovalQueue({
         <ul
           className="cap-rows cap-mq-list"
           role="list"
-          aria-labelledby={headingId}
+          aria-labeledby={headingId}
           data-cap-primary=""
         >
           {items.map((item, at) => {

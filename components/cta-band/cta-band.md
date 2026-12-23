@@ -18,7 +18,7 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-cta-band" aria-labelledby="c"><h2 id="c" class="cap-cta-band-title">Ready to write it down?</h2>
+<section class="cap-cta-band" aria-labeledby="c"><h2 id="c" class="cap-cta-band-title">Ready to write it down?</h2>
   <p class="cap-cta-band-text">Set up a notebook in two minutes.</p><div class="cap-cta-band-actions">[button links]</div></section>
 ```
 

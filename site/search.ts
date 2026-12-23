@@ -54,7 +54,7 @@ export function renderSearch(d: Data): string {
 <main id="main" tabindex="-1">
 <div class="cap-page search-page">
   <h1 class="search-title" id="search-title">Search Capsomer</h1>
-  <form class="search-form" role="search" aria-labelledby="search-title" action="/search/" method="get">
+  <form class="search-form" role="search" aria-labeledby="search-title" action="/search/" method="get">
     <label class="cap-field-label" for="search-q">Components, primitives and themes</label>
     <div class="search-row">
       <input class="cap-input" id="search-q" name="q" type="search" autocomplete="off" />

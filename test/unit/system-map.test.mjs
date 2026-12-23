@@ -108,7 +108,7 @@ test("the network and a system are whole HTML, escaped, with a step lit as the s
   const one = systemMapHtml(data, { id: "s", system: "core", flow: { id: "f", step: 2 } });
   assert.match(
     one,
-    /data-level="system" data-system="core" id="s" aria-labelledby="s-title" data-flow="f" data-step="2">/,
+    /data-level="system" data-system="core" id="s" aria-labeledby="s-title" data-flow="f" data-step="2">/,
   );
   assert.match(
     one,

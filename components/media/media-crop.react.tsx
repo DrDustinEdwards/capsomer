@@ -173,7 +173,7 @@ export default function MediaCrop({
       placement="center"
       size="lg"
       returnTo={opener}
-      aria-labelledby="cap-crop-title"
+      aria-labeledby="cap-crop-title"
       className="cap-media-crop"
     >
       <DialogHeader divider>

@@ -61,7 +61,7 @@ if (example) {
     const id = tpl.dataset.specimen ?? "";
     const section = document.createElement("section");
     section.className = "cap-specimen";
-    section.setAttribute("aria-labelledby", `specimen-${id}`);
+    section.setAttribute("aria-labeledby", `specimen-${id}`);
     const h = document.createElement("h2");
     h.id = `specimen-${id}`;
     h.textContent = tpl.dataset.title ?? id;

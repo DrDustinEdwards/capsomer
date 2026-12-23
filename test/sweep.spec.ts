@@ -273,7 +273,7 @@ for (const name of NAMES) {
             );
           else if (match.every((h) => h.named) && !r.named)
             found.add(
-              `${r.at}: React's .${r.cls} has no aria-label or aria-labelledby; the contract's always has one`,
+              `${r.at}: React's .${r.cls} has no aria-label or aria-labeledby; the contract's always has one`,
             );
         }
         expect([...found]).toEqual([]);

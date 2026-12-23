@@ -20,7 +20,7 @@ replaces:
 
 ```html
 <div class="cap-listbox" data-cap="listbox" data-selection="single" role="listbox" aria-label="Region" tabindex="0">
-  <div class="cap-listbox-group" role="group" aria-labelledby="g-eu">
+  <div class="cap-listbox-group" role="group" aria-labeledby="g-eu">
     <div class="cap-listbox-label" id="g-eu" role="presentation">Europe</div>
     <div class="cap-option" id="r-fra" role="option" aria-selected="false" data-value="fra" data-keywords="germany">
       <span class="cap-option-label">Frankfurt</span>
@@ -54,6 +54,6 @@ el.addEventListener("cap:option-select", (e) => e.detail); // { option, value, l
 | A letter | Moves to the next option starting with it; more letters within 0.7 s make a longer prefix (not with an input) |
 | Tab | Leaves the list; in roving mode enters on the chosen option |
 
-- `role="listbox"` named by `aria-label` or `aria-labelledby`; `role="option"` on each option; `role="group"` named by its label, whose element is `role="presentation"`; `aria-multiselectable` when several can be chosen; `aria-disabled="true"` on one that cannot.
+- `role="listbox"` named by `aria-label` or `aria-labeledby`; `role="option"` on each option; `role="group"` named by its label, whose element is `role="presentation"`; `aria-multiselectable` when several can be chosen; `aria-disabled="true"` on one that cannot.
 - The check and the separators are decoration (`aria-hidden`). Shortcuts and notes are part of the option's name: shortcuts read as ", shortcut g o" and a note as ", asks a reason".
 - The result count and "No results for ..." are in `role="status"` regions that exist before they change.

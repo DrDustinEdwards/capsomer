@@ -118,7 +118,7 @@ export function ShortcutSheet({ open, onOpenChange }: ShortcutSheetProps) {
       placement="center"
       size="md"
       initialFocus={closeButton}
-      aria-labelledby={`${id}-title`}
+      aria-labeledby={`${id}-title`}
       // A shortcut with Ctrl or Cmd still works over the sheet: the sheet closes, then it runs.
       onKeyDown={(e) => {
         const hit = modifiedShortcutFor(e.nativeEvent);

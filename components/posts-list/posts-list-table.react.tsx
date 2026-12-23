@@ -79,7 +79,7 @@ export function PostsTable({
       className="cap-table-wrap cap-posts-wrap"
       data-reflow=""
       role="region"
-      aria-labelledby={`${uid}-cap`}
+      aria-labeledby={`${uid}-cap`}
       tabIndex={0}
       onKeyDown={onKeyDown}
     >

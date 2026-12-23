@@ -85,7 +85,7 @@ function networkHtml(data: SystemMapData, options: SystemMapOptions): string {
         ? `class="cap-system-map-group" data-group="${e(b.name)}"`
         : `class="cap-system-map-band" data-ring="${b.ring}"`;
     const k = n++;
-    return `<section ${attr} aria-labelledby="${e(id)}-${k}">${heading(h, "cap-system-map-group-name", `${e(b.name)} <span class="cap-system-map-group-count">${b.systems.length}</span>`, `${id}-${k}`)}${cards(b.systems)}</section>`;
+    return `<section ${attr} aria-labeledby="${e(id)}-${k}">${heading(h, "cap-system-map-group-name", `${e(b.name)} <span class="cap-system-map-group-count">${b.systems.length}</span>`, `${id}-${k}`)}${cards(b.systems)}</section>`;
   };
   const lanes = networkLayout(data, names)
     .filter((l) => l.blocks.length)
@@ -95,7 +95,7 @@ function networkHtml(data: SystemMapData, options: SystemMapOptions): string {
     )
     .join("");
   return [
-    `<figure class="cap-system-map" data-cap="system-map" data-level="network" id="${e(id)}" aria-labelledby="${e(id)}-title">`,
+    `<figure class="cap-system-map" data-cap="system-map" data-level="network" id="${e(id)}" aria-labeledby="${e(id)}-title">`,
     head(id, label, options.caption),
     `<p class="cap-system-map-detail" data-cap-part="detail" aria-hidden="true" hidden></p>`,
     // Two views of one network as tabs (components/tabs): the hexagons first. With no script both
@@ -105,12 +105,12 @@ function networkHtml(data: SystemMapData, options: SystemMapOptions): string {
     `<button type="button" class="cap-tab" role="tab" id="${e(id)}-tab-hex" aria-selected="true" aria-controls="${e(id)}-hex" tabindex="0">Hexagons</button>`,
     `<button type="button" class="cap-tab" role="tab" id="${e(id)}-tab-plain" aria-selected="false" aria-controls="${e(id)}-plain" tabindex="-1">Plain map</button>`,
     `</div>`,
-    `<div class="cap-tabs-panel cap-system-map-hex" role="tabpanel" id="${e(id)}-hex" aria-labelledby="${e(id)}-tab-hex">${hexSvg(
+    `<div class="cap-tabs-panel cap-system-map-hex" role="tabpanel" id="${e(id)}-hex" aria-labeledby="${e(id)}-tab-hex">${hexSvg(
       data,
       hexLayout(data, (s) => s.group ?? names.used),
       `${id}-title`,
     )}</div>`,
-    `<div class="cap-tabs-panel cap-system-map-network" role="tabpanel" id="${e(id)}-plain" aria-labelledby="${e(id)}-tab-plain"><div class="cap-system-map-graph">${lanes}</div></div>`,
+    `<div class="cap-tabs-panel cap-system-map-network" role="tabpanel" id="${e(id)}-plain" aria-labeledby="${e(id)}-tab-plain"><div class="cap-system-map-graph">${lanes}</div></div>`,
     `</div>`,
     `</figure>`,
   ].join("");
@@ -196,9 +196,9 @@ function systemHtml(data: SystemMapData, options: SystemMapOptions, sid: string)
         : "";
     })
     .join("");
-  const inside = `<section class="cap-system-map-column" data-column="inside" data-places="${Math.max(1, placeCount)}" aria-labelledby="${e(id)}-inside">${heading(h, "cap-system-map-column-name", `<span${wireAttrs("self", wires)}>Inside ${e(s.name)}</span>`, `${id}-inside`)}${places || `<p class="cap-system-map-none">No parts of its own are mapped.</p>`}</section>`;
+  const inside = `<section class="cap-system-map-column" data-column="inside" data-places="${Math.max(1, placeCount)}" aria-labeledby="${e(id)}-inside">${heading(h, "cap-system-map-column-name", `<span${wireAttrs("self", wires)}>Inside ${e(s.name)}</span>`, `${id}-inside`)}${places || `<p class="cap-system-map-none">No parts of its own are mapped.</p>`}</section>`;
   const tieColumn = (column: "used-by" | "uses", title: string, list: Ties["uses"], none: string) =>
-    `<section class="cap-system-map-column" data-column="${column}" aria-labelledby="${e(id)}-${column}">${heading(h, "cap-system-map-column-name", `${title} <span class="cap-system-map-group-count">${list.length}</span>`, `${id}-${column}`)}${list.length ? `<ul class="cap-system-map-ties">${list.map((t) => tieItem(byId.get(t.id)!, t.verbs, `${column}:${t.id}`, wires)).join("")}</ul>` : `<p class="cap-system-map-none">${none}</p>`}</section>`;
+    `<section class="cap-system-map-column" data-column="${column}" aria-labeledby="${e(id)}-${column}">${heading(h, "cap-system-map-column-name", `${title} <span class="cap-system-map-group-count">${list.length}</span>`, `${id}-${column}`)}${list.length ? `<ul class="cap-system-map-ties">${list.map((t) => tieItem(byId.get(t.id)!, t.verbs, `${column}:${t.id}`, wires)).join("")}</ul>` : `<p class="cap-system-map-none">${none}</p>`}</section>`;
   const columns =
     options.only === "inside"
       ? inside
@@ -212,16 +212,16 @@ function systemHtml(data: SystemMapData, options: SystemMapOptions, sid: string)
             `<li data-toward="${e(st.toward)}" data-lights="${e(st.lights.join(" "))}"${on && i + 1 === litFlow!.step ? ` aria-current="step"` : ""}>${e(st.text)}</li>`,
         )
         .join("");
-      return `<section class="cap-system-map-flow" data-flow="${e(f.id)}" aria-labelledby="${e(id)}-flow-${e(f.id)}">${heading(h + 1, "cap-system-map-flow-name", e(f.name), `${id}-flow-${f.id}`)}${f.description ? `<p class="cap-system-map-flow-text">${e(f.description)}</p>` : ""}<ol class="cap-system-map-steps">${steps}</ol><p class="cap-system-map-flow-controls" data-cap-part="controls" hidden><button type="button" class="cap-btn" data-size="sm" data-cap-part="back">Back</button><button type="button" class="cap-btn" data-size="sm" data-cap-part="next">${on ? "Next" : "Start"}</button><span class="cap-system-map-flow-status" aria-live="polite"></span></p></section>`;
+      return `<section class="cap-system-map-flow" data-flow="${e(f.id)}" aria-labeledby="${e(id)}-flow-${e(f.id)}">${heading(h + 1, "cap-system-map-flow-name", e(f.name), `${id}-flow-${f.id}`)}${f.description ? `<p class="cap-system-map-flow-text">${e(f.description)}</p>` : ""}<ol class="cap-system-map-steps">${steps}</ol><p class="cap-system-map-flow-controls" data-cap-part="controls" hidden><button type="button" class="cap-btn" data-size="sm" data-cap-part="back">Back</button><button type="button" class="cap-btn" data-size="sm" data-cap-part="next">${on ? "Next" : "Start"}</button><span class="cap-system-map-flow-status" aria-live="polite"></span></p></section>`;
     })
     .join("");
   return [
-    `<figure class="cap-system-map" data-cap="system-map" data-level="system" data-system="${e(sid)}" id="${e(id)}" aria-labelledby="${e(id)}-title"${litFlow ? ` data-flow="${e(litFlow.id)}" data-step="${litFlow.step}"` : ""}>`,
+    `<figure class="cap-system-map" data-cap="system-map" data-level="system" data-system="${e(sid)}" id="${e(id)}" aria-labeledby="${e(id)}-title"${litFlow ? ` data-flow="${e(litFlow.id)}" data-step="${litFlow.step}"` : ""}>`,
     head(id, label, options.caption),
     `<p class="cap-system-map-detail" data-cap-part="detail" aria-hidden="true" hidden></p>`,
     `<div class="cap-system-map-columns"${options.only ? ` data-only="${options.only}"` : ""}>${columns}</div>`,
     flows
-      ? `<section class="cap-system-map-flows" aria-labelledby="${e(id)}-flows">${heading(h, "cap-system-map-column-name", "Step by step", `${id}-flows`)}${flows}</section>`
+      ? `<section class="cap-system-map-flows" aria-labeledby="${e(id)}-flows">${heading(h, "cap-system-map-column-name", "Step by step", `${id}-flows`)}${flows}</section>`
       : "",
     `</figure>`,
   ].join("");

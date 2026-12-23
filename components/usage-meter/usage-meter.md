@@ -26,7 +26,7 @@ replaces:
       <span class="cap-meter-label" id="u-d1">D1 rows read</span>
       <span class="cap-status" data-tone="warn">[glyph]Runs out before the reset</span>
       <span class="cap-meter-value">3.7 million of 5 million today</span>
-      <span class="cap-meter-bar" role="meter" aria-labelledby="u-d1" aria-valuemin="0" aria-valuemax="5000000" aria-valuenow="3700000"
+      <span class="cap-meter-bar" role="meter" aria-labeledby="u-d1" aria-valuemin="0" aria-valuemax="5000000" aria-valuenow="3700000"
             aria-valuetext="3.7 million of 5 million rows read today, projected to run out in about 6 hours, before the reset" data-projected="5223529"><span class="cap-meter-fill"></span></span>
       <p class="cap-usage-why"><strong class="cap-usage-lead">Full in about 6 hours</strong>, 1 hour before the reset. At the limit, reads fail until 00:00 UTC.</p>
     </li>
@@ -44,7 +44,7 @@ replaces:
 | --- | --- |
 | Tab | Passes over the meters: they are values, not controls (a screen reader reads each as a meter with its name and value text). The numbers' table takes no stop |
 
-- Each bar (`.cap-meter-bar`) is `role="meter"`, named by its row's name (`aria-labelledby`), with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and `aria-valuetext` that includes the projection: "3.7 million of 5 million rows read today, projected to run out in about 6 hours, before the reset".
+- Each bar (`.cap-meter-bar`) is `role="meter"`, named by its row's name (`aria-labeledby`), with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and `aria-valuetext` that includes the projection: "3.7 million of 5 million rows read today, projected to run out in about 6 hours, before the reset".
 - The why line and the legend are text, so the hatching is never the only way to read the projection.
 - The why line sits beside the meter, not inside its role, so a screen reader reads it as text.
 - Forced colors: the bar, its fill and its hatching are drawn in CanvasText on Canvas (by the meter).

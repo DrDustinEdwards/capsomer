@@ -209,7 +209,7 @@ export function MentionsList({
       className="cap-mq cap-mentions"
       data-cap="mentions-list"
       data-view={view}
-      aria-labelledby={`${uid}-h`}
+      aria-labeledby={`${uid}-h`}
       ref={(el) => {
         rootRef.current = el;
         intents.setRoot(el);
@@ -280,7 +280,7 @@ export function MentionsList({
         <ul
           className="cap-rows cap-mq-list"
           role="list"
-          aria-labelledby={`${uid}-h`}
+          aria-labeledby={`${uid}-h`}
           data-cap-primary=""
         >
           {rows.map((m) => {

@@ -254,7 +254,7 @@ export function TabsContent({
       ref={ref}
       role="tabpanel"
       id={`${c.base}-panel-${value}`}
-      aria-labelledby={`${c.base}-tab-${value}`}
+      aria-labeledby={`${c.base}-tab-${value}`}
       tabIndex={0}
       hidden={hide}
       className={className ? `cap-tabs-panel ${className}` : "cap-tabs-panel"}

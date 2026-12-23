@@ -436,7 +436,7 @@ export function SortableList<T>({
   addLabel,
   max,
   "aria-label": ariaLabel,
-  "aria-labelledby": labelledBy,
+  "aria-labeledby": labeledBy,
   ...rest
 }: SortableListProps<T>) {
   const lanes = [{ id: "", label: "", items }];
@@ -449,7 +449,7 @@ export function SortableList<T>({
       onAdd={onAdd}
       addLabel={addLabel}
       max={max}
-      label={{ "aria-label": ariaLabel, "aria-labelledby": labelledBy }}
+      label={{ "aria-label": ariaLabel, "aria-labeledby": labeledBy }}
     />
   );
 }

@@ -23,7 +23,7 @@ export function CtaBand({
   return (
     <section
       className={className ? `cap-cta-band ${className}` : "cap-cta-band"}
-      aria-labelledby={titleId}
+      aria-labeledby={titleId}
       data-quiet={quiet ? "" : undefined}
     >
       <H id={titleId} className="cap-cta-band-title">

@@ -44,7 +44,7 @@ replaces:
 ```
 
 ```html
-<section class="cap-panel" aria-labelledby="queue-h">
+<section class="cap-panel" aria-labeledby="queue-h">
   <header class="cap-panel-head">
     <h2 id="queue-h">Queue</h2>
     <span class="cap-panel-action"><button type="button" class="cap-btn">Edit</button></span>

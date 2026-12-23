@@ -29,7 +29,7 @@ replaces:
   <div class="cap-media-lib-bar"><p class="cap-media-lib-count">5 files</p><div class="cap-media-lib-tools"><nav class="cap-media-lib-layout" aria-label="Show as">...Grid, List...</nav></div></div>
   <ul class="cap-media-lib-withheld">...</ul>
   <!-- the toolbar ends with <a class="cap-btn cap-media-lib-upload-open" data-variant="primary" href="/media?upload=1">Upload</a> -->
-  <dialog class="cap-dialog cap-media-upload" data-cap="dialog" data-cap-inline open aria-labelledby="...">...only on ?upload=1 with no script:
+  <dialog class="cap-dialog cap-media-upload" data-cap="dialog" data-cap-inline open aria-labeledby="...">...only on ?upload=1 with no script:
     <form class="cap-media-lib-upload" method="post" enctype="multipart/form-data" action="/media"><input type="hidden" name="intent" value="upload"> ...the drop zone (name="file"), Alt text (required), Upload, Upload as decorative (name="decorative" value="on", formnovalidate)...</form>
     ...Import from a web address (a disclosure with its own form)... <a class="cap-btn" data-cap-part="cancel" href="/media">Close</a>
   </dialog>

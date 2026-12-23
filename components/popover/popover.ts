@@ -217,12 +217,12 @@ export function attach(trigger: HTMLElement, popup: HTMLElement): () => void {
     if (
       popup.getAttribute("role") === "dialog" &&
       !popup.hasAttribute("aria-label") &&
-      !popup.hasAttribute("aria-labelledby")
+      !popup.hasAttribute("aria-labeledby")
     ) {
       const title = popup.querySelector<HTMLElement>(".cap-popover-title");
       if (title) {
         if (!title.id) title.id = `${popup.id}-title`;
-        popup.setAttribute("aria-labelledby", title.id);
+        popup.setAttribute("aria-labeledby", title.id);
       } else if (trigger.textContent?.trim())
         popup.setAttribute("aria-label", trigger.textContent.trim());
     }

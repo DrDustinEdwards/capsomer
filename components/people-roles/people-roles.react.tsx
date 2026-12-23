@@ -119,7 +119,7 @@ export function PeopleRoles({
     <section
       className="cap-people"
       data-cap="people-roles"
-      aria-labelledby={`${id}-h`}
+      aria-labeledby={`${id}-h`}
       onSubmitCapture={onSubmitCapture}
       ref={root}
     >
@@ -361,7 +361,7 @@ function Review({
       data-variant="review"
       method="post"
       action={action}
-      aria-labelledby={`${id}-rv`}
+      aria-labeledby={`${id}-rv`}
     >
       <Hidden fields={{ intent: "review" }} />
       <Sub id={`${id}-rv`}>Still on your team?</Sub>
@@ -420,7 +420,7 @@ function History({
   closeHref: string;
 }) {
   return (
-    <section className="cap-people-history" aria-labelledby={`${id}-hi`}>
+    <section className="cap-people-history" aria-labeledby={`${id}-hi`}>
       <div className="cap-people-history-head">
         <Sub id={`${id}-hi`}>History for {history.name}</Sub>
         <a className="cap-btn" data-size="sm" href={closeHref}>

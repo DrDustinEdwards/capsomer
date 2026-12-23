@@ -27,8 +27,8 @@ replaces:
     <button type="button" class="cap-tab" role="tab" id="t-overview" aria-selected="true" aria-controls="p-overview" tabindex="0">Overview</button>
     <button type="button" class="cap-tab" role="tab" id="t-runs" aria-selected="false" aria-controls="p-runs" tabindex="-1">Runs<span class="cap-tab-count">24</span></button>
   </div>
-  <div class="cap-tabs-panel" role="tabpanel" id="p-overview" aria-labelledby="t-overview" tabindex="0">...</div>
-  <div class="cap-tabs-panel" role="tabpanel" id="p-runs" aria-labelledby="t-runs" tabindex="0" hidden>...</div>
+  <div class="cap-tabs-panel" role="tabpanel" id="p-overview" aria-labeledby="t-overview" tabindex="0">...</div>
+  <div class="cap-tabs-panel" role="tabpanel" id="p-runs" aria-labeledby="t-runs" tabindex="0" hidden>...</div>
 </div>
 
 <nav class="cap-tabs-list" data-variant="line" aria-label="Filter posts by status">
@@ -112,7 +112,7 @@ A disabled tab is skipped by every key above. Progressive tabs and the pill take
 
 Links (and page tabs):
 
-- Panels: `role="tablist"` named by `aria-label`, `role="tab"` with `aria-selected` and `aria-controls`, `role="tabpanel"` with `aria-labelledby`. A roving `tabindex`: the chosen tab is 0, the rest -1. A vertical list also has `aria-orientation="vertical"`. A panel has `tabindex="0"`, so a person who tabs past the list lands on its content even when it holds nothing focusable.
+- Panels: `role="tablist"` named by `aria-label`, `role="tab"` with `aria-selected` and `aria-controls`, `role="tabpanel"` with `aria-labeledby`. A roving `tabindex`: the chosen tab is 0, the rest -1. A vertical list also has `aria-orientation="vertical"`. A panel has `tabindex="0"`, so a person who tabs past the list lands on its content even when it holds nothing focusable.
 - Links: a `nav` named by `aria-label`, the current link `aria-current="page"`. No tab roles: they are links.
 - Progressive: before script, links to the panels (in-page links, each panel under its own visible name); after, the full tab roles above, the list named by its `data-label` (or `aria-label`). The links keep their `href`; a click chooses the tab and does not jump the page.
 - Pill: the drag is a pointer's extra (WCAG 2.5.7): a click and the arrow keys choose every tab. The chosen tab is still marked by its edge and weight, not by the tone alone.

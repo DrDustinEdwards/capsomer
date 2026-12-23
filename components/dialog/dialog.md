@@ -19,7 +19,7 @@ replaces:
 
 ```html
 <dialog class="cap-dialog" data-cap="dialog" data-placement="center" data-size="md"
-        id="rename" aria-labelledby="rename-title" aria-describedby="rename-desc">
+        id="rename" aria-labeledby="rename-title" aria-describedby="rename-desc">
   <div class="cap-dialog-header">
     <h2 class="cap-dialog-title" id="rename-title">Rename the site</h2>
     <p class="cap-dialog-description" id="rename-desc">Visitors keep the old address.</p>
@@ -37,7 +37,7 @@ replaces:
 
 ```html
 <p><a class="cap-btn" href="#rename" data-cap-dialog-open="rename">Rename the site…</a></p>
-<dialog class="cap-dialog" data-cap="dialog" data-cap-inline open data-placement="center" data-size="md" id="rename" aria-labelledby="rename-title">
+<dialog class="cap-dialog" data-cap="dialog" data-cap-inline open data-placement="center" data-size="md" id="rename" aria-labeledby="rename-title">
   <form method="post" action="/admin/sites/example/rename">
     <div class="cap-dialog-header"><h2 class="cap-dialog-title" id="rename-title">Rename the site</h2></div>
     <div class="cap-dialog-body"><label for="name">Site name</label><input class="cap-input" id="name" name="name" /></div>
@@ -81,7 +81,7 @@ const d = useDialog();
 | Back (browser), where `data-cap-history` is set | Closes it |
 
 - A native `dialog` opened with `showModal()` is modal: the page behind is inert and out of the accessibility tree, and focus cannot leave.
-- Name it: `aria-labelledby` its title, or `aria-label` when there is no visible title (a palette). Describe it with `aria-describedby` its description or body.
+- Name it: `aria-labeledby` its title, or `aria-label` when there is no visible title (a palette). Describe it with `aria-describedby` its description or body.
 - A question the person must answer is `role="alertdialog"`; it has no corner Close button and ignores the backdrop.
 - A dialog with a form holding unsaved input (a control field.ts marked `data-cap-dirty`) ignores the backdrop and a swipe down until it is closed or the form is reset; Esc, Close and Cancel still close it.
 - The Close button is an icon button named "Close" (`aria-label`), the last control in the order, in the corner.

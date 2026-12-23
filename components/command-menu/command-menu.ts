@@ -146,7 +146,7 @@ export function attach(
     title.id = `${list.id}-${mark}`;
     title.setAttribute("role", "presentation");
     title.textContent = name;
-    g.setAttribute("aria-labelledby", title.id);
+    g.setAttribute("aria-labeledby", title.id);
     g.append(title, ...options);
     return g;
   };

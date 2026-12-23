@@ -55,7 +55,7 @@ el.addEventListener("cap:sortable-change", (e) => save(e.detail.order)); // { or
 | Down past the last item | While up in a group: into the next list, at its start |
 | Tab | Grip, then Move up, then Move down, then the next item |
 
-- An ordered list (`ol`) named by `aria-label` or `aria-labelledby`, so its length and each item's place are read.
+- An ordered list (`ol`) named by `aria-label` or `aria-labeledby`, so its length and each item's place are read.
 - The grip is a button named "Move {label}", described by the one help line, with `aria-pressed` while the item is up. Move up and Move down are buttons named "Move {label} up" and "Move {label} down", disabled at the ends.
 - The move-to select is named "Move {label} to"; Remove is "Remove {label}", Add is "Add {noun}". Each list has its own live region, which says "Added ...", "Removed ... N left." and moves between lists as "Moved {label} to {list}: position n of m."
 - Moves are said in a `role="status"` region that exists before it changes.

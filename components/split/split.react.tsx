@@ -22,7 +22,7 @@ export function Split({
   children,
 }: SplitProps) {
   return (
-    <section className="cap-split" aria-labelledby={headingId} data-flip={flip ? "" : undefined}>
+    <section className="cap-split" aria-labeledby={headingId} data-flip={flip ? "" : undefined}>
       <H className="cap-split-head" id={headingId}>
         {heading}
       </H>

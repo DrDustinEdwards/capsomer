@@ -26,7 +26,7 @@ function TagsEditor({
     setTagText("");
   };
   return (
-    <div className="cap-media-section" role="group" aria-labelledby={`${base}-tags-l`}>
+    <div className="cap-media-section" role="group" aria-labeledby={`${base}-tags-l`}>
       <span className="cap-field-label" id={`${base}-tags-l`}>
         Tags
       </span>

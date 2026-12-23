@@ -40,7 +40,7 @@ export function buildConfirm(o: ConfirmOptions): HTMLDialogElement {
   dialog.dataset.placement = "center";
   dialog.dataset.size = "md";
   dialog.setAttribute("role", "alertdialog");
-  dialog.setAttribute("aria-labelledby", `${id}-title`);
+  dialog.setAttribute("aria-labeledby", `${id}-title`);
   const described: string[] = [];
 
   const header = document.createElement("div");

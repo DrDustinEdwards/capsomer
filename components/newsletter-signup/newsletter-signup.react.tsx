@@ -9,7 +9,7 @@ export interface NewsletterFormProps {
   className: string;
   method: "post";
   action?: string;
-  "aria-labelledby": string;
+  "aria-labeledby": string;
   children: ReactNode;
 }
 
@@ -83,13 +83,13 @@ export function NewsletterSignup({
     className: "cap-newsletter-form",
     method: "post",
     action,
-    "aria-labelledby": titleId,
+    "aria-labeledby": titleId,
   };
   return (
     <section
       className="cap-newsletter"
       data-variant={plain ? "plain" : undefined}
-      aria-labelledby={titleId}
+      aria-labeledby={titleId}
     >
       <H className="cap-newsletter-title" id={titleId}>
         {title}

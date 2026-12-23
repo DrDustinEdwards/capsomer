@@ -20,7 +20,7 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-mq" data-cap="moderation-queue" data-view="pending" data-cap-reset aria-labelledby="mq-h">
+<section class="cap-mq" data-cap="moderation-queue" data-view="pending" data-cap-reset aria-labeledby="mq-h">
   <h2 id="mq-h">Mentions</h2>
   <div class="cap-mq-head">
     <form method="get" class="cap-mq-filter">
@@ -45,7 +45,7 @@ replaces:
     </div>
   </div>
   <div class="cap-empty cap-mq-empty" data-kind="all-clear" data-cap-part="empty" tabindex="-1" hidden>...</div>
-  <ul class="cap-rows cap-mq-list" role="list" aria-labelledby="mq-h" data-cap-primary>
+  <ul class="cap-rows cap-mq-list" role="list" aria-labeledby="mq-h" data-cap-primary>
     <li class="cap-row cap-mq-row" data-id="m-101" data-state="pending" data-author="Rosa Park" data-host="fieldnotes.example" data-at="2026-10-02T13:10:00Z">
       <span class="cap-mq-check"><label class="cap-check"><input type="checkbox" data-cap-part="select" value="m-101"><span class="cap-sr-only">Select the mention from Rosa Park</span></label></span>
       <span class="cap-row-status" id="m-101-s"><span class="cap-status" data-tone="info"><svg aria-hidden="true">...</svg>Waiting</span></span>

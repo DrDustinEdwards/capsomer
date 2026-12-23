@@ -136,7 +136,7 @@ export function buildMenu(commands: Command[], opts: MenuOptions = {}): HTMLDial
     const group = document.createElement("div");
     group.className = "cap-listbox-group";
     group.setAttribute("role", "group");
-    group.setAttribute("aria-labelledby", `${id}-g${gi}`);
+    group.setAttribute("aria-labeledby", `${id}-g${gi}`);
     const title = document.createElement("div");
     title.className = "cap-listbox-label";
     title.id = `${id}-g${gi}`;

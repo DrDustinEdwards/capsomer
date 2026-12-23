@@ -18,7 +18,7 @@ replaces:
 ## Usage
 
 ```html
-<div class="cap-danger" role="group" aria-labelledby="danger-1">
+<div class="cap-danger" role="group" aria-labeledby="danger-1">
   <p class="cap-danger-title" id="danger-1">Danger</p>
   <div class="cap-danger-actions">
     <button type="button" class="cap-btn" data-variant="danger">Remove site</button>
@@ -33,6 +33,6 @@ replaces:
 | --- | --- |
 | Tab | Moves to each control in the zone, in order |
 
-- `role="group"` named by its visible label (`aria-labelledby`).
+- `role="group"` named by its visible label (`aria-labeledby`).
 - The label and the note reach 4.5:1 on `--crit-soft` (checked in the spec).
 - In forced colors the border stays, so the zone is still framed.

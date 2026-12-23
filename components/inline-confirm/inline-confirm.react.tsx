@@ -94,7 +94,7 @@ export function InlineConfirm({
 
   const Form = form as FormComponent;
   return (
-    <Form method={method} action={action} className="cap-inline-confirm" aria-labelledby={qid}>
+    <Form method={method} action={action} className="cap-inline-confirm" aria-labeledby={qid}>
       {children}
       <span className="cap-inline-confirm-question" id={qid}>
         {question}

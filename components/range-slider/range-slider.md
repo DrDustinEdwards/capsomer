@@ -17,7 +17,7 @@ replaces:
 ## Usage
 
 ```html
-<div class="cap-range-slider" data-cap="range-slider" data-currency="USD" data-cents data-open-top role="group" aria-labelledby="amount-l">
+<div class="cap-range-slider" data-cap="range-slider" data-currency="USD" data-cents data-open-top role="group" aria-labeledby="amount-l">
   <div class="cap-range-slider-head">
     <span class="cap-range-slider-label" id="amount-l">Amount</span>
     <output class="cap-range-slider-value" aria-hidden="true">$0 – $500+</output>

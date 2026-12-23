@@ -255,7 +255,7 @@ export function FlagList({
             {open} open, {list.length - open} resolved
           </span>
         </div>
-        <ul className="cap-flag-group-rows" role="list" aria-labelledby={hid}>
+        <ul className="cap-flag-group-rows" role="list" aria-labeledby={hid}>
           {list.map((f) => (
             <Flag
               key={f.id}
@@ -298,7 +298,7 @@ export function FlagList({
     <section
       ref={root}
       className="cap-flags"
-      aria-labelledby={headingId}
+      aria-labeledby={headingId}
       data-owner={owner ? "" : undefined}
       data-owner-name={ownerName}
       data-viewer={viewer}
@@ -340,7 +340,7 @@ export function FlagList({
         className="cap-rows cap-flags-list"
         data-cap="row-list"
         role="list"
-        aria-labelledby={headingId}
+        aria-labeledby={headingId}
         data-cap-primary={primary ? "" : undefined}
       >
         {group("blocking", "Blocking", groups.blocking)}

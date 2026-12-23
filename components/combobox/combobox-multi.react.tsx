@@ -97,7 +97,7 @@ export function ComboboxFreeText(props: ComboboxFreeTextProps) {
           <Free.Input
             id={inputId}
             className="cap-combobox-input"
-            aria-labelledby={labelId}
+            aria-labeledby={labelId}
             placeholder={placeholder}
             aria-invalid={error != null ? true : undefined}
             aria-describedby={describedBy}
@@ -284,7 +284,7 @@ export function ComboboxMultiple(props: ComboboxMultipleProps) {
                 <Base.Input
                   id={inputId}
                   className="cap-combobox-input"
-                  aria-labelledby={labelId}
+                  aria-labeledby={labelId}
                   placeholder={value.length ? undefined : placeholder}
                   aria-invalid={error != null ? true : undefined}
                   aria-describedby={describedBy}

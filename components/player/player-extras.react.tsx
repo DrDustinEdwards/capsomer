@@ -42,7 +42,7 @@ export function ChapterList({
   const cur = now < 0 ? -1 : activeChapterIndex(list, now);
   const H = level === 3 ? "h3" : "h2";
   return (
-    <section className="cap-player-list" aria-labelledby={id}>
+    <section className="cap-player-list" aria-labeledby={id}>
       <H className="cap-player-list-heading" id={id}>
         {heading}
       </H>
@@ -81,7 +81,7 @@ export function KeyMoments({
   if (!moments.length) return null;
   const H = level === 3 ? "h3" : "h2";
   return (
-    <section className="cap-player-list" aria-labelledby={id}>
+    <section className="cap-player-list" aria-labeledby={id}>
       <H className="cap-player-list-heading" id={id}>
         {heading}
       </H>
@@ -143,7 +143,7 @@ export function Hosts({ hosts, heading = "Hosts", level = 2, avatar }: HostsProp
   if (!hosts.length) return null;
   const H = level === 3 ? "h3" : "h2";
   return (
-    <section className="cap-player-list" aria-labelledby={id}>
+    <section className="cap-player-list" aria-labeledby={id}>
       <H className="cap-player-list-heading" id={id}>
         {heading}
       </H>

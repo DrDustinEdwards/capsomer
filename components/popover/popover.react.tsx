@@ -95,7 +95,7 @@ export function PopoverContent({
       id={id}
       popover={tip ? "manual" : "auto"}
       role={tip ? "tooltip" : "dialog"}
-      aria-labelledby={
+      aria-labeledby={
         tip || props["aria-label"] || !hasTitle(children) ? undefined : `${id}-title`
       }
       data-variant={tip ? "tooltip" : undefined}

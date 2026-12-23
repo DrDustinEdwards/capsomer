@@ -68,7 +68,7 @@ export function RangeSlider({
       ref={root}
       className={className ? `cap-range-slider ${className}` : "cap-range-slider"}
       role="group"
-      aria-labelledby={`${id}-l`}
+      aria-labeledby={`${id}-l`}
     >
       <div className="cap-range-slider-head">
         <span className="cap-range-slider-label" id={`${id}-l`}>

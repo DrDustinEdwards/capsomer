@@ -27,7 +27,7 @@ export interface RestoreEvent {
 
 export interface HistoryListProps {
   entries: HistoryEntry[];
-  labelledBy?: string;
+  labeledBy?: string;
   label?: string;
   user: string;
   // The compare view's path; `?from=<older>&to=<newer>` is added. Before script the pick boxes post
@@ -56,7 +56,7 @@ export interface HistoryListProps {
 
 export function HistoryList({
   entries,
-  labelledBy,
+  labeledBy,
   label,
   user,
   compareBase = "",
@@ -147,8 +147,8 @@ export function HistoryList({
   return (
     <section
       className="cap-hist"
-      aria-labelledby={labelledBy}
-      aria-label={labelledBy ? undefined : label}
+      aria-labeledby={labeledBy}
+      aria-label={labeledBy ? undefined : label}
       data-picked={picked.length}
       data-readonly={readOnly ? "" : undefined}
     >
@@ -195,8 +195,8 @@ export function HistoryList({
         ref={listRef}
         className="cap-rows cap-hist-list"
         role="list"
-        aria-labelledby={labelledBy}
-        aria-label={labelledBy ? undefined : label}
+        aria-labeledby={labeledBy}
+        aria-label={labeledBy ? undefined : label}
         data-cap-primary={primary ? "" : undefined}
       >
         {lines.map((line, li) => {

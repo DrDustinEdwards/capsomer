@@ -227,7 +227,7 @@ export function Combobox(props: ComboboxProps) {
           <Base.Input
             id={inputId}
             className="cap-combobox-input"
-            aria-labelledby={labelId}
+            aria-labeledby={labelId}
             placeholder={placeholder}
             aria-invalid={error != null ? true : undefined}
             aria-describedby={describedBy}

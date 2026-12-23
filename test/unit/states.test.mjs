@@ -22,7 +22,7 @@ const count = (html, re) => (outsideTemplates(html).match(re) ?? []).length;
 
 const EXAMPLES = `<link rel="stylesheet" href="./specimen/x.css" />
 
-<section class="cap-specimen" aria-labelledby="s-a">
+<section class="cap-specimen" aria-labeledby="s-a">
   <h2 id="s-a">A</h2>
   <pre>  keep
     this</pre>

@@ -35,7 +35,7 @@ export function Hero(props: HeroProps) {
     <section
       id={id}
       className={className ? `cap-hero ${className}` : "cap-hero"}
-      aria-labelledby={titleId}
+      aria-labeledby={titleId}
       data-align={align === "center" ? "center" : undefined}
       data-aside={aside ? "" : undefined}
     >

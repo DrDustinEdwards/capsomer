@@ -18,7 +18,7 @@ replaces:
 ## Usage
 
 ```html
-<nav class="cap-series" aria-labelledby="series">
+<nav class="cap-series" aria-labeledby="series">
   <h2 class="cap-series-title" id="series">Part 2 of 3: <a href="/writing/series/field-notes">Field notes</a></h2>
   <ol class="cap-series-parts">
     <li><a href="/writing/field-notes-1">Field notes, part 1</a></li>

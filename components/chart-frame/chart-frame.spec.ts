@@ -26,8 +26,8 @@ eachTheme((theme) => {
     // areas. axe's target-size reads them as pointer targets, and at 320px whether it flags one
     // depends on how much of it the open menu covers, so they are left out of this scan. The
     // page-wide scan above still checks them.
-    await expectNoAxeViolations(page, "section[aria-labelledby='s-narrow']", {
-      exclude: "section[aria-labelledby='s-narrow'] .enarratio-points",
+    await expectNoAxeViolations(page, "section[aria-labeledby='s-narrow']", {
+      exclude: "section[aria-labeledby='s-narrow'] .enarratio-points",
     });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

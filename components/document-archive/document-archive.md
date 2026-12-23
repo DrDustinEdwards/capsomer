@@ -26,7 +26,7 @@ replaces:
       <h2 class="cap-archive-title" id="cat-programs">Programs</h2>
       <a class="cap-archive-more" href="/archive/programs">All 24 programs</a>
     </div>
-    <ul class="cap-rows" data-cap="row-list" role="list" aria-labelledby="cat-programs">
+    <ul class="cap-rows" data-cap="row-list" role="list" aria-labeledby="cat-programs">
       <li class="cap-row">
         <div class="cap-row-title"><a href="/archive/programs/fall-2026" aria-describedby="r1-detail">Fall 2026 program</a></div>
         <p class="cap-row-detail" id="r1-detail">Fall 2026 · Editor: Sam Lee</p>
@@ -74,6 +74,6 @@ replaces:
 | Enter | Follows the focused link |
 | `j`, `k` | Move between the rows of a category's list (row-list) |
 
-- Each category's list is named by its heading (`aria-labelledby`); a lone list takes `label`.
+- Each category's list is named by its heading (`aria-labeledby`); a lone list takes `label`.
 - The pager is a `nav` named "More in <category>", in the same row as Download; its links carry `rel="prev"` and `rel="next"`.
 - Contrast: the empty line, the size and the direction words in `--muted` (4.5:1), the titles in `--accent-text`.

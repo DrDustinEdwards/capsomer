@@ -21,8 +21,8 @@ replaces:
 <article class="cap-legal">
   <header class="cap-legal-head"><h1 class="cap-legal-title">Privacy policy</h1>
     <p class="cap-legal-updated">Last updated <time datetime="2026-11-11">November 11, 2026</time></p></header>
-  <nav class="cap-legal-contents" aria-labelledby="c"><h2 id="c" class="cap-legal-contents-title">Contents</h2><ol><li><a href="#what-we-keep">What we keep</a></li></ol></nav>
-  <ol class="cap-legal-sections"><li><section aria-labelledby="what-we-keep"><h2 id="what-we-keep" class="cap-legal-section-title"><span class="cap-legal-num">1.</span> What we keep</h2><div class="cap-legal-body">...</div></section></li></ol>
+  <nav class="cap-legal-contents" aria-labeledby="c"><h2 id="c" class="cap-legal-contents-title">Contents</h2><ol><li><a href="#what-we-keep">What we keep</a></li></ol></nav>
+  <ol class="cap-legal-sections"><li><section aria-labeledby="what-we-keep"><h2 id="what-we-keep" class="cap-legal-section-title"><span class="cap-legal-num">1.</span> What we keep</h2><div class="cap-legal-body">...</div></section></li></ol>
 </article>
 ```
 

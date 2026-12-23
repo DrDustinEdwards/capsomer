@@ -43,7 +43,7 @@ replaces:
     <div class="cap-media-main">
       <div class="cap-media-toolbar">
         <div class="cap-field cap-media-search"><label class="cap-sr-only" for="q">Search files</label><input class="cap-input" type="search" id="q" data-cap-part="search" /></div>
-        <div class="cap-chips" data-cap="chips" data-cap-part="filters" role="group" aria-labelledby="f-l">…
+        <div class="cap-chips" data-cap="chips" data-cap-part="filters" role="group" aria-labeledby="f-l">…
           <button class="cap-chip" aria-pressed="false" data-value="unattached">Unattached <span class="cap-chip-count">3</span></button> <!-- unattached, no-alt, large --></div>
         <fieldset class="cap-seg" data-cap-part="view">…radios "library" and "bin", with <span data-cap-count="library"> and "bin"…</fieldset>
         <fieldset class="cap-seg" data-cap-part="sort">…radios "added" (Newest), "name" (A to Z), "size" (Largest)…</fieldset>
@@ -53,12 +53,12 @@ replaces:
       <div class="cap-bulk" data-cap="bulk-bar" data-cap-list="tiles" role="region" aria-label="Bulk actions" hidden>…</div>
       <p class="cap-media-count" role="status">24 files</p>
       <div id="tiles">
-        <section class="cap-media-group" aria-labelledby="g1"><h2 class="cap-media-group-title" id="g1">September 2026 <span class="cap-media-group-count">6 on this page</span></h2>
+        <section class="cap-media-group" aria-labeledby="g1"><h2 class="cap-media-group-title" id="g1">September 2026 <span class="cap-media-group-count">6 on this page</span></h2>
           <ul class="cap-media-grid" role="list" aria-label="Files, September 2026">…tiles…</ul></section>
       </div>
       <div class="cap-media-empty" hidden>…one .cap-empty per cause, each with data-cap-empty="search|filter|library|bin" and hidden…</div>
     </div>
-    <dialog class="cap-dialog cap-media-inspector" data-cap="media-inspector" data-placement="right" data-size="md" id="ins" aria-labelledby="ins-title" open>
+    <dialog class="cap-dialog cap-media-inspector" data-cap="media-inspector" data-placement="right" data-size="md" id="ins" aria-labeledby="ins-title" open>
       <div class="cap-dialog-header" data-divider><h2 class="cap-dialog-title cap-media-title" id="ins-title" data-cap-part="title">launch-hero.jpg</h2><p class="cap-dialog-description" data-cap-part="subtitle">JPEG · 412 kB · 1600 by 900</p></div>
       <form class="cap-dialog-body cap-media-form" method="post" action="/admin/media/save" data-cap-part="form">
         <input type="hidden" name="key" value="media/launch-hero.jpg" data-cap-part="key" />

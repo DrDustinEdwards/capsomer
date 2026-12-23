@@ -18,7 +18,7 @@ replaces:
 ## Usage
 
 ```html
-<form class="cap-tags" data-cap="tag-group" role="group" aria-labelledby="tags-l" data-cap-then="#tags-add" method="post">
+<form class="cap-tags" data-cap="tag-group" role="group" aria-labeledby="tags-l" data-cap-then="#tags-add" method="post">
   <span class="cap-tags-label" id="tags-l">Tags</span>
   <ul class="cap-tags-list">
     <li class="cap-tag" data-value="monitoring">

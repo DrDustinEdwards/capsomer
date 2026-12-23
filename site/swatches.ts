@@ -68,7 +68,7 @@ export function renderColors(d: Data): string {
       .join("")}</tr>`;
   const families = names
     .map(
-      (f) => `<section class="sw-family" aria-labelledby="fam-${esc(f)}">
+      (f) => `<section class="sw-family" aria-labeledby="fam-${esc(f)}">
     <h2 id="fam-${esc(f)}">${esc(f[0]?.toUpperCase() + f.slice(1))} <code>${esc(d.families[f]?.seed ?? "")}</code></h2>
     <div class="cap-table-wrap" role="region" tabindex="0" aria-label="${esc(f)} scale">
       <table class="cap-table sw-scale"><thead><tr><th scope="col">Theme</th>${steps.map((s) => `<th scope="col"><span class="sw-n">${s}</span>${JOBS[s] ? `<span class="sw-job">${JOBS[s]}</span>` : ""}</th>`).join("")}</tr></thead>

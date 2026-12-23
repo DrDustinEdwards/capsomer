@@ -17,7 +17,7 @@ replaces:
 ## Usage
 
 ```html
-<form class="cap-inline-confirm" method="post" aria-labelledby="q1">
+<form class="cap-inline-confirm" method="post" aria-labeledby="q1">
   <input type="hidden" name="_action" value="remove" />
   <span class="cap-inline-confirm-question" id="q1">Remove Sam Lee?</span>
   <span class="cap-inline-confirm-actions">
@@ -35,4 +35,4 @@ replaces:
 | Enter on Cancel | Closes it; focus back on the first button |
 | Enter on the confirm | Sends the form |
 
-The open form is named by its question (`aria-labelledby`). Screen readers: no manual NVDA or VoiceOver run, by decision (2026-11-07); the automated browser checks and a front-end review stand in. Automated: see the site's Tests page.
+The open form is named by its question (`aria-labeledby`). Screen readers: no manual NVDA or VoiceOver run, by decision (2026-11-07); the automated browser checks and a front-end review stand in. Automated: see the site's Tests page.

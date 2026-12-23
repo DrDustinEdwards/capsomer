@@ -22,7 +22,7 @@ replaces:
   <span class="cap-meter-label" id="req-l">Worker requests</span>
   <span class="cap-status" data-tone="warn">[warning glyph]Near the limit</span>
   <span class="cap-meter-value">78,000 of 100,000</span>
-  <span class="cap-meter-bar" role="meter" aria-labelledby="req-l"
+  <span class="cap-meter-bar" role="meter" aria-labeledby="req-l"
         aria-valuemin="0" aria-valuemax="100000" aria-valuenow="78000"
         aria-valuetext="78,000 of 100,000 requests today. Warning: near the limit."
         data-threshold="75000" data-projected="91000"><span class="cap-meter-fill"></span></span>

@@ -18,9 +18,9 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-newsletter" aria-labelledby="nl-title">          <!-- data-variant="plain" -->
+<section class="cap-newsletter" aria-labeledby="nl-title">          <!-- data-variant="plain" -->
   <h2 class="cap-newsletter-title" id="nl-title">Newsletter</h2>
-  <form class="cap-newsletter-form" method="post" action="/subscribe" aria-labelledby="nl-title">
+  <form class="cap-newsletter-form" method="post" action="/subscribe" aria-labeledby="nl-title">
     <div class="cap-newsletter-row">
       <label class="cap-sr-only" for="nl-email">Email address</label>
       <input id="nl-email" class="cap-input" type="email" name="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" />

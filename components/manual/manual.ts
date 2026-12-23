@@ -117,7 +117,7 @@ export function leaderIndexHtml(rows: readonly LeaderRow[]): string {
     .join("\n")}\n</ol>`;
 }
 
-/** A cue card: the strip (two parts), a title with its id (the section's aria-labelledby), and its lines. */
+/** A cue card: the strip (two parts), a title with its id (the section's aria-labeledby), and its lines. */
 export function cueCardHtml(options: {
   id: string;
   strip: readonly [string, string];
@@ -129,7 +129,7 @@ export function cueCardHtml(options: {
   note?: string;
 }): string {
   const { id, strip, title, lines, className, note } = options;
-  return `<section class="cap-cue${className ? ` ${esc(className)}` : ""}" aria-labelledby="${esc(id)}">\n<p class="cap-cue-strip"><span>${esc(strip[0])}</span><span>${esc(strip[1])}</span></p>\n<h2 class="cap-cue-title" id="${esc(id)}">${esc(title)}</h2>\n<ul class="cap-cue-lines">\n${lines
+  return `<section class="cap-cue${className ? ` ${esc(className)}` : ""}" aria-labeledby="${esc(id)}">\n<p class="cap-cue-strip"><span>${esc(strip[0])}</span><span>${esc(strip[1])}</span></p>\n<h2 class="cap-cue-title" id="${esc(id)}">${esc(title)}</h2>\n<ul class="cap-cue-lines">\n${lines
     .map(
       ({ name, value }) =>
         `<li><span class="cap-cue-name">${esc(name)}</span><span class="cap-cue-value">${esc(value)}</span></li>`,

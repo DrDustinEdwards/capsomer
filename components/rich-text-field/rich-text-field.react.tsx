@@ -223,7 +223,7 @@ export function RichTextField({
         data-lines={lines}
         role="textbox"
         aria-multiline={lines === "multi"}
-        aria-labelledby={labelId}
+        aria-labeledby={labelId}
         aria-describedby={described}
         aria-invalid={hasError ? true : undefined}
         aria-required={required || undefined}

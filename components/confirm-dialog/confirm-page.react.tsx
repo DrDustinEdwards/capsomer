@@ -18,7 +18,7 @@ export interface ConfirmFormProps {
   "data-cap": string;
   action?: string;
   method: "post" | "get";
-  "aria-labelledby": string;
+  "aria-labeledby": string;
   "aria-describedby"?: string;
   children: ReactNode;
 }
@@ -183,7 +183,7 @@ export function ConfirmPage({
     "data-cap": "confirm-page",
     action,
     method,
-    "aria-labelledby": `${id}-title`,
+    "aria-labeledby": `${id}-title`,
     "aria-describedby": described,
     children: parts,
   };

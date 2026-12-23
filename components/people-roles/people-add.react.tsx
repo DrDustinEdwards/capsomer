@@ -37,7 +37,7 @@ export function AddForm({
       data-cap="field"
       method="post"
       action={action}
-      aria-labelledby={`${id}-add`}
+      aria-labeledby={`${id}-add`}
     >
       <Hidden fields={{ intent: "add" }} />
       <Sub id={`${id}-add`}>Add a person</Sub>

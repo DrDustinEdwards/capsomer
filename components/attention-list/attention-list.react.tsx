@@ -173,7 +173,7 @@ export function AttentionList(props: AttentionListProps) {
   const empty = arranged.problems.length === 0 && arranged.more.length === 0;
 
   return (
-    <section className="cap-attention" aria-labelledby={`${id}-h`} aria-busy={reading || undefined}>
+    <section className="cap-attention" aria-labeledby={`${id}-h`} aria-busy={reading || undefined}>
       <header className="cap-attention-head">
         <Heading id={`${id}-h`} className="cap-attention-title">
           {title}
@@ -198,7 +198,7 @@ export function AttentionList(props: AttentionListProps) {
         </p>
       ) : null}
       {!empty || arranged.notices.length ? (
-        <RowList labelledBy={`${id}-h`} primary={primary}>
+        <RowList labeledBy={`${id}-h`} primary={primary}>
           {arranged.problems.map(entry)}
           {arranged.more.length ? (
             <>
@@ -411,7 +411,7 @@ export function NeedsList<G extends string = string>({
                 </Pill>
                 <span className="cap-need-count">{group.length}</span>
               </h3>
-              <ul className="cap-need-rows" role="list" aria-labelledby={`${noteId}-${u}`}>
+              <ul className="cap-need-rows" role="list" aria-labeledby={`${noteId}-${u}`}>
                 {group.map((n) => (
                   <NeedRow
                     key={n.id}

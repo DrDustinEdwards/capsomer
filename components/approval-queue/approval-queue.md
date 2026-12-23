@@ -19,10 +19,10 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-mq cap-approvals" data-cap="approval-queue" aria-labelledby="aq-h">
+<section class="cap-mq cap-approvals" data-cap="approval-queue" aria-labeledby="aq-h">
   <h2 class="cap-approvals-title" id="aq-h">Waiting on you</h2>
   <div class="cap-mq-head"><p class="cap-mq-summary" role="status">2 waiting: 1 awaiting approval, 1 held by the check</p></div>
-  <ul class="cap-rows cap-mq-list" role="list" aria-labelledby="aq-h" data-cap-primary>
+  <ul class="cap-rows cap-mq-list" role="list" aria-labeledby="aq-h" data-cap-primary>
     <li class="cap-row cap-mq-row" data-id="p-2">
       <span class="cap-row-status" id="p-2-s"><span class="cap-status" data-tone="warn"><svg aria-hidden="true">...</svg>Held by the check</span></span>
       <div class="cap-row-title"><button type="button" aria-expanded="true" aria-controls="p-2-more" aria-describedby="p-2-s p-2-d">Example Co on X</button></div>

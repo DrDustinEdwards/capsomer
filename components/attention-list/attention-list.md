@@ -21,13 +21,13 @@ replaces:
 ## Usage
 
 ```html
-<section class="cap-attention" data-cap="attention-list" aria-labelledby="att-h">
+<section class="cap-attention" data-cap="attention-list" aria-labeledby="att-h">
   <header class="cap-attention-head">
     <h2 id="att-h" class="cap-attention-title">Needs attention</h2>
     <span class="cap-attention-count">5 problems</span>
     <span class="cap-attention-src">Worst first. Read <time datetime="...">40 seconds ago</time></span>
   </header>
-  <ul class="cap-rows" data-cap="row-list" role="list" aria-labelledby="att-h" data-cap-primary>
+  <ul class="cap-rows" data-cap="row-list" role="list" aria-labeledby="att-h" data-cap-primary>
     <li class="cap-row" data-tone="crit">
       <span class="cap-row-status" id="r1-s"><span class="cap-status" data-tone="crit">[glyph]Critical</span></span>
       <div class="cap-row-title"><a href="/sites/web" aria-describedby="r1-s r1-d">example.com is not answering</a></div>

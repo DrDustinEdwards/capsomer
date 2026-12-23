@@ -25,17 +25,17 @@ replaces:
             data-variant="secondary" aria-disabled="true" aria-describedby="pg-sum">Publish blocked</button>
   </div>
 
-  <section class="cap-gate" data-cap="publish-gate" id="pg" data-state="blocked" aria-labelledby="pg-h">
+  <section class="cap-gate" data-cap="publish-gate" id="pg" data-state="blocked" aria-labeledby="pg-h">
     <header class="cap-gate-head">
       <h2 class="cap-gate-title" id="pg-h">Publish checks</h2>
       <p class="cap-gate-summary" id="pg-sum" role="status" aria-live="polite" aria-atomic="true" data-cap-part="summary">
         <span class="cap-status" data-tone="crit">[critical glyph]Blocked</span>: 2 required checks failing on example.com
       </p>
     </header>
-    <ul class="cap-rows cap-gate-all" data-cap="row-list" role="list" aria-labelledby="pg-h">
+    <ul class="cap-rows cap-gate-all" data-cap="row-list" role="list" aria-labeledby="pg-h">
       <li class="cap-gate-section" data-section="sites">
         <h3 class="cap-gate-group-title" id="pg-g-sites">Destination</h3>
-        <ul class="cap-gate-section-rows" role="list" aria-labelledby="pg-g-sites">
+        <ul class="cap-gate-section-rows" role="list" aria-labeledby="pg-g-sites">
           <li class="cap-row cap-gate-site" id="pg-s-example" data-site="example" data-name="example.com" data-live-url="https://example.com/blog/why-the-editor-waits" data-state="blocked" data-first data-tone="crit">
             <span class="cap-row-status" id="pg-s-example-s">[status]Blocked</span>
             <div class="cap-row-title"><span class="cap-gate-site-name">example.com</span></div>
@@ -48,7 +48,7 @@ replaces:
       </li>
       <li class="cap-gate-section" data-section="required">
         <h3 class="cap-gate-group-title" id="pg-g-req">Required, 2 failing</h3>
-        <ul class="cap-gate-section-rows" role="list" aria-labelledby="pg-g-req">
+        <ul class="cap-gate-section-rows" role="list" aria-labeledby="pg-g-req">
           <li class="cap-row cap-check" id="pg-c-alt" data-check="alt" data-name="Alt text" data-required data-ok="false"
               data-cause="The cover image has no alt text" data-pass="Every image has alt text"
               data-href="#field-alt" data-fix="Describe what the image shows, in a sentence." data-order="0" data-tone="crit">

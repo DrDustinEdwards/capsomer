@@ -484,7 +484,7 @@ eachTheme((theme) => {
     await library(page, theme);
     const order = () =>
       page
-        .locator("section[aria-labelledby=library-g-september] .cap-media-tile")
+        .locator("section[aria-labeledby=library-g-september] .cap-media-tile")
         .evaluateAll((els) => els.map((e) => e.getAttribute("data-label")));
     expect((await order()).slice(0, 3)).toEqual(["capsid-walkthrough.png", "scan-0042.png", FOX]);
     await page.getByRole("radio", { name: "A to Z" }).check({ force: true });

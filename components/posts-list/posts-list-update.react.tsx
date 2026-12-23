@@ -111,7 +111,7 @@ export function PostScheduledUpdate({
     <section
       className="cap-posts-update-view"
       data-cap="posts-list"
-      aria-labelledby={`${uid}-h`}
+      aria-labeledby={`${uid}-h`}
       ref={intents.setRoot}
       onSubmit={intents.onSubmit}
     >

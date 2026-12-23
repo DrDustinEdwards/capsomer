@@ -22,7 +22,7 @@ replaces:
 <!-- Import capsomer/admin-list.css with table, filter-bar, pagination, bulk-bar, field, select and empty. The list composes their markup. -->
 <div class="cap-admin-list">
   <form class="cap-filter-bar cap-admin-list-bar" role="search" aria-label="Find registrations" method="get">[search box, filters, Apply, Clear filters, count]</form>
-  <div class="cap-table-wrap cap-admin-list-table" data-reflow role="region" tabindex="0" aria-labelledby="regs-caption">
+  <div class="cap-table-wrap cap-admin-list-table" data-reflow role="region" tabindex="0" aria-labeledby="regs-caption">
     <table class="cap-table">
       <caption id="regs-caption" class="cap-sr-only">Registrations</caption>
       <thead>

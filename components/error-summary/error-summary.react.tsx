@@ -25,7 +25,7 @@ export function ErrorSummary({ errors, title = "There is a problem" }: ErrorSumm
       data-cap="error-summary"
       tabIndex={-1}
       role="alert"
-      aria-labelledby={titleId}
+      aria-labeledby={titleId}
       hidden={errors.length === 0}
       ref={ref}
     >
