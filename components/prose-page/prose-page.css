@@ -18,9 +18,10 @@
     font-family: var(--cap-prose-page-title-face, var(--display));
     font-size: var(--cap-prose-page-title-size, var(--title-display));
     font-weight: var(--cap-prose-page-title-weight, var(--weight-title));
-    line-height: var(--cap-prose-page-title-leading, var(--leading-tight));
+    font-stretch: var(--title-stretch);
+    line-height: var(--cap-prose-page-title-leading, var(--title-leading, var(--leading-tight)));
     letter-spacing: var(--cap-prose-page-title-tracking, var(--tracking-snug));
-    text-transform: var(--cap-prose-page-title-case, none);
+    text-transform: var(--cap-prose-page-title-case, var(--title-case));
     text-wrap: var(--cap-prose-page-title-wrap, balance);
     overflow-wrap: anywhere;
   }

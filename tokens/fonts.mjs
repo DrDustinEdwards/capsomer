@@ -193,16 +193,39 @@ const FACES = [
     weight: "500",
     use: "Foxhound's figures and labels, weight 500",
   },
+  {
+    family: "Archivo",
+    file: "archivo-latin-wdth-normal.woff2",
+    sha256: "5eaec22530577af178c470f15b640081ad17118cde8cb7c58d7985def15358c1",
+    weight: "400 900",
+    stretch: "62% 100%",
+    use: "Foxing's face (its SITES entry names it): the UI at normal width, headlines condensed to 62% (--title-stretch). Fontsource 5.3.1's latin file with both axes, its weight cut to 400 to 900 and its width to 62 to 100, what Foxing sets (scripts/narrow-font.py): 61.8 KB where the whole file was 90.1 KB",
+  },
+  {
+    family: "Literata",
+    file: "literata-latin-wght-normal.woff2",
+    sha256: "78b2f3f6431799b7f1eb4b49140737bc84efc5fb7d8c18f5a6279456e1e48c59",
+    weight: "400 700",
+    use: "Foxing's book text (--prose), and nothing else. Fontsource 5.3.1's latin weight file, cut to 400 to 700 (scripts/narrow-font.py)",
+  },
+  {
+    family: "Literata",
+    file: "literata-latin-wght-italic.woff2",
+    sha256: "c0c5a2c571c2185f16f5116dfd655be983aee02b80e51e4f6a5a7182ee6fc84d",
+    weight: "400 700",
+    style: "italic",
+    use: "Foxing's book text in italic",
+  },
 ];
 
 const UNICODE_RANGE =
   "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD";
 
-function face({ family, file, weight, style = "normal", unicodeRange = UNICODE_RANGE }) {
+function face({ family, file, weight, stretch, style = "normal", unicodeRange = UNICODE_RANGE }) {
   return `@font-face {
   font-family: "${family}";
   font-style: ${style};
-  font-weight: ${weight};
+  font-weight: ${weight};${stretch ? `\n  font-stretch: ${stretch};` : ""}
   font-display: optional;
   src: url("../fonts/${file}") format("woff2");
   unicode-range: ${unicodeRange};

@@ -152,7 +152,7 @@
   flex-wrap: wrap;
 
   & a {
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-pill);
     background: var(--accent-soft);
     color: var(--accent-text);
     font-size: var(--fs-detail);

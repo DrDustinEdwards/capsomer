@@ -18,7 +18,7 @@
     min-block-size: var(--target);
     padding: 0 var(--pad-x);
     border: var(--line-w) solid var(--line);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-pill);
     background: var(--surface);
     color: var(--muted);
     font: inherit;

@@ -33,6 +33,7 @@
   --radius-xl: 14px;
   --radius-xl-5: 16px;
   --radius-full: 999px;
+  --radius-pill: var(--radius-full);
   /* type */
   --fs-h3: 1.125rem;
   --fs-h2: 1.375rem;
@@ -49,6 +50,8 @@
   --mono-size: 0.75rem;
   --text-strong: 600;
   --title-weight: var(--weight-heading);
+  --title-stretch: normal;
+  --title-case: none;
   --title-1: 2.25rem;
   --display-1: 4.5rem;
   --display-2: 3.75rem;

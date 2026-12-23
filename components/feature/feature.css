@@ -38,7 +38,9 @@
     font-family: var(--display);
     font-size: var(--fs-h2);
     font-weight: var(--weight-heading);
-    line-height: var(--leading-tight);
+    font-stretch: var(--title-stretch);
+    line-height: var(--title-leading, var(--leading-tight));
+    text-transform: var(--title-case);
     overflow-wrap: anywhere;
     text-wrap: balance;
   }

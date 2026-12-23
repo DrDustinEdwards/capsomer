@@ -144,7 +144,7 @@
     min-block-size: max(var(--target), 26px);
     padding: 0 var(--pad-x);
     border: var(--line-w) solid var(--ring);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-pill);
     background: var(--accent-soft);
     color: var(--accent-text);
     font: var(--weight-semibold) var(--fs-detail) / var(--leading-tight) var(--ui);

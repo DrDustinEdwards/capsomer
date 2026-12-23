@@ -5,7 +5,8 @@
   /* A title that is not a component's: the display face at one of six sizes, 1 the largest
      (--title-1 to --title-6, 2.25rem to 1rem), at --title-weight (the heading weight). The size is
      the look, the element is the outline: an h2 may wear size 1. Each step has its own leading,
-     tighter as the size grows. */
+     tighter as the size grows. Sizes 1 to 3 are headlines: they take the site's headline width, case
+     and leading (--title-stretch, --title-case, --title-leading), which change nothing until a site sets them. */
   .cap-title {
     margin: 0;
     font-family: var(--display);
@@ -15,15 +16,21 @@
     color: var(--text);
     &[data-size="1"] {
       font-size: var(--title-1);
-      line-height: var(--leading-tight);
+      font-stretch: var(--title-stretch);
+      line-height: var(--title-leading, var(--leading-tight));
+      text-transform: var(--title-case);
     }
     &[data-size="2"] {
       font-size: var(--title-2);
-      line-height: var(--leading-tight);
+      font-stretch: var(--title-stretch);
+      line-height: var(--title-leading, var(--leading-tight));
+      text-transform: var(--title-case);
     }
     &[data-size="3"] {
       font-size: var(--title-3);
-      line-height: var(--leading-tight);
+      font-stretch: var(--title-stretch);
+      line-height: var(--title-leading, var(--leading-tight));
+      text-transform: var(--title-case);
     }
     &[data-size="5"] {
       font-size: var(--title-5);

@@ -30,7 +30,7 @@
     margin: 0;
     padding: 0 calc(var(--pad-x) - 1px);
     border: var(--line-w) solid var(--line-strong);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-pill);
     background: var(--surface);
     color: var(--muted);
     font-family: var(--ui);

@@ -11,6 +11,8 @@ only drops glyphs.
 
 The network's cuts, from Fontsource 5.3.0's files:
   Inter: inter-latin-opsz-normal.woff2 wght=300:800 opsz=14 -> fonts/inter-latin-wght-normal.woff2
+  Archivo (Fontsource 5.3.1): archivo-latin-wdth-normal.woff2 wght=400:900 wdth=62:100 -> fonts/archivo-latin-wdth-normal.woff2
+  Literata (Fontsource 5.3.1): literata-latin-wght-normal.woff2 wght=400:700, and the italic file the same
   Overpass: overpass-latin-wght-normal.woff2 wght=600:700 --unicodes=U+0020-007E,U+00A0,U+00B7,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2190-2193
 """
 
