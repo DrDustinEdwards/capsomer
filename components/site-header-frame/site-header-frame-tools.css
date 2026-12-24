@@ -43,7 +43,7 @@
     stroke-width: var(--header-icon-stroke, 1.6);
   }
 
-  /* Every icon control: a 36px target, an 18px glyph from the family's icon set (24 box, 1.6
+  /* Every icon control: a 36px box, --target (44px on touch) where that is larger, an 18px glyph from the family's icon set (24 box, 1.6
      stroke), a name and a tip naming it and its key. The theme button wears this too. A site sets
      its own size, glyph, stroke and fill with --header-icon-size, --header-icon-glyph, --header-icon-stroke
      and --header-icon-bg. */
@@ -52,8 +52,8 @@
     display: inline-grid;
     place-items: center;
     flex: none;
-    inline-size: var(--header-icon-size, 36px);
-    block-size: var(--header-icon-size, 36px);
+    inline-size: var(--header-icon-size, max(36px, var(--target)));
+    block-size: var(--header-icon-size, max(36px, var(--target)));
     padding: 0;
     border: var(--icon-border) solid var(--header-line);
     border-radius: var(--icon-radius);
@@ -158,7 +158,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-block-size: 36px;
+    min-block-size: max(36px, var(--target));
     padding: 0 var(--space-2);
     border-radius: var(--radius-m);
     color: var(--header-fg);
