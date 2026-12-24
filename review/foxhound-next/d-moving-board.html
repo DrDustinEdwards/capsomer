@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foxhound home page, moving board mock</title>
+<style>
+:root{--ground:#f7f6f2;--text:#141512;--muted:#6b6c66;--line:#d9d8d0;--amber:#e5a93c;--board:#121310;--tile:#22241f;--tiletext:#f4f3ec;--dim:#8c8d85;--ok:#5fd07c;
+--blue:#3b6fe0;--purple:#8a63e6;--orange:#e07a1f;--red:#e0483f;--pink:#d94f93;--gray:#8a8b84}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.nav{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:18px 20px;font-weight:700}
+.nav span:last-child{font-weight:500;font-size:14px;color:var(--muted)}
+.wrap{max-width:1100px;margin:0 auto;padding:8px 16px 80px}
+.board{background:var(--board);color:var(--tiletext);border-radius:6px;padding:18px 16px 16px;box-shadow:0 18px 40px -22px rgba(0,0,0,.55)}
+.top{display:flex;justify-content:space-between;align-items:center;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--dim);margin-bottom:14px}
+.clock{display:flex;align-items:center;gap:8px}
+.rows{display:grid;gap:7px}
+.row{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px 10px;align-items:center}
+.disc{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 system-ui;color:#fff}
+.flap{display:flex;gap:2px;flex-wrap:nowrap;overflow:hidden}
+.t{width:15px;height:24px;background:var(--tile);border-radius:2px;display:grid;place-items:center;font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--tiletext);position:relative;flex:none}
+.t::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.t.f{animation:flip .16s linear}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.06);filter:brightness(.6)}100%{transform:scaleY(1)}}
+.st{display:flex;align-items:center;gap:7px;font:700 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;min-width:92px;justify-content:flex-end;color:var(--dim)}
+.st i{width:9px;height:9px;background:var(--dim);display:block;transition:background .3s}
+.st.paid{color:var(--ok)}.st.paid i{background:var(--ok)}
+.st.work{color:var(--tiletext)}.st.work i{background:var(--amber)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #2e302a}
+.sum div{min-width:0}
+.sum small{display:block;font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--dim);margin-bottom:8px}
+.sum .flap .t{width:17px;height:30px;font-size:16px}
+.sum .rec .t{color:var(--ok)}
+.note{font:500 11px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);margin-top:12px}
+h1{font-size:clamp(38px,9vw,76px);line-height:1;letter-spacing:-.03em;margin:44px 0 16px;font-weight:700;max-width:13ch}
+.lead{font-size:17px;line-height:1.5;color:#3d3e39;max-width:46ch;margin:0 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.b{background:var(--amber);color:#141512;font-weight:700;padding:14px 20px;border-radius:3px;text-decoration:none;font-size:15px}
+.l{color:var(--text);font-weight:600;font-size:15px;text-decoration:none;border-bottom:2px solid var(--text);padding-bottom:2px}
+.again{margin-top:26px;background:none;border:1px solid var(--line);padding:8px 12px;font:500 13px system-ui;color:var(--muted);border-radius:3px}
+@media (max-width:799px){.t{width:12px;height:22px;font-size:11px}.row{grid-template-columns:22px minmax(0,1fr) auto;gap:8px}.disc{width:22px;height:22px;font-size:11px}.st{min-width:74px;font-size:10px;letter-spacing:.06em;gap:5px}.sum{gap:8px}.sum .flap .t{width:12px;height:24px;font-size:12px}.sum small{font-size:9px}.board{padding:16px 14px}}
+@media (min-width:800px){.wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center;padding-top:40px}.copy{order:-1}h1{margin-top:0}.t{width:17px;height:27px;font-size:14px}.board{padding:22px}}
+@media (prefers-reduced-motion:reduce){.t.f{animation:none}}
+</style>
+</head>
+<body>
+<div class="nav"><span>foxhound</span><span>Mock: top of the home page</span></div>
+<div class="wrap">
+  <div>
+    <div class="board" aria-label="Six sample failed payments and what Foxhound does with each over 30 days">
+      <div class="top"><span>FAILED PAYMENTS</span><span class="clock">AFTER <span class="flap" id="clock"></span></span></div>
+      <div class="rows" id="rows"></div>
+      <div class="sum">
+        <div class="rec"><small>RECOVERED</small><span class="flap" id="rec"></span></div>
+        <div><small>FEE 20%</small><span class="flap" id="fee"></span></div>
+        <div><small>YOU KEEP</small><span class="flap" id="keep"></span></div>
+      </div>
+      <p class="note">Six sample payments, one per decline type. Suspected fraud is never retried.</p>
+    </div>
+  </div>
+  <div class="copy">
+    <h1>You pay when you recover. Not before.</h1>
+    <p class="lead">Foxhound wins back the failed payments that Stripe does not recover. 20% of what it recovers. Anything Stripe would have recovered on its own is free.</p>
+    <div class="btns"><a class="b" href="#">Install from Stripe</a><a class="l" href="#">Try the demo</a></div>
+    <button class="again" id="again">Play again</button>
+  </div>
+</div>
+<script>
+const C={S:"var(--blue)",N:"var(--purple)",E:"var(--orange)",F:"var(--red)",R:"var(--pink)",U:"var(--gray)"};
+const W=15;
+const rows=[
+ {k:"S",amt:149,steps:{0:["DECLINED","FAILED"],1:["RETRY 4H","WORKING"],2:["EMAIL 5H","WORKING"],4:["RETRY DAY 2","PAID"]}},
+ {k:"N",amt:49,steps:{0:["DECLINED","FAILED"],1:["RETRY 4H","PAID"]}},
+ {k:"E",amt:299,steps:{0:["DECLINED","FAILED"],1:["EMAIL 1H","WORKING"],5:["EMAIL DAY 3","PAID"]}},
+ {k:"F",amt:89,steps:{0:["DECLINED","FAILED"],1:["EMAIL 2H","WORKING"],5:["EMAIL DAY 3","WORKING"],6:["EMAIL DAY 7","PAID"]}},
+ {k:"R",amt:29,steps:{0:["DECLINED","FAILED"],1:["EMAIL 2H","STOPPED"]}},
+ {k:"U",amt:120,steps:{0:["DECLINED","FAILED"],1:["EMAIL 1H","WORKING"],5:["EMAIL DAY 3","WORKING"],7:["EMAIL DAY 14","PAID"]}},
+];
+const clock=["0H","4H","5H","1 DAY","2 DAYS","3 DAYS","7 DAYS","14 DAYS","30 DAYS"];
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function mk(el,n){el.innerHTML="";for(let i=0;i<n;i++){const t=document.createElement("span");t.className="t";t.textContent=" ";el.appendChild(t)}}
+const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$.";
+function set(el,str,right){const ts=[...el.children];str=right?str.padStart(ts.length):str.padEnd(ts.length);
+ ts.forEach((t,i)=>{const to=str[i];if(t.textContent===to)return;if(still){t.textContent=to;return}
+  let n=2+Math.floor(Math.random()*3);const tick=()=>{t.classList.remove("f");void t.offsetWidth;t.classList.add("f");
+   setTimeout(()=>{t.textContent=n>0?A[Math.floor(Math.random()*A.length)]:to},80);if(n-->0)setTimeout(tick,150)};setTimeout(tick,i*28)})}
+const host=document.getElementById("rows");const els=[];
+rows.forEach(r=>{const d=document.createElement("div");d.className="row";
+ d.innerHTML=`<span class="disc" style="background:${C[r.k]}">${r.k}</span><span class="flap"></span><span class="st"><i></i><b></b></span>`;
+ host.appendChild(d);const f=d.querySelector(".flap");mk(f,W);els.push({f,st:d.querySelector(".st"),b:d.querySelector("b")})});
+const ck=document.getElementById("clock"),rec=document.getElementById("rec"),fee=document.getElementById("fee"),keep=document.getElementById("keep");
+mk(ck,7);mk(rec,7);mk(fee,7);mk(keep,7);
+const money=n=>"$"+n.toFixed(2);
+let timer;
+function frame(s){set(ck,clock[s]);let total=0;
+ rows.forEach((r,i)=>{let cur;for(let j=0;j<=s;j++)if(r.steps[j])cur=r.steps[j];
+  const paid=cur[1]==="PAID";if(paid)total+=r.amt;
+  set(els[i].f,("$"+r.amt).padEnd(5)+cur[0]);
+  els[i].b.textContent=cur[1];els[i].st.className="st"+(paid?" paid":cur[1]==="WORKING"?" work":"")});
+ set(rec,money(total),true);set(fee,money(total*.2),true);set(keep,money(total*.8),true)}
+function play(){clearTimeout(timer);let s=0;const go=()=>{frame(s);if(++s<clock.length)timer=setTimeout(go,s===1?1400:1500)};go()}
+document.getElementById("again").onclick=play;
+if(still)frame(clock.length-1);else play();
+</script>
+</body>
+</html>
