@@ -1,0 +1,240 @@
+Recover the failed payments
+Stripe misses
+
+Foxhound is a Stripe app that goes after them with card retries and emails matched to why each payment failed. It drafts your chargeback responses too. No monthly fee: you pay 20% only on what Foxhound recovers or wins.
+
+Install from Stripe
+↗
+(opens another site)
+Free failed-payment audit
+Recovery queue
+Sample data
+Customer A
+insufficient_funds, step 1 of 4
+$349
+Customer B
+expired_card, step 2 of 4
+$129
+Customer C
+do_not_honor, step 1 of 4
+$599
+CUSTOMER A SEQUENCE
+E1
+R1
+E2
+R2
+E3
+R3
+E4
+Recovered
+$0
+Rate
+0%
+Active
+3
+How it works
+S
+Soft decline
+$149.00 · insufficient_funds · sample
+4 hours
+Card retry
+Declined
+5 hours
+Email to the customer
+Sent
+day 2
+Card retry
+Paid
+Recovered
+$149.00
+Foxhound fee (20%)
+$29.80
+You keep
+$119.20
+Install it from Stripe
+
+Add Foxhound from the Stripe App Marketplace and approve the permissions Stripe lists. It leaves your Stripe Billing settings alone. The security page lists everything it can change.
+
+It works each failed payment
+
+When a payment fails, Foxhound sorts the decline into one of six kinds and follows that kind's schedule of card retries and emails, for up to 30 days. Each email is written for that customer.
+
+You pay 20% of what comes back
+
+Once a month Foxhound bills 20% of the payments it recovered that you have held for 30 days. A payment that never comes back costs nothing, and neither does one Stripe recovers on its own. No minimum, no setup fee.
+
+Inside your Stripe Dashboard
+Home
+Recovered this month, your recovery rate, what is at risk now, and your open disputes.
+Invoice
+What Foxhound is doing to recover that invoice.
+Customer
+That customer's failed payments and disputes, newest first.
+Payment
+The failed payment and any dispute on it. Review the drafted response there and submit it to Stripe.
+Recovery schedules
+1h
+2h
+4h
+5h
+1d
+2d
+3d
+7d
+14d
+21d
+30d
+S
+Soft decline
+: card retry at 4 hours, email at 5 hours, card retry at day 2, email at day 3, email at day 7, email at day 14, card retry at day 21, email at day 30.
+N
+Network error
+: card retry at 4 hours, card retry at day 1, email at day 2, email at day 7, email at day 14, card retry at day 21, email at day 30.
+E
+Expired card
+: email at 1 hour, email at day 3, email at day 7, email at day 14, card retry at day 21, email at day 30.
+F
+Suspected fraud
+: email at 2 hours, email at day 3, email at day 7, email at day 14, email at day 30.
+R
+Revoked authorization
+: email at 2 hours.
+U
+Unclassified decline
+: email at 1 hour, email at day 3, email at day 7, email at day 14, email at day 30.
+
+Card retry
+Email to the customer
+
+Every Stripe decline code falls into one of these kinds. Look up a decline code.
+
+Chargebacks
+Foxhound
+
+Disputes
+
+$129.00 disputed (product not received): Pending review
+
+Evidence due Dec 20
+
+Review response
+The panel on a disputed payment. Sample data.
+
+When a customer disputes a charge, Foxhound drafts the response from the payment's history, Stripe's own signals, and the transaction record.
+
+You read it and submit it, inside Stripe or in Foxhound. Nothing goes to Stripe without you unless you turn on auto-submit.
+
+The fee is 20% of a dispute you win, capped at $500. A dispute you lose costs nothing.
+
+What a Foxhound recovery email looks like
+
+Email generator
+
+Decline type
+Insufficient funds
+Processing failure
+Card needs updating
+Bank flagged the charge
+Generate recovery email
+
+Subject
+
+Your Acme payment didn't go through
+
+Body
+
+Hi Sam,
+
+Your card was declined for your $29.00 Acme subscription on December 12. That usually means the account was short that day, and it often clears on its own.
+
+We'll try the card again in a couple of days, so you don't need to do anything. If you'd rather use a different card, you can change it here:
+https://example.com/update-card
+
+Thanks,
+Acme
+
+An example for a fictional customer. Press the button for one written by AI just now.
+
+What failed payments cost you
+MONTHLY RECURRING REVENUE
+$25,000
+$1k
+$500k
+FAILED SHARE OF MRR (ESTIMATE)
+8%
+0%
+20%
+FOXHOUND RECOVERS OF THE REST (ESTIMATE)
+52%
+0%
+100%
+
+Failed payments per month
+
+8% of MRR, the share you set above
+
+$2,000
+
+Stripe's recovery tools recover
+
+55% average, stripe.com/billing
+
+$1,100
+
+Left after Stripe
+
+What Stripe's own retries did not get back
+
+$900
+
+Foxhound recovers from that
+
+Counted when a Foxhound retry, email click, or card update led to it
+
+$468
+
+Foxhound fee
+
+20% of what Foxhound recovers
+
+-$94
+
+Net revenue retained
+
+Nothing is billed until the recovery has matured for 30 days.
+
++$4,488/yr
+
++$374/mo
+
+The 55% is Stripe's figure (stripe.com/billing). The other two shares are your estimates, not Foxhound results.
+
+Get your actual numbers free
+
+Free audit · No account required · Reads only, disconnects after 5 minutes
+
+Common questions
+Does Foxhound touch my Stripe billing configuration?
+Which failed payments does Foxhound recover?
+What happens if a customer replies to a recovery email?
+What counts as a recovery Foxhound can bill for?
+How does billing work exactly?
+Can I see what the emails look like before they send?
+Can I cancel or pause anytime?
+From the blog
+All articles 
+payment recovery
+Stripe Failed Payment Recovery: The Complete Guide
+decline codes
+Look Up a Stripe Decline Code
+payment recovery
+Dunning Emails for Each Stripe Decline Category
+Recover your failed payments
+
+Install Foxhound from the Stripe App Marketplace. It starts on your next failed payment or dispute. No setup fee, no card.
+
+Install from Stripe
+↗
+(opens another site)
+View Recovery demo 
+View Disputes demo 
