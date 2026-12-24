@@ -73,7 +73,7 @@
       overscroll-behavior: contain;
       background: var(--scrim);
       @supports (backdrop-filter: blur(1px)) {
-        backdrop-filter: blur(var(--blur-s));
+        backdrop-filter: blur(var(--blur-xs));
       }
     }
 
