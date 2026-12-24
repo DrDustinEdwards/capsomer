@@ -252,7 +252,7 @@ export const SCALE = {
     ["opacity-soft", "0.88", "a surface that lets a hint of the page show through"],
   ],
   blur: [
-    ["blur-xs", "2px", "a scrim's light blur"],
+    ["blur-xs", "1px", "a scrim's light blur"],
     ["blur-s", "4px", "a message coming into focus"],
     ["blur-m", "8px", "a docked bar over moving content"],
     ["blur-l", "12px", "a card over a picture"],
