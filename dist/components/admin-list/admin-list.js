@@ -1,0 +1,131 @@
+// The list engine's state half: one admin list read from its address. A search box (`q`), any number of single-choice
+// filters (each its own parameter), a sort (`sort`, `dir`) and a page (`page`). queryList filters, counts, sorts and
+// pages a whole array; a list worked out in SQL states only the shape and reads the same address with readListState.
+// The address is the whole state, so a list can be linked to, survives a reload and works with the back button. A value
+// that is not one of the list's own reads as the default, so a hand-edited address never breaks the page, and the
+// default of each part is left out of the address it writes. Nothing here knows a router or a framework: it takes the
+// URL (or its search parameters) and returns addresses.
+const SEARCH_LIMIT = 80;
+// A filter's default: its first choice.
+const defaultOf = (filter) => filter.options[0]?.value ?? "";
+const paramsOf = (source) => source instanceof URLSearchParams ? source : source.searchParams;
+export function readListState(source, spec) {
+    const params = paramsOf(source);
+    const get = (name) => params.get(name);
+    const filters = {};
+    for (const filter of spec.filters ?? []) {
+        const asked = get(filter.key);
+        filters[filter.key] =
+            filter.options.find((option) => option.value === asked)?.value ?? defaultOf(filter);
+    }
+    const askedSort = get("sort");
+    const sort = askedSort && Object.hasOwn(spec.sorts, askedSort) ? askedSort : spec.sort.key;
+    const asked = get("dir");
+    const dir = asked === "desc" || asked === "asc" ? asked : sort === spec.sort.key ? spec.sort.dir : "asc";
+    const page = Math.max(1, Math.floor(Number(get("page"))) || 1);
+    return { q: (get("q") ?? "").trim().slice(0, SEARCH_LIMIT), filters, sort, dir, page };
+}
+// Whether the list shows less than everything: a search, or a filter off its default.
+export function isNarrowed(state, spec) {
+    return (state.q !== "" ||
+        (spec.filters ?? []).some((filter) => state.filters[filter.key] !== defaultOf(filter)));
+}
+function compare(a, b) {
+    if (a === b)
+        return 0;
+    if (a === null)
+        return 1;
+    if (b === null)
+        return -1;
+    if (typeof a === "number" && typeof b === "number")
+        return a - b;
+    return String(a).localeCompare(String(b), "en", { sensitivity: "base", numeric: true });
+}
+// The address of the list with some parts changed; a changed search, filter or sort starts again at page 1.
+export function listHref(base, spec, state, change = {}) {
+    const params = new URLSearchParams();
+    const q = change.q ?? state.q;
+    if (q)
+        params.set("q", q);
+    for (const filter of spec.filters ?? []) {
+        const value = change.filters?.[filter.key] ?? state.filters[filter.key];
+        if (value !== undefined && value !== defaultOf(filter))
+            params.set(filter.key, value);
+    }
+    const sort = change.sort ?? state.sort;
+    const dir = change.dir ?? (change.sort && change.sort !== state.sort ? "asc" : state.dir);
+    if (sort !== spec.sort.key || dir !== spec.sort.dir) {
+        params.set("sort", sort);
+        params.set("dir", dir);
+    }
+    const moved = change.q !== undefined || change.filters || change.sort;
+    const page = change.page ?? (moved ? 1 : state.page);
+    if (page > 1)
+        params.set("page", String(page));
+    const text = params.toString();
+    return text ? `${base}?${text}` : base;
+}
+// The address with the search and every filter back to their defaults; the sort stays.
+export function clearListHref(base, spec, state) {
+    return listHref(base, spec, state, {
+        q: "",
+        filters: Object.fromEntries((spec.filters ?? []).map((f) => [f.key, defaultOf(f)])),
+    });
+}
+// The address for a sort header: the next direction when the column is the sorted one, else ascending.
+export function sortHref(base, spec, state, column) {
+    const next = state.sort === column && state.dir === "asc" ? "desc" : "asc";
+    return listHref(base, spec, state, { sort: column, dir: next });
+}
+export function queryList(items, source, spec) {
+    const state = readListState(source, spec);
+    const needle = state.q.toLowerCase();
+    const searched = spec.search && needle
+        ? items.filter((row) => spec.search(row).toLowerCase().includes(needle))
+        : items;
+    const filters = spec.filters ?? [];
+    const chosen = (filter) => filter.options.find((option) => option.value === state.filters[filter.key]) ??
+        filter.options[0];
+    // A choice's count is what the list would show with it picked, the search and the other filters kept.
+    const counts = {};
+    for (const filter of filters) {
+        const others = filters.filter((other) => other !== filter);
+        const pool = searched.filter((row) => others.every((other) => chosen(other).test(row)));
+        counts[filter.key] = Object.fromEntries(filter.options.map((option) => [option.value, pool.filter(option.test).length]));
+    }
+    const matching = searched.filter((row) => filters.every((filter) => chosen(filter).test(row)));
+    const by = spec.sorts[state.sort] ?? spec.sorts[spec.sort.key];
+    const sign = state.dir === "desc" ? -1 : 1;
+    const sorted = matching
+        .map((row, index) => ({ row, index, key: by?.(row) ?? null }))
+        .sort((a, b) => {
+        // Nothing is last whichever way it runs.
+        if ((a.key === null) !== (b.key === null))
+            return a.key === null ? 1 : -1;
+        return sign * compare(a.key, b.key) || a.index - b.index;
+    })
+        .map((entry) => entry.row);
+    const pageCount = Math.max(1, Math.ceil(sorted.length / spec.perPage));
+    const page = Math.min(state.page, pageCount);
+    return {
+        state: { ...state, page },
+        counts,
+        total: sorted.length,
+        all: items.length,
+        pageCount,
+        rows: sorted.slice((page - 1) * spec.perPage, page * spec.perPage),
+        // Every matching row, for an export of what the list shows.
+        matching: sorted,
+    };
+}
+// A short, fixed table (a handful of judges, a meeting's cities): the list's look with no search, no filters, no
+// sorting and no paging. The caller puts the rows in order; this is the view of them.
+export const PLAIN_SPEC = {
+    sorts: { order: true },
+    sort: { key: "order", dir: "asc" },
+    perPage: Number.MAX_SAFE_INTEGER,
+};
+export function plainView(rows) {
+    const state = { q: "", filters: {}, sort: "order", dir: "asc", page: 1 };
+    return { state, counts: {}, total: rows.length, all: rows.length, pageCount: 1, rows };
+}
