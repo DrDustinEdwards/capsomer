@@ -3,6 +3,12 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 2.1.0
+
+### Minor Changes
+
+- The blur behind a dialog or slide-out sheet is half as strong: 2px, from a new `--blur-xs` token (was `--blur-s`, 4px).
+
 ## 2.0.0
 
 ### Major Changes
