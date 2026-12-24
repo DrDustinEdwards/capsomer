@@ -128,6 +128,7 @@
   --opacity-muted: 0.6;
   --opacity-soft: 0.88;
   /* blur */
+  --blur-xs: 2px;
   --blur-s: 4px;
   --blur-m: 8px;
   --blur-l: 12px;
