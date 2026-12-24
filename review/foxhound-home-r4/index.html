@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Foxhound home page, six sections mock</title>
+<style>
+@font-face{font-family:"DM Sans";src:url(dm-sans-variable.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(dm-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(dm-mono-500.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{--ground:#f7f6f2;--surface:#fff;--sunken:#eeede8;--text:#14150f;--soft:#2f312d;--muted:#595c56;--line:#cccbc3;--amber:#e5a93c;--ok:#1a7a3d;
+--tile:#e2e0d7;--split:rgba(20,21,15,.22);--edge:rgba(20,21,15,.14);--signbg:#14150f;--signfg:#f7f6f2;--signline:#14150f;
+--blue:#2f5fd0;--purple:#7a52d6;--orange:#c8690f;--red:#cf3a32;--pink:#c93f83;--gray:#6f706a;
+--ui:"DM Sans",Arial,sans-serif;--mono:"DM Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--ground:#111210;--surface:#181917;--sunken:#0d0e0c;--text:#e6eae3;--soft:#bab6b0;--muted:#a09c95;--line:#2f302c;--ok:#5fd07c;
+--tile:#262823;--split:rgba(0,0,0,.6);--edge:rgba(0,0,0,.5);--signbg:#1c1e1a;--signfg:#e6eae3;--signline:#2f302c;--blue:#6d93f0;--purple:#a384ee;--orange:#e58a35;--red:#ee6a60;--pink:#e56aa5;--gray:#9a9b94}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--text);font-family:var(--ui);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:inherit}
+button{cursor:pointer;font-family:inherit}
+.mono{font-family:var(--mono)}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+.nav .w{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.nav b{font-size:19px;letter-spacing:-.02em}.nav span{display:flex;gap:20px;font-size:14px;color:var(--soft)}
+.nav a{text-decoration:none;border-bottom:2px solid transparent;transition:border-color .12s}
+.menu{display:none;font:600 14px var(--ui);padding:6px 12px;border:1.5px solid var(--text);background:none;color:var(--text)}
+@media (max-width:700px){.nav span a:not(:last-of-type){display:none}.menu{display:block}.nav span{align-items:center}}
+section{padding:clamp(36px,5vw,64px) 0}
+section.hero{padding-top:clamp(20px,4vw,44px)}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;font-weight:700;max-width:15ch}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.08;letter-spacing:-.025em;margin:0 0 12px;font-weight:700;max-width:20ch}
+.sub{color:var(--soft);max-width:40ch;margin:0;font-size:16px}
+.lead{font-size:18px;color:var(--soft);max-width:40ch;margin:0 0 24px}
+.btns{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.b{background:var(--amber);color:#14150f;font-weight:700;padding:14px 20px;text-decoration:none;font-size:15px;display:inline-block;transition:transform .12s ease-out,box-shadow .12s ease-out;box-shadow:0 0 0 0 var(--text)}
+.b:active{transform:scale(.98);box-shadow:none}
+.l{font-weight:600;font-size:15px;text-decoration:none;border-bottom:2px solid var(--text);padding-bottom:2px}
+.mk{font-size:13px;color:var(--muted);margin-top:16px}
+.hgrid{display:grid;gap:30px}
+@media (min-width:880px){.hgrid{grid-template-columns:5fr 7fr;gap:56px;align-items:start}}
+.sec{display:grid;gap:22px;border-top:1px solid var(--line);padding-top:clamp(22px,3vw,32px)}
+@media (min-width:880px){.sec{grid-template-columns:5fr 7fr;gap:56px;align-items:start}.sec>.hd{position:sticky;top:24px}}
+.sec>.bd{display:grid;gap:22px;min-width:0}
+.link{font-size:14px;color:var(--muted);margin:0}.link b{color:var(--text);font-family:var(--mono);font-weight:500}
+.disc{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:700 11px/1 var(--ui);color:#fff;flex:none;background:var(--c)}
+.dia{width:17px;height:17px;transform:rotate(45deg);background:var(--text);display:inline-grid;place-items:center;flex:none;margin:0 3px 0 10px;vertical-align:-2px}
+.dia b{transform:rotate(-45deg);font:700 10px/17px var(--ui);color:var(--ground);display:block;width:17px;height:17px;text-align:center}
+.panel{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--text)}
+/* board */
+.board{padding:16px 16px 14px}
+.top{display:flex;justify-content:space-between;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted);margin-bottom:12px}
+.clock{display:flex;align-items:center;gap:8px}
+.rows{display:grid;gap:4px}
+.brow{display:grid;grid-template-columns:22px 1fr auto;gap:4px 9px;align-items:center;padding:5px 6px;margin:0 -6px;cursor:pointer;outline:1.5px solid transparent;outline-offset:-1.5px;transition:background .12s,outline-color .12s}
+.brow .nm{font-size:13px;font-weight:600}
+.brow .flap{grid-column:2/4}
+.picked .brow.on{background:color-mix(in srgb,var(--c) 9%,var(--surface))}
+.flap{display:flex;gap:2px;overflow:hidden}
+.t{width:13px;height:22px;background:linear-gradient(var(--tile) calc(50% - .5px),var(--split) calc(50% - .5px) calc(50% + .5px),var(--tile) calc(50% + .5px));display:grid;place-items:center;font:500 12px/1 var(--mono);color:var(--text);position:relative;flex:none;box-shadow:inset 0 -1px 0 var(--edge)}
+
+.t.f{animation:flip .16s linear}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.06);filter:brightness(.8)}100%{transform:scaleY(1)}}
+.st{display:flex;align-items:center;gap:6px;font:500 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--muted);min-width:68px}
+.st i{width:8px;height:8px;background:var(--muted);display:block}
+.st.paid{color:var(--ok)}.st.paid i{background:var(--ok)}
+.st.work{color:var(--text)}.st.work i{background:var(--amber)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sum small{display:block;font:500 10px/1 var(--mono);letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.sum .t{width:12px;height:24px;font-size:12px}.sum .rec .t{color:var(--ok)}
+.bfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.bfoot p{font-size:12px;line-height:1.4;color:var(--muted);margin:0}
+.bfoot button{background:none;border:1px solid var(--line);color:var(--text);font:500 11px var(--mono);padding:6px 9px;flex:none;transition:background .12s,color .12s,transform .1s}
+@media (min-width:1000px){.brow{grid-template-columns:22px 152px 1fr auto}.brow .flap{grid-column:auto}.t{width:14px;height:25px;font-size:13px}.sum .t{width:16px;height:29px;font-size:15px}.board{padding:20px}}
+/* chart */
+.chart{padding:14px 6px 10px}
+.heads,.crow{display:grid;grid-template-columns:160px 1fr;gap:8px;padding-inline:8px}
+.heads div{display:grid;grid-template-columns:repeat(11,1fr);font:400 10px var(--mono);color:var(--muted);text-align:center;padding-bottom:6px}
+.crow{align-items:center;padding-block:9px;border-top:1px solid var(--line);font-size:13px;font-weight:600;cursor:pointer;outline:1.5px solid transparent;outline-offset:-1.5px;transition:background .12s,outline-color .12s}
+.crow>span:first-child{display:flex;gap:7px;align-items:center}
+.crow.on{background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.track{display:grid;grid-template-columns:repeat(11,1fr);position:relative;height:24px;align-items:center}
+.track s{position:absolute;height:7px;top:8.5px;background:var(--c);transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.chart.in .track s{transform:scaleX(1)}
+.track i{width:15px;height:15px;border-radius:50%;justify-self:center;position:relative;z-index:1;grid-row:1;transition:transform .12s ease-out}
+.track i.e{background:var(--surface);border:3px solid var(--text)}
+.track i.r{background:var(--c);box-shadow:0 0 0 2.5px var(--surface)}
+.track i.won{background:var(--c);box-shadow:0 0 0 2.5px var(--surface),0 0 0 5px var(--text)}
+.track i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);background:var(--text);color:var(--ground);font:500 11px/1 var(--ui);padding:6px 8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .1s}
+.track i.end::after{left:auto;right:-6px;transform:none}
+.tip{font-size:13px;color:var(--text);margin:0;padding:8px 8px 0;min-height:0}.tip:empty{display:none}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:10px 8px 0;border-top:1px solid var(--line);align-items:center}
+.key span{display:flex;gap:8px;align-items:center}.key i{width:13px;height:13px;border-radius:50%;display:block}
+@media (max-width:700px){.crow{grid-template-columns:1fr;gap:2px}.heads{grid-template-columns:1fr}.heads>span{display:none}.heads div{font-size:10px;letter-spacing:-.04em}}
+.two{display:grid;gap:22px}
+
+.shot{border:1px solid var(--line);border-top:3px solid var(--text);background:#fff}.shot img{display:block;width:100%;height:auto}
+@media (prefers-color-scheme:dark){.shot img{filter:brightness(.88)}}
+/* email */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tabs button{display:flex;gap:7px;align-items:center;font:600 13px var(--ui);padding:7px 10px 7px 7px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);transition:border-color .12s,background .12s,transform .1s}
+.tabs button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--surface))}
+.tabs button:active,.bfoot button:active{transform:scale(.97)}
+.mail{padding:18px 16px 22px;max-width:62ch;animation:open .18s ease-out}
+.gen{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.gen button{font:600 14px var(--ui);padding:9px 14px;border:1.5px solid var(--text);background:var(--surface);color:var(--text);transition:background .12s,color .12s,transform .1s}.gen button:active{transform:scale(.97)}
+@media (hover:hover){.gen button:hover{background:var(--text);color:var(--surface)}}
+.mail .meta{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.mail .meta b{color:var(--text);font-size:17px;display:block;margin-top:4px}
+.mail p{margin:0 0 12px;color:var(--soft)}.mail p:last-child{margin:0}
+@keyframes open{from{opacity:0;transform:translateY(-4px)}}
+/* cost */
+.price{border-top:3px solid var(--text)}
+.price div{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.price b{font:500 20px var(--mono)}
+.calc{padding:16px}
+.calc label{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.calc input{width:100%;margin:10px 0 6px;appearance:none;-webkit-appearance:none;height:22px;background:transparent;cursor:grab}
+.calc input:active{cursor:grabbing}
+.calc input::-webkit-slider-runnable-track{height:4px;background:var(--text)}
+.calc input::-moz-range-track{height:4px;background:var(--text)}
+.calc input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:var(--amber);border:2px solid var(--text);margin-top:-8px;transition:transform .1s}
+.calc input::-moz-range-thumb{width:16px;height:16px;background:var(--amber);border:2px solid var(--text);border-radius:0}
+.calc input:hover::-webkit-slider-thumb{transform:scale(1.15)}
+.calc .out{display:grid;grid-template-columns:1fr auto;gap:6px 12px;border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-size:14px}
+.calc .out b{font-family:var(--mono);font-weight:500;text-align:right}
+.calc .big{font-size:26px;color:var(--ok)}
+.src{font-size:12px;color:var(--muted);margin:10px 0 0}
+/* facts */
+.facts{border-top:3px solid var(--text);margin:0}
+.facts div{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media (min-width:700px){.facts div{grid-template-columns:190px 1fr;gap:20px}}
+.facts dt{font-weight:600}.facts dd{margin:0;color:var(--soft)}
+.qs{border-top:1px solid var(--line);padding-top:clamp(22px,3vw,32px)}.qs h2{margin-bottom:18px}
+.qgrid{border-top:3px solid var(--text)}
+@media (min-width:880px){.qgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}}
+details{border-bottom:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:14px 0;transition:padding .12s}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 22px/1 var(--mono);transition:transform .15s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);margin:0 0 16px;max-width:64ch;animation:open .18s ease-out}
+/* sign */
+.sign{background:var(--signbg);color:var(--signfg);border:1px solid var(--signline);position:relative;padding:38px 20px 30px;display:grid;gap:18px}
+.sign::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(90deg,var(--blue) 0 16.66%,var(--purple) 0 33.33%,var(--orange) 0 50%,var(--red) 0 66.66%,var(--pink) 0 83.33%,var(--gray) 0)}
+.sign .ar{width:64px;height:64px;background:var(--signfg);color:var(--signbg);display:grid;place-items:center}
+.sign h2{color:inherit;margin:0}.sign p{opacity:.8;margin:6px 0 0;max-width:46ch}
+@media (min-width:700px){.sign{grid-template-columns:64px 1fr auto;align-items:center;padding:46px 36px 38px;gap:28px}}
+footer{padding:32px 0 60px;font-size:13px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (hover:hover){
+.b:hover{box-shadow:4px 4px 0 0 var(--text);transform:translate(-2px,-2px)}.sign .b:hover{box-shadow:4px 4px 0 0 var(--signfg)}
+.l:hover{border-bottom-width:4px;padding-bottom:0}.nav a:hover{border-color:var(--text)}
+.tabs button:hover,.brow:hover,.crow:hover{outline-color:var(--c);border-color:var(--c)}
+.track i:hover{transform:scale(1.2);z-index:3}.track i:hover::after{opacity:1}
+.bfoot button:hover{background:var(--text);color:var(--surface)}
+summary:hover{padding-left:6px}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.track s{transform:none}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="w"><b>foxhound</b><span><a href="#">Recovery</a><a href="#">Disputes</a><a href="#">Pricing</a><a href="#">Demos</a><a href="#">Docs</a><a href="#">Sign in</a><button class="menu" type="button" aria-label="Menu">Menu</button></span></div></div>
+
+<section class="hero"><div class="w hgrid">
+  <div>
+    <h1>Recover failed Stripe payments. Pay nothing until you do.</h1>
+    <p class="lead">Foxhound retries declined cards, emails your customers, and drafts the evidence for chargeback disputes. It costs 20% of what it recovers or wins, and there is no monthly fee.</p>
+    <div class="btns"><a class="b" href="#">Install from Stripe</a><a class="l" href="#">Try the demo</a></div>
+    <p class="mk">On the Stripe App Marketplace. No sign-up for the demo.</p>
+  </div>
+  <div id="slot"></div>
+</div></section>
+
+<section><div class="w sec">
+  <div class="hd"><h2>What Foxhound does after each kind of decline</h2>
+  <p class="sub">Foxhound sorts every failed payment into one of six decline types. Each type has its own schedule of card retries and customer emails.</p></div>
+  <div class="bd">
+    <div class="panel chart" id="chart"></div>
+    <p class="link">The <b>$149</b> soft decline at the top of the page was paid by its day 2 retry. An expired card is retried on day 21 only if the card has been updated. Pick a row to read its email, or a stop to see what it is.</p>
+  </div>
+</div></section>
+
+<section id="email"><div class="w sec">
+  <div class="hd"><h2>The email your customer gets</h2>
+  <p class="sub">Each decline type gets its own wording. Foxhound's AI writes every email when it is sent, for that customer, in the voice you set.</p></div>
+  <div class="bd"><div class="panel"><div class="tabs" id="tabs"></div><div class="mail" id="mail"></div><div class="gen"><button type="button">Write a new one with AI</button><span>Runs the live generator. In this mock the button is a stand-in.</span></div></div></div>
+</div></section>
+
+<section><div class="w sec">
+  <div class="hd"><h2>You pay when you recover. Not before.</h2>
+  <p class="sub">Nothing until Foxhound brings money back, and nothing for what Stripe would have recovered on its own.</p></div>
+  <div class="bd"><div class="two">
+    <div class="price">
+      <div><span>Monthly fee</span><b>$0</b></div>
+      <div><span>Failed payments Foxhound recovers, billed after 30 days</span><b>20%</b></div>
+      <div><span>Disputes won, capped at $500 each<span class="dia"><b>D</b></span></span><b>20%</b></div>
+      <div><span>Audit of what Stripe recovered and what is still unpaid</span><b>Free</b></div>
+      <div><span>Churn prediction and customer health scores</span><b>Free</b></div>
+    </div>
+    <div class="panel calc">
+      <label for="mrr">Monthly recurring revenue <span class="mono" id="mrrV"></span></label>
+      <input type="range" id="mrr" min="1000" max="500000" step="1000" value="25000">
+      <div class="out">
+        <span>Failed payments per month (assumed 8%)</span><b id="cFail"></b>
+        <span>Stripe recovers on its own (55%)</span><b id="cStripe"></b>
+        <span>Foxhound recovers (assumed 52% of the rest)</span><b id="cFox"></b>
+        <span>Foxhound fee (20%)</span><b id="cFee"></b>
+        <span style="font-weight:700">You keep, per month</span><b class="big" id="cKeep"></b>
+      </div>
+      <p class="src">The 55% is Stripe's figure, from <a href="https://stripe.com/billing">stripe.com/billing</a>. The 8% and 52% are assumptions, not Foxhound results.</p>
+    </div>
+  </div>
+  <p class="link">On the <b>$149</b> payment: <b>$29.80</b> to Foxhound and <b>$119.20</b> to you, billed once it has stayed paid for 30 days.</p></div>
+</div></section>
+
+<section><div class="w sec">
+  <div class="hd"><h2>What Foxhound can do in your Stripe account</h2>
+  <p class="sub">It runs inside your Stripe Dashboard. Open an invoice and the recovery steps are beside it.</p></div>
+  <div class="bd">
+  <div class="shot"><img src="stripe.jpg" alt="The Foxhound panel beside an invoice in the Stripe Dashboard, listing each recovery step and its date"></div>
+  <dl class="facts">
+    <div><dt>What it never does</dt><dd>Foxhound never changes prices, products or subscription plans, never charges a customer except by retrying a failed invoice or through a checkout or payment form the customer completes, and never reaches payouts or bank accounts. <a href="#">Every write it makes</a> is on the security page.</dd></div>
+    <div><dt>Card numbers</dt><dd>The full card number and CVC are entered on Stripe and never reach Foxhound.</dd></div>
+    <div><dt>Dispute evidence<span class="dia"><b>D</b></span></dt><dd>Nothing is submitted until someone on your team approves it, unless you turn auto-submit on. <a href="#">See a drafted example</a>.</dd></div>
+    <div><dt>Leaving</dt><dd>Disconnecting Stripe stops recovery work on that account immediately.</dd></div>
+    <div><dt>Who runs it</dt><dd>Foxhound is operated by Foxing LLC, a Texas limited liability company.</dd></div>
+  </dl>
+  </div>
+</div></section>
+
+<section><div class="w qs">
+  <h2>Questions</h2>
+  <div class="qgrid">
+    <details><summary>What happens if a customer replies to a recovery email?</summary><p>It goes to the reply-to address you set in Settings, under Email, so a customer who answers reaches your own inbox, not a no-reply address. Until you set one, replies go to the address in the From line.</p></details>
+    <details><summary>Which failed payments does Foxhound recover?</summary><p>Four kinds: subscriptions and invoices Stripe charges automatically, invoices your customer pays by hand, Checkout and Payment Link payments, and other one-time payments. For one-time payments Foxhound emails the customer a link to finish paying, three times at most, and never retries a card.</p></details>
+    <details><summary>What counts as a recovery Foxhound can bill for?</summary><p>Only recoveries where a Foxhound action provably came before the payment: a scheduled retry succeeded, an email was clicked, or a card was updated through a Foxhound page. Anything Stripe recovers on its own is shown to you as free and never billed.</p></details>
+    <details><summary>Can I see the emails before they send?</summary><p>Each email is written at send time from the customer, the decline, and your brand voice, so there is no draft to preview. Every email that goes out is in your dashboard afterwards. You set the voice that shapes all of them, in one place or per decline type.</p></details>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="sign">
+    <div class="ar"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><path d="M3 12h17M13 5l7 7-7 7"/></svg></div>
+    <div><h2>Recover your failed payments</h2><p>Install Foxhound from the Stripe App Marketplace. There is no monthly fee, and disconnecting Stripe stops it.</p></div>
+    <div><a class="b" href="#">Install from Stripe</a></div>
+  </div>
+</div></section>
+<footer><div class="w">Footer: Recovery · Disputes · Pricing · Demos · Decline codes · Security · Blog · Free tools</div></footer>
+
+<script>
+const C={S:"var(--blue)",N:"var(--purple)",E:"var(--orange)",F:"var(--red)",R:"var(--pink)",U:"var(--gray)"};
+const NAME={S:"Soft decline",N:"Network error",E:"Expired card",F:"Suspected fraud",R:"Revoked authorization",U:"Unclassified decline"};
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* board */
+const W=17;
+const rows=[
+ {k:"S",amt:149,steps:{0:["DECLINED","FAILED"],1:["RETRY 4H","WORKING"],2:["EMAIL 5H","WORKING"],4:["RETRY DAY 2","PAID"]}},
+ {k:"N",amt:89,steps:{0:["DECLINED","FAILED"],1:["RETRY 4H","WORKING"],3:["RETRY DAY 1","PAID"]}},
+ {k:"E",amt:99,steps:{0:["DECLINED","FAILED"],1:["EMAIL 1H","WORKING"],5:["EMAIL DAY 3","PAID"]}},
+ {k:"F",amt:49,steps:{0:["DECLINED","FAILED"],1:["EMAIL 2H","WORKING"],5:["EMAIL DAY 3","PAID"]}},
+ {k:"R",amt:59,steps:{0:["DECLINED","FAILED"],1:["EMAIL 2H","STOPPED"]}},
+ {k:"U",amt:29,steps:{0:["DECLINED","FAILED"],1:["EMAIL 1H","WORKING"],5:["EMAIL DAY 3","PAID"]}},
+];
+const clock=["0H","4H","5H","1 DAY","2 DAYS","3 DAYS"];
+const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$.";
+function mk(el,n){el.innerHTML="";for(let i=0;i<n;i++){const t=document.createElement("span");t.className="t";t.textContent=" ";el.appendChild(t)}}
+function set(el,str,right){const ts=[...el.children];str=right?str.padStart(ts.length):str.padEnd(ts.length);
+ ts.forEach((t,i)=>{const to=str[i];if(t.textContent===to)return;if(still){t.textContent=to;return}
+  let n=2+Math.floor(Math.random()*3);const tick=()=>{t.classList.remove("f");void t.offsetWidth;t.classList.add("f");
+   setTimeout(()=>{t.textContent=n>0?A[Math.floor(Math.random()*A.length)]:to},80);if(n-->0)setTimeout(tick,150)};setTimeout(tick,i*26)})}
+let els=[],timer;
+const money=n=>"$"+n.toFixed(2);
+const slot=document.getElementById("slot");
+slot.innerHTML=`<div class="panel board" aria-label="Six sample failed payments and what Foxhound does with each over 30 days">
+<div class="top"><span>SIX FAILED PAYMENTS</span><span class="clock">AFTER <span class="flap" id="clock"></span></span></div>
+<div class="rows" id="rows"></div>
+<div class="sum"><div class="rec"><small>RECOVERED</small><span class="flap" id="rec"></span></div><div><small>FEE 20%</small><span class="flap" id="fee"></span></div><div><small>YOU KEEP</small><span class="flap" id="keep"></span></div></div>
+<div class="bfoot"><p>Sample payments. Suspected fraud gets emails only, never a card retry.</p><button id="again">Play again</button></div></div>`;
+const host=document.getElementById("rows");
+rows.forEach(r=>{const d=document.createElement("div");d.className="brow";d.dataset.k=r.k;d.style.setProperty("--c",C[r.k]);d.tabIndex=0;d.setAttribute("role","button");
+ d.innerHTML=`<span class="disc">${r.k}</span><span class="nm">${NAME[r.k]}</span><span class="st" style="grid-row:1;grid-column:-2/-1"><i></i><b></b></span><span class="flap"></span>`;
+ host.appendChild(d);const f=d.querySelector(".flap");mk(f,W);els.push({f,st:d.querySelector(".st"),b:d.querySelector("b")})});
+const ck=document.getElementById("clock"),rec=document.getElementById("rec"),fee=document.getElementById("fee"),keep=document.getElementById("keep");
+mk(ck,7);mk(rec,7);mk(fee,7);mk(keep,7);
+function frame(s){set(ck,clock[s]);let total=0;
+ rows.forEach((r,i)=>{let cur;for(let j=0;j<=s;j++)if(r.steps[j])cur=r.steps[j];const paid=cur[1]==="PAID";if(paid)total+=r.amt;
+  set(els[i].f,("$"+r.amt).padEnd(5)+cur[0]);els[i].b.textContent=cur[1];els[i].st.className="st"+(paid?" paid":cur[1]==="WORKING"?" work":"")});
+ set(rec,money(total),true);set(fee,money(total*.2),true);set(keep,money(total*.8),true)}
+function play(){clearTimeout(timer);let s=0;const go=()=>{frame(s);if(++s<clock.length)timer=setTimeout(go,1500)};go()}
+document.getElementById("again").onclick=e=>{e.stopPropagation();play()};
+if(still)frame(clock.length-1);else{frame(0);timer=setTimeout(play,700)}
+/* chart */
+const sched={S:[[2,"r"],[3,"e"],[5,"won"],[6,"e"],[7,"e"],[8,"e"],[9,"r"],[10,"e"]],N:[[2,"r"],[4,"r"],[5,"e"],[7,"e"],[8,"e"],[9,"r"],[10,"e"]],E:[[0,"e"],[6,"e"],[7,"e"],[8,"e"],[9,"r"],[10,"e"]],F:[[1,"e"],[6,"e"],[7,"e"],[8,"e"],[10,"e"]],R:[[1,"e"]],U:[[0,"e"],[6,"e"],[7,"e"],[8,"e"],[10,"e"]]};
+const heads=["1h","2h","4h","5h","1d","2d","3d","7d","14d","21d","30d"];
+const long=["1 hour","2 hours","4 hours","5 hours","Day 1","Day 2","Day 3","Day 7","Day 14","Day 21","Day 30"];
+const what={e:"email",r:"card retry",won:"card retry, paid (example)"};
+let ch=`<div class="heads"><span></span><div>${heads.map(h=>`<span>${h}</span>`).join("")}</div></div>`;
+for(const k in sched){const s=sched[k],a=s[0][0],b=s[s.length-1][0];
+ ch+=`<div class="crow" data-k="${k}" tabindex="0" role="button" style="--c:${C[k]}"><span><span class="disc">${k}</span>${NAME[k]}</span><div class="track">${a!==b?`<s style="left:${(a+.5)/11*100}%;right:${(10-b+.5)/11*100}%"></s>`:""}${s.map(([c,t])=>`<i class="${t}${c>8?" end":""}" style="grid-column:${c+1}" data-tip="${long[c]}: ${what[t]}"></i>`).join("")}</div></div>`}
+ch+=`<p class="tip" id="tip" aria-live="polite"></p><div class="key"><span><i style="background:var(--text);box-shadow:0 0 0 2px var(--surface)"></i>Card retry</span><span><i style="background:var(--surface);border:3px solid var(--text)"></i>Email to the customer</span><span><i style="background:var(--text);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text);margin:0 4px"></i>The retry that got it paid (example)</span></div>`;
+const chart=document.getElementById("chart");chart.innerHTML=ch;
+if(still||!("IntersectionObserver" in window))chart.classList.add("in");
+else{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();chart.classList.add("in")}},{threshold:.35});io.observe(chart)}
+/* email */
+const U=t=>`<u>${t}</u>`;
+const mails={
+ S:["A payment issue on your Pro plan",`<p>Your most recent payment of <strong>$149.00</strong> did not go through. Your bank declined it, which usually means a temporary hold rather than anything wrong with your account.</p><p>We will try again automatically over the next few days. If you would rather sort it now, you can ${U("update your payment method")}.</p>`],
+ N:["We could not reach your bank",`<p>Your payment of <strong>$89.00</strong> failed because of a connection problem between us and your bank, not because of anything on your side. We have already retried twice.</p><p>We will keep retrying. If you would like to use a different card instead, you can ${U("do that here")}.</p>`],
+ E:["Your card has expired",`<p>The card on file for your Pro plan has expired, so the <strong>$99.00</strong> payment could not be collected. Retrying will not help until the card is replaced.</p><p>${U("Add your new card")} and we will collect the outstanding amount straight away.</p>`],
+ F:["Your bank blocked a payment",`<p>Your bank declined our <strong>$49.00</strong> charge for your Pro plan and flagged it for review. This happens routinely with recurring payments and does not mean anything is wrong with your account.</p><p>We will not retry the same card, because repeated attempts make banks more likely to keep blocking it. If you approve the charge with your bank, or ${U("use a different card")}, we can collect it.</p>`],
+ R:["Your payment authorization was withdrawn",`<p>Your bank tells us the authorization for your Pro plan has been withdrawn, so we will not attempt any further charges. The outstanding amount is <strong>$59.00</strong>.</p><p>If that was deliberate, there is nothing more to do and you will not hear from us about it again. If it was not, you can ${U("add a new payment method")} to carry on.</p>`],
+ U:["A payment issue on your Pro plan",`<p>Your <strong>$29.00</strong> payment was declined. Your bank did not tell us why, so we cannot say whether it is worth retrying.</p><p>The reliable fix is to ${U("update your payment method")}.</p>`]};
+const tabs=document.getElementById("tabs"),mail=document.getElementById("mail");
+function show(k){[...tabs.querySelectorAll("button")].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+ document.querySelectorAll(".brow,.crow").forEach(r=>r.classList.toggle("on",r.dataset.k===k));
+ mail.style.animation="none";void mail.offsetWidth;mail.style.animation="";
+ mail.innerHTML=`<div class="meta">Sample first email, from the demo account<b>${mails[k][0]}</b></div>${mails[k][1]}`}
+tabs.innerHTML=Object.keys(mails).map(k=>`<button data-k="${k}" style="--c:${C[k]}"><span class="disc">${k}</span>${NAME[k]}</button>`).join("");
+tabs.onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)};show("S");
+function pick(r){show(r.dataset.k);host.classList.add("picked");
+ if(r.matches(".crow"))document.getElementById("email").scrollIntoView({behavior:still?"auto":"smooth",block:"start"})}
+document.addEventListener("click",e=>{const dot=e.target.closest(".track i");
+ if(dot){document.getElementById("tip").textContent=NAME[dot.closest(".crow").dataset.k]+", "+dot.dataset.tip[0].toLowerCase()+dot.dataset.tip.slice(1);return}
+ const r=e.target.closest(".brow,.crow");if(r)pick(r)});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".brow,.crow")){e.preventDefault();pick(e.target)}});
+/* calc */
+const mrr=document.getElementById("mrr"),d=n=>"$"+Math.round(n).toLocaleString("en-US");
+function calc(){const m=+mrr.value,f=m*.08,s=f*.55,x=Math.round((f-s)*.52),fe=Math.round(x*.2);mrrV.textContent=d(m);cFail.textContent=d(f);cStripe.textContent=d(s);cFox.textContent=d(x);cFee.textContent=d(fe);cKeep.textContent=d(x-fe)}
+mrr.oninput=calc;calc();
+</script>
+</body>
+</html>
