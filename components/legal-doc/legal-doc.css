@@ -17,6 +17,7 @@
   .cap-legal-title {
     margin: 0;
     font-size: var(--fs-prose-h2);
+    font-weight: var(--title-weight);
     line-height: var(--leading-snug);
   }
   .cap-legal-updated {

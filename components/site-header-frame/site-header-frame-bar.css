@@ -190,7 +190,7 @@
        a written name keeps its room under a reader's own text spacing (WCAG 1.4.12). */
     flex: 0 1 auto;
     min-inline-size: 0;
-    min-block-size: 24px;
+    min-block-size: var(--target);
     overflow: hidden;
     border-radius: var(--radius-s);
     color: var(--header-fg);

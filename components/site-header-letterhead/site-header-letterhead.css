@@ -63,7 +63,7 @@
       display: none;
     }
     & > .cap-site-header-tools {
-      --header-slot: calc(36px + var(--space-4));
+      --header-slot: calc(var(--header-icon-size, max(36px, var(--target))) + var(--space-4));
       grid-area: 1 / 2;
       gap: var(--space-4);
       margin: 0;

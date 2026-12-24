@@ -71,8 +71,8 @@
        take its own size and glyph (--header-menu-size, --header-menu-glyph). */
     .cap-site-header .cap-site-header-menu {
       display: inline-grid;
-      inline-size: var(--header-menu-size, var(--header-icon-size, 36px));
-      block-size: var(--header-menu-size, var(--header-icon-size, 36px));
+      inline-size: var(--header-menu-size, var(--header-icon-size, max(36px, var(--target))));
+      block-size: var(--header-menu-size, var(--header-icon-size, max(36px, var(--target))));
       border-color: var(--header-menu-line, var(--header-line));
       background: var(--header-menu-bg, var(--header-icon-bg, none));
 
@@ -82,7 +82,7 @@
       }
     }
     .cap-site-header-signin {
-      inline-size: 36px;
+      inline-size: max(36px, var(--target));
       justify-content: center;
       padding: 0;
 
