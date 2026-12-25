@@ -3,6 +3,12 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 2.2.1
+
+### Patch Changes
+
+- The rich text cleaner keeps at most 32 tags one inside another (`RICH_TEXT_MAX_DEPTH`): a tag opened deeper is dropped with its close and its text is kept. Markup nested thousands deep overflowed the stack in `parseRichText`, `sanitizeRichText`, `richTextPlain` and `richTextWords`. No real text nests that far, so saved content reads the same.
+
 ## 2.2.0
 
 ### Minor Changes
