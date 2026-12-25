@@ -19,6 +19,13 @@ eachTheme((theme) => {
   });
 });
 
+test("layout: a mark sits centered under its column's heading", async ({ page }) => {
+  await visitStates(page, "status-matrix", "light");
+  for (const cell of ["thead th", "tbody td"]) {
+    await expect(page.locator(`#sm-grid ${cell}`).first()).toHaveCSS("text-align", "center");
+  }
+});
+
 test("behavior: each cell is named with its row, column, status and why, and the row headers stay in view", async ({
   page,
 }) => {

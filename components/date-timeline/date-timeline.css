@@ -6,7 +6,7 @@
 @layer cap.components {
   .cap-date-timeline {
     --cap-date-timeline-dot: var(--space-5);
-    --cap-date-timeline-min: 8.5rem;
+    --cap-date-timeline-min: 7.25rem;
     container: cap-date-timeline / inline-size;
   }
   .cap-date-timeline-list {
