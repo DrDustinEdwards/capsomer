@@ -108,3 +108,13 @@ test("hostile input of any length is read in bounded time, and only its first pa
   assert.ok(performance.now() - started < 2_000);
   assert.equal(body("a".repeat(RICH_TEXT_MAX_INPUT + 10)), "a".repeat(RICH_TEXT_MAX_INPUT));
 });
+
+test("tags nested past the depth limit are dropped with their closes, and the text is kept", () => {
+  const deep = (n) => `${"<em>".repeat(n)}x${"</em>".repeat(n)}`;
+  assert.equal(body(`${deep(40)}<sup>y</sup>`), `${deep(32)}<sup>y</sup>`);
+  assert.equal(body(deep(32)), deep(32));
+  // As deep as the input limit allows: every reader of the tree walks it once per level.
+  const deepest = `${"<em>".repeat(12_000)}x`;
+  assert.equal(body(deepest), deep(32));
+  assert.equal(richTextPlain(deepest), "x");
+});
