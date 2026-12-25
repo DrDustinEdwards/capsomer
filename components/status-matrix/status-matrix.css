@@ -4,25 +4,29 @@
 /* A status matrix (needs table.css and status.css): rows against columns. Row headers stick at the
 inline start as the table scrolls sideways; column headers wrap so many narrow columns fit. */
 @layer cap.components {
-  .cap-matrix {
+  .cap-matrix .cap-table {
     & th[scope="row"] {
       position: sticky;
       inset-inline-start: 0;
       z-index: 1;
-      background: var(--surface);
+      background: var(--cap-matrix-ground);
       font-weight: var(--weight-medium);
       white-space: nowrap;
     }
     & thead th {
       min-inline-size: 4rem;
       text-align: center;
-      vertical-align: bottom;
       white-space: normal;
       line-height: var(--leading-tight);
     }
     & td {
       text-align: center;
     }
+  }
+  /* The sticky row headers cover what scrolls under them, so they take the color they sit on: a site that puts the
+     matrix straight on its page sets --cap-matrix-ground to --ground. */
+  .cap-matrix {
+    --cap-matrix-ground: var(--surface);
   }
   @media (pointer: coarse) {
     .cap-matrix th[scope="row"] > a {
@@ -52,7 +56,7 @@ inline start as the table scrolls sideways; column headers wrap so many narrow c
     container: cap-matrix / inline-size;
   }
   @container cap-matrix (max-width: 52rem) {
-    .cap-matrix {
+    .cap-matrix .cap-table {
       & th[scope="row"] {
         min-inline-size: 7.5rem;
         max-inline-size: 9rem;
