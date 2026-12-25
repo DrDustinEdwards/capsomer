@@ -100,6 +100,8 @@ const escapeText = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export const RICH_TEXT_MAX_INPUT = 50_000;
+/** The most tags one inside another; real text nests a handful. */
+export const RICH_TEXT_MAX_DEPTH = 32;
 
 /** `text` up to its last `end`: a lazy scan for a missing close would re-read the rest at every opener. */
 function through(text: string, end: string): string {
@@ -129,7 +131,8 @@ const ALIASES: Readonly<Record<string, RichTextTag>> = { i: "em", b: "strong" };
 /**
  * `input` as a tree of plain text and the `allowed` tags only: other tags are dropped (text kept),
  * `<i>` reads as `em` and `<b>` as `strong`, tags are balanced, script and style text is dropped.
- * Input past RICH_TEXT_MAX_INPUT characters is not read.
+ * Input past RICH_TEXT_MAX_INPUT characters is not read, and a tag opened more than RICH_TEXT_MAX_DEPTH deep is dropped
+ * with its close (text kept), so no reader of the tree runs out of stack.
  */
 export function parseRichText(input: string, allowed: readonly RichTextTag[]): RichTextNode[] {
   const allow = new Set<string>(allowed);
@@ -149,6 +152,8 @@ export function parseRichText(input: string, allowed: readonly RichTextTag[]): R
     stack.push(node);
   };
   let skipping: string | null = null;
+  // Opens dropped for depth, so their own closes do not close a tag above them.
+  const tooDeep: RichTextTag[] = [];
   for (const token of tokenize((input ?? "").slice(0, RICH_TEXT_MAX_INPUT).replace(CONTROLS, ""))) {
     if (skipping) {
       if (token.type === "close" && token.tag === skipping) skipping = null;
@@ -165,7 +170,13 @@ export function parseRichText(input: string, allowed: readonly RichTextTag[]): R
     const tag = (ALIASES[token.tag] ?? token.tag) as RichTextTag;
     if (!allow.has(tag)) continue;
     if (token.type === "open") {
-      open(tag);
+      if (stack.length < RICH_TEXT_MAX_DEPTH) open(tag);
+      else tooDeep.push(tag);
+      continue;
+    }
+    const dropped = tooDeep.lastIndexOf(tag);
+    if (dropped !== -1) {
+      tooDeep.splice(dropped, 1);
       continue;
     }
     const at = stack.map((s) => s.tag).lastIndexOf(tag);
