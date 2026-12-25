@@ -113,6 +113,11 @@ test("tags nested past the depth limit are dropped with their closes, and the te
   const deep = (n) => `${"<em>".repeat(n)}x${"</em>".repeat(n)}`;
   assert.equal(body(`${deep(40)}<sup>y</sup>`), `${deep(32)}<sup>y</sup>`);
   assert.equal(body(deep(32)), deep(32));
+  // A close past the limit ends its own tag, not a dropped one of another name.
+  assert.equal(
+    body(`${"<em>".repeat(32)}<sup>x</em>y</sup>${"</em>".repeat(31)}`),
+    `${"<em>".repeat(32)}x</em>y${"</em>".repeat(31)}`,
+  );
   // As deep as the input limit allows: every reader of the tree walks it once per level.
   const deepest = `${"<em>".repeat(12_000)}x`;
   assert.equal(body(deepest), deep(32));

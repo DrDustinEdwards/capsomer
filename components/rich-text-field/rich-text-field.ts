@@ -152,8 +152,8 @@ export function parseRichText(input: string, allowed: readonly RichTextTag[]): R
     stack.push(node);
   };
   let skipping: string | null = null;
-  // Opens dropped for depth, so their closes do not close a tag above them.
-  let tooDeep = 0;
+  // Opens dropped for depth, so their own closes do not close a tag above them.
+  const tooDeep: RichTextTag[] = [];
   for (const token of tokenize((input ?? "").slice(0, RICH_TEXT_MAX_INPUT).replace(CONTROLS, ""))) {
     if (skipping) {
       if (token.type === "close" && token.tag === skipping) skipping = null;
@@ -171,11 +171,12 @@ export function parseRichText(input: string, allowed: readonly RichTextTag[]): R
     if (!allow.has(tag)) continue;
     if (token.type === "open") {
       if (stack.length < RICH_TEXT_MAX_DEPTH) open(tag);
-      else tooDeep += 1;
+      else tooDeep.push(tag);
       continue;
     }
-    if (tooDeep > 0) {
-      tooDeep -= 1;
+    const dropped = tooDeep.lastIndexOf(tag);
+    if (dropped !== -1) {
+      tooDeep.splice(dropped, 1);
       continue;
     }
     const at = stack.map((s) => s.tag).lastIndexOf(tag);
