@@ -6,11 +6,11 @@
 
 The Foxhound Dispute Evidence extension for Chrome takes a picture of the page you are on when you click its icon or press its shortcut. It reads no other page.
 
-It keeps the picture until you remove it, and saving replaces it with the version you cropped and covered. It also keeps the page title, the page address without the part after a question mark or a number sign, the time, and your note. For a dispute you open from Foxhound, it keeps the customer name, amount, reason, and deadline.
+It keeps the picture until you remove it, and saving replaces it with the version you cropped and covered. It also keeps the page title, the page address without the part after a question mark or a number sign, the time, and your note. For a dispute you open from Foxhound, it keeps the customer name, amount, reason, and deadline. For a dispute you add yourself, it keeps the reason and the name you type.
 
-All of this stays in Chrome on your computer. Foxhound receives a file only when you add it to a dispute. From then on it is dispute evidence, and this page says how long Foxhound keeps it.
+All of this stays in Chrome on your computer. Foxhound receives a file only when you add it to a dispute. The extension keeps that file until Foxhound has it. From then on it is dispute evidence, and this page says how long Foxhound keeps it.
 
-"Remove" deletes a picture. "Remove dispute" deletes a dispute and its pictures. Removing the extension deletes everything it kept.
+"Remove" deletes a picture from your computer, even after Foxhound has the file. "Remove dispute" deletes a dispute with its pictures and files from your computer. Neither one removes a file from Foxhound. Removing the extension deletes everything it kept.
 
 The extension uses no cookies, no analytics, and no AI. Foxhound does not sell what it holds or use it for credit decisions.
 
@@ -33,9 +33,9 @@ Choose the dispute reason to see which files help. Keep your refund and cancella
 
 Answering in Stripe: download one PDF within the Stripe file size limit and upload it with your response.
 
-Answering in Foxhound: open a dispute, choose Capture evidence, and your files go onto that dispute.
+Answering in Foxhound: open a dispute and choose Capture evidence. Capture your pages, then click Add to dispute. Foxhound puts the files on that dispute.
 
-Your captures stay on your computer until you download them or add them to a dispute.
+Your captures stay on your computer until you remove them. Foxhound receives a file only when you add it to a dispute.
 
 Foxhound is not made by Stripe.
 
@@ -52,8 +52,12 @@ Foxhound is not made by Stripe.
 
 ## Privacy
 
-- **Data handled:** website content (the pictures the merchant takes, with their addresses and titles) and the customer name, amount, reason, and deadline of the dispute.
-- **Where it is kept:** on the computer of the merchant. "Remove" and "Remove dispute" delete it, and so does removing the extension.
+- **Data to tick on the Privacy tab** (Chrome counts data kept only on the computer):
+  - **Personally identifiable information:** the customer name on a dispute, or what the merchant types to name one.
+  - **Financial and payment information:** the amount, reason, and deadline of the dispute.
+  - **Web history:** the address, title, and time of each page the merchant captures, and of no other page.
+  - **Website content:** the pictures the merchant takes, with the notes they add.
+- **Where it is kept:** on the computer of the merchant. "Remove" deletes a picture, "Remove dispute" deletes a dispute with its pictures and files, and removing the extension deletes everything.
 - **Who receives it:** no one, until the merchant adds files to a dispute in Foxhound.
 - **Not sold, not used for anything but the dispute, not used for credit decisions.**
 - **Policy URL:** https://foxhoundapp.com/privacy. Add the extension to it before the first submission.
