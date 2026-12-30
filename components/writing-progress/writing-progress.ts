@@ -35,17 +35,11 @@ export const WEEKDAYS = [
 export const STREAK_HORIZON_DAYS = 400;
 
 import { plural } from "@drdustinedwards/site-helpers/text";
-import { dayKey } from "@dustinedwards/site-runtime/time";
+import { addDays, dayKey } from "@dustinedwards/site-runtime/time";
 
 /** The weekday of a calendar day, 0 Sunday. Computed at noon UTC, which every zone shares as the same date. */
 export function weekdayOf(day: string): number {
   return new Date(`${day}T12:00:00Z`).getUTCDay();
-}
-
-function addDays(day: string, n: number): string {
-  const d = new Date(`${day}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
 }
 
 /** Words per local day: typed minus removed, held at zero unless the goal lets a day go negative. */
