@@ -252,7 +252,7 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.5",
     "@dagrejs/dagre": "3.1.5",
-    "@drdustinedwards/site-helpers": "github:DrDustinEdwards/prelum#v1.2.2",
+    "@drdustinedwards/site-helpers": "github:DrDustinEdwards/prelum#v1.2.3",
     "@dustinedwards/devkit": "github:DrDustinEdwards/devkit#v1.1.2",
     "@dustinedwards/site-runtime": "github:DrDustinEdwards/site-runtime#v1.6.1",
     "@fontsource-variable/source-serif-4": "6.0.0",
