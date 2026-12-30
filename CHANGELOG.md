@@ -3,6 +3,12 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 2.2.3
+
+### Patch Changes
+
+- The writing progress component uses site-runtime's `addDays` in place of its own copy, so `@dustinedwards/site-runtime` must be 1.6.0 or later.
+
 ## 2.2.2
 
 ### Patch Changes
