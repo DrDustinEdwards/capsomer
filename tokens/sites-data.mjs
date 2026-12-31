@@ -269,7 +269,7 @@ export const SITES = {
   foxing: {
     family: "fox",
     on: "<html>",
-    note: "its grays, fox for the main action alone, near-black on and selected states, Bricolage Grotesque for the UI with sentence-case ExtraBold headlines, Source Serif 4 for book text, no monospace, and one 8px corner on every control and block",
+    note: "its grays, fox for the main action alone, near-black on and selected states, Bricolage Grotesque for the UI with sentence-case ExtraBold headlines, Source Serif 4 for book text, no monospace, an 8px corner on every control, 16px on a block and 28px on a field",
     ownBrand:
       "Foxing's fox is for the main action alone, at the 2027 design's steps, and its on and selected states are the text color, not the brand (Dustin, 2026-12-23); the fox family tints its neutrals and fills its switches with fox",
     visitedAsLink: true,
@@ -283,10 +283,10 @@ export const SITES = {
       "radius-s-5": "8px",
       "radius-m": "8px",
       "radius-m-5": "8px",
-      "radius-l": "8px",
-      "radius-l-5": "8px",
-      "radius-xl": "8px",
-      "radius-xl-5": "8px",
+      "radius-l": "16px",
+      "radius-l-5": "16px",
+      "radius-xl": "28px",
+      "radius-xl-5": "28px",
       "radius-pill": "8px",
       // Text roles on a 1rem body: small 14px, tiny 13px, lead 18px. Headlines are Bricolage
       // Grotesque ExtraBold in sentence case, set tight; a heading is ExtraBold and strong text Bold.
