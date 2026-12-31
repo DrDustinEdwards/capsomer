@@ -3,6 +3,7 @@
 // bold text in a fallback of the wrong width and bring back the swap's layout shift
 // (dustinedwards.info /cv, CLS 0.112). Correctness only; no metric is pinned here.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fallbackFontFace, LOCAL } from "../../tokens/fallback-fonts.mjs";
 
@@ -62,4 +63,21 @@ test("the README names every measured face and no other", async () => {
   )?.[1];
   const named = line.split(/, | and /).sort();
   assert.deepEqual(named, Object.keys(MEASURED).sort());
+});
+
+// A face in its last release keeps its own file for the one site still importing it, and the
+// whole-network file drops it, so no other site picks it up on the way out.
+test("fonts.css: a leaving face is out of the combined file and still in its own", () => {
+  const css = (name) => readFileSync(new URL(`../../css/${name}`, import.meta.url), "utf8");
+  const families = (text) =>
+    new Set([...text.matchAll(/font-family: "([^"]+)";/g)].map((m) => m[1]));
+  const all = families(css("fonts.css"));
+  for (const leaving of ["Archivo", "Literata"]) {
+    assert.equal(all.has(leaving), false, `${leaving} is out of fonts.css`);
+    assert.equal(all.has(`${leaving} Fallback`), false);
+    const own = families(css(`fonts-${leaving.toLowerCase()}.css`));
+    assert.ok(own.has(leaving) && own.has(`${leaving} Fallback`));
+  }
+  for (const staying of ["Jost", "Bricolage Grotesque", "Bricolage Grotesque Fallback"])
+    assert.ok(all.has(staying), `${staying} stays in fonts.css`);
 });
