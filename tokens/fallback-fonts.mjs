@@ -102,17 +102,12 @@ export const MEASURED = {
     local: "Arial",
     widths: { 600: 458, 700: 472 },
   },
-  // Archivo's file defaults to weight 600, so it was measured at weight 400, width 100, the UI's
-  // text. A condensed headline in the fallback sets wider and takes more lines.
-  Archivo: {
-    metrics: { ascent: 878, descent: -210, lineGap: 0, unitsPerEm: 1000, xWidthAvg: 440 },
+  // Bricolage Grotesque's file defaults to weight 800 at optical size 96, so it was measured at
+  // weight 400, optical size 16, the UI's text.
+  "Bricolage Grotesque": {
+    metrics: { ascent: 930, descent: -270, lineGap: 0, unitsPerEm: 1000, xWidthAvg: 469 },
     local: "Arial",
-    widths: { 600: 456, 700: 472, 800: 495 },
-  },
-  Literata: {
-    metrics: { ascent: 1177, descent: -308, lineGap: 0, unitsPerEm: 1000, xWidthAvg: 480 },
-    local: "Georgia",
-    widths: { 600: 500, 700: 513 },
+    widths: { 600: 481, 700: 488, 800: 494 },
   },
   "Capsomer Drafting": {
     metrics: { ascent: 1277, descent: -380, lineGap: 92, unitsPerEm: 1024, xWidthAvg: 475 },

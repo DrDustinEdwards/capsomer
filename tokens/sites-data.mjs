@@ -263,23 +263,23 @@ export const SITES = {
       },
     },
   },
-  // Foxing's 2027 look ("Foxing from zero", Dustin, 2026-12-23): a gray app with fox on the main
+  // Foxing's look on its design system 05 (Dustin, 2026-12-30): a gray app with fox on the main
   // action alone, and all other color left to the book covers. Fox is the family's hue at the
   // design's own steps, and on and selected states are the text color, so it sets its brand roles.
   foxing: {
     family: "fox",
     on: "<html>",
-    note: "its grays, fox for the main action alone, near-black on and selected states, Archivo for the UI with condensed capital headlines (--title-stretch, --title-case), Literata for book text, no monospace, and one 8px corner on every control and block",
+    note: "its grays, fox for the main action alone, near-black on and selected states, Bricolage Grotesque for the UI with sentence-case ExtraBold headlines, Source Serif 4 for book text, no monospace, and one 8px corner on every control and block",
     ownBrand:
       "Foxing's fox is for the main action alone, at the 2027 design's steps, and its on and selected states are the text color, not the brand (Dustin, 2026-12-23); the fox family tints its neutrals and fills its switches with fox",
     visitedAsLink: true,
     all: {
-      ui: '"Archivo", "Archivo Fallback", system-ui, sans-serif',
-      "font-ui": '"Archivo", "Archivo Fallback", system-ui, sans-serif',
-      mono: '"Archivo", "Archivo Fallback", system-ui, sans-serif',
-      display: '"Archivo", "Archivo Fallback", system-ui, sans-serif',
-      poster: '"Archivo", "Archivo Fallback", system-ui, sans-serif',
-      prose: '"Literata", "Literata Fallback", Georgia, serif',
+      ui: '"Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif',
+      "font-ui": '"Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif',
+      mono: '"Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif',
+      display: '"Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif',
+      poster: '"Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif',
+      prose: '"Source Serif 4", "Source Serif 4 Fallback", Georgia, serif',
       "radius-s-5": "8px",
       "radius-m": "8px",
       "radius-m-5": "8px",
@@ -288,8 +288,8 @@ export const SITES = {
       "radius-xl": "8px",
       "radius-xl-5": "8px",
       "radius-pill": "8px",
-      // Text roles on a 1rem body: small 14px, tiny 13px, lead 18px. Headlines are Archivo at 62%
-      // width, ExtraBold, in capitals, set tight; a heading is ExtraBold and strong text Bold.
+      // Text roles on a 1rem body: small 14px, tiny 13px, lead 18px. Headlines are Bricolage
+      // Grotesque ExtraBold in sentence case, set tight; a heading is ExtraBold and strong text Bold.
       "text-tiny": "0.8125rem",
       "text-small": "0.875rem",
       "text-lead": "1.125rem",
@@ -297,16 +297,14 @@ export const SITES = {
       "weight-title": "800",
       "weight-heading": "800",
       "title-weight": "800",
-      "title-stretch": "62%",
-      "title-case": "uppercase",
-      "title-leading": "0.95",
+      "title-leading": "1.04",
       "fs-h2": "2.1875rem",
     },
     light: {
-      ground: "#e8e8e6",
+      ground: "#eeeeec",
       surface: "#ffffff",
       raised: "#ffffff",
-      sunken: "#d5d5d2",
+      sunken: "#e3e3e0",
       text: "#1b1b1d",
       muted: "#4a4a4f",
       dim: "#4a4a4f",
