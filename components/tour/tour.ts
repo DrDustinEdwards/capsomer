@@ -36,7 +36,11 @@ export function start(
   options: TourOptions = {},
 ): () => void {
   const found = present(steps);
-  if (found.length === 0) return () => undefined;
+  // Nothing to show: say so, so the caller's open state does not stay on with no tour on the page.
+  if (found.length === 0) {
+    options.onEnd?.("skipped", 0);
+    return () => undefined;
+  }
   const part = (name: string) => popup.querySelector<HTMLElement>(`[data-tour-${name}]`);
   const title = part("title");
   const text = part("text");

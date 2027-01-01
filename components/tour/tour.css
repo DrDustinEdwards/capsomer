@@ -19,8 +19,8 @@
     font-variant-numeric: tabular-nums;
   }
   [data-tour-target] {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
+    outline: var(--focus-width) solid var(--accent);
+    outline-offset: var(--focus-offset);
     border-radius: var(--radius-s);
   }
 }

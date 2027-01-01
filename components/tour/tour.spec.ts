@@ -67,5 +67,6 @@ test("Skip and Esc end the tour and return focus; the page under it stays usable
   await expect(tour(page)).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".cap-tour")).toBeHidden();
+  await expect(starter).toBeFocused();
   await expect(target(page)).toHaveCount(0);
 });

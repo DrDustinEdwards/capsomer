@@ -17,14 +17,18 @@ export interface TourProps {
 export function Tour({ steps, open, onEnd, labels = {} }: TourProps) {
   const id = useId();
   const ref = useRef<HTMLDivElement>(null);
-  const ended = useRef(onEnd);
+  // The tour starts when `open` turns true and keeps its place: a parent that renders again, with a new steps array or
+  // a new onEnd, does not send it back to the first step.
+  const latest = useRef({ steps, onEnd });
   useEffect(() => {
-    ended.current = onEnd;
+    latest.current = { steps, onEnd };
   });
   useEffect(() => {
     if (!open || !ref.current) return;
-    return start(ref.current, steps, { onEnd: (how, step) => ended.current(how, step) });
-  }, [open, steps]);
+    return start(ref.current, latest.current.steps, {
+      onEnd: (how, step) => latest.current.onEnd(how, step),
+    });
+  }, [open]);
   return (
     <div
       ref={ref}
