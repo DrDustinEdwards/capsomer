@@ -68,8 +68,12 @@ eachTheme((theme) => {
 
   test("behavior: a comment on a passage marks it in both copies", async ({ page }) => {
     await visitStates(page, "collab-editor", theme);
-    await text(alex(page)).getByText("Field notes").click();
-    await page.keyboard.press("Home");
+    // Click before the F rather than pressing Home: prosemirror-view 1.44+ redraws its own caret
+    // 20ms after a first click if the DOM caret is back where focus put it (the start of the text),
+    // which undoes a Home pressed that fast.
+    await text(alex(page))
+      .getByText("Field notes")
+      .click({ position: { x: 1, y: 10 } });
     for (let i = 0; i < 5; i++) await page.keyboard.press("Shift+ArrowRight");
     await alex(page).getByRole("button", { name: "Comment on the selection" }).click();
     await alex(page).getByRole("textbox", { name: "Your comment" }).fill("Shorter?");
