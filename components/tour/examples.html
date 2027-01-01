@@ -1,0 +1,27 @@
+<section class="cap-specimen" aria-labelledby="s-tour">
+  <h2 id="s-tour">Tour: press Show Me How, then Next, Back, Skip, or Esc</h2>
+  <div class="cap-specimen-row">
+    <button type="button" class="cap-btn" id="sample-start" data-tour-start="tour-sample">Show Me How</button>
+    <button type="button" class="cap-btn" id="sample-first">Add Fee</button>
+    <button type="button" class="cap-btn" id="sample-second">Add Category</button>
+    <button type="button" class="cap-btn" id="sample-third">Add Person</button>
+  </div>
+  <div class="cap-popover cap-tour" id="tour-sample" popover="manual" role="dialog" aria-labelledby="tour-sample-title" aria-describedby="tour-sample-text" data-cap="tour" data-arrow
+    data-steps='[{"target":"#sample-first","title":"Fees","text":"Add each registration type with its price."},{"target":"#sample-missing","title":"Not Here","text":"A step whose target is not on the page is left out."},{"target":"#sample-second","title":"Categories","text":"Authors choose one to submit."},{"target":"#sample-third","title":"People","text":"Add reviewers and judges by email."}]'>
+    <div class="cap-popover-header">
+      <h2 class="cap-popover-title" id="tour-sample-title" data-tour-title></h2>
+      <p class="cap-popover-description" id="tour-sample-text" data-tour-text></p>
+    </div>
+    <div class="cap-tour-foot">
+      <span class="cap-tour-count" data-tour-count aria-live="polite"></span>
+      <button type="button" class="cap-btn" data-variant="quiet" data-size="sm" data-tour-skip>Skip</button>
+      <button type="button" class="cap-btn" data-size="sm" data-tour-back>Back</button>
+      <button type="button" class="cap-btn" data-variant="primary" data-size="sm" data-tour-next data-tour-done="Done">Next</button>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+  import { enhance } from "./tour.ts";
+  enhance();
+</script>
