@@ -80,6 +80,29 @@ export function renderLogo(logo: HeaderLogo, letterhead: boolean, renderLink: Re
   });
 }
 
+/** A menu panel's groups of rows, a rule between groups: the account menu's and the Help menu's. */
+export function PanelGroups({
+  groups,
+  renderLink,
+  rule = "between",
+}: {
+  groups: HeaderGroup[];
+  renderLink: RenderLink;
+  rule?: "between" | "before";
+}) {
+  return groups.map((g, i) => (
+    <Fragment key={g.label ?? i}>
+      {rule === "before" || i > 0 ? <hr /> : null}
+      {g.label ? <div className="cap-site-header-panel-label">{g.label}</div> : null}
+      <ul className="cap-site-header-panel-list">
+        {g.links.map((l) => (
+          <li key={l.label}>{headerItem(l, l.label, renderLink)}</li>
+        ))}
+      </ul>
+    </Fragment>
+  ));
+}
+
 export function accountPanelOf(
   account: HeaderAccount,
   panelGroups: HeaderGroup[],
@@ -93,17 +116,7 @@ export function accountPanelOf(
           <strong>{account.name}</strong>
           {account.detail ? <small>{account.detail}</small> : null}
         </div>
-        {panelGroups.map((g, i) => (
-          <Fragment key={g.label ?? i}>
-            <hr />
-            {g.label ? <div className="cap-site-header-panel-label">{g.label}</div> : null}
-            <ul className="cap-site-header-panel-list">
-              {g.links.map((l) => (
-                <li key={l.label}>{headerItem(l, l.label, renderLink)}</li>
-              ))}
-            </ul>
-          </Fragment>
-        ))}
+        <PanelGroups groups={panelGroups} renderLink={renderLink} rule="before" />
         {signOut ? (
           <>
             <hr />

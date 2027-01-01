@@ -3,6 +3,13 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 3.2.0
+
+### Minor Changes
+
+- Site header and admin shell: `help`, a Help menu. A question mark beside the theme control opens the site's help rows in groups, as the account menu opens its own, so Help is in the same place on every site that has one.
+  - `HeaderHelp` is `{ label?, groups }`; a row is a link (`href`) or a button (`onClick`).
+
 ## 3.1.0
 
 ### Minor Changes

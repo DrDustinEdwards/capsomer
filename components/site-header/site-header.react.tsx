@@ -10,6 +10,7 @@ import {
   type HeaderLink,
   HeaderTip,
   MENU_ICON,
+  HELP_ICON,
   PERSON_ICON,
   SEARCH_ICON,
   type SiteHeaderProps,
@@ -26,6 +27,7 @@ import { plainLink } from "../hooks/hooks.react.tsx";
 import { HeaderSheet } from "./site-header-sheet.react.tsx";
 import {
   accountPanelOf,
+  PanelGroups,
   renderExtra,
   renderLogo,
   renderTrail,
@@ -43,6 +45,7 @@ export type {
   HeaderSwitcher,
   HeaderSection,
   HeaderExtra,
+  HeaderHelp,
   HeaderAccountLink,
   HeaderAccount,
   SheetPart,
@@ -68,6 +71,7 @@ export function SiteHeader(props: SiteHeaderProps) {
     hydrate = true,
     navLabel = "Main",
     sheetLinksLabel,
+    help,
     account,
     signIn,
     band,
@@ -311,6 +315,23 @@ export function SiteHeader(props: SiteHeaderProps) {
                 </form>
               </div>
             </div>
+          ) : null}
+          {help ? (
+            <Disclosure
+              id={`${id}-help`}
+              className="cap-site-header-icon cap-site-header-help"
+              name={help.label ?? "Help"}
+              label={help.label ?? "Help"}
+              align="end"
+              button={
+                <>
+                  {HELP_ICON}
+                  <HeaderTip text={help.label ?? "Help"} />
+                </>
+              }
+            >
+              <PanelGroups groups={help.groups} renderLink={renderLink} />
+            </Disclosure>
           ) : null}
           {theme ? (
             themeAction ? (

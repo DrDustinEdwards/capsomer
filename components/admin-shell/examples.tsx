@@ -405,6 +405,23 @@ const SPECIMENS: Record<string, () => ReactNode> = {
     />
   ),
   account: () => <AccountOpen />,
+  help: () => (
+    <Shell
+      name="help"
+      help={{
+        groups: [
+          { label: "This Page", links: [{ label: "Show Me How", onClick: () => undefined }] },
+          {
+            label: "Guides",
+            links: [
+              { label: "Set Up the Meeting", href: "#set-up" },
+              { label: "Build the Program", href: "#program" },
+            ],
+          },
+        ],
+      }}
+    />
+  ),
   reader: () => (
     <AdminShell {...base} {...reader} prefKey={key("reader")}>
       <div className="cap-admin-page" data-measure="reading">

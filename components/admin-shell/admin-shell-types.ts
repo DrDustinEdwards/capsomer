@@ -2,6 +2,7 @@ import type { ComponentPropsWithRef, ReactNode } from "react";
 import type { LinkProps } from "../shell/shell.react.tsx";
 import type {
   HeaderExtra,
+  HeaderHelp,
   HeaderLogo,
   HeaderSwitcher,
   SiteHeaderProps,
@@ -159,6 +160,8 @@ export interface AdminShellProps {
     shortcut?: string;
   };
   onHelp?: () => void;
+  // The header's Help menu: a question mark beside the theme control, its rows in groups (site-header's `help`).
+  help?: HeaderHelp;
   // The account menu's View site row.
   viewSite?: string;
   account?: AdminAccount;

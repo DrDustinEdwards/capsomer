@@ -21,6 +21,7 @@ export type {
   HeaderSwitcher,
   HeaderSection,
   HeaderExtra,
+  HeaderHelp,
   HeaderAccountLink,
   HeaderAccount,
   SheetPart,
@@ -99,6 +100,9 @@ export const CHEV = (
 );
 export const MENU_ICON = svg(<path d="M4 7h16M4 12h16M4 17h16" />);
 export const SEARCH_ICON = svg(<path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM20 20l-3.2-3.2" />);
+export const HELP_ICON = svg(
+  <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" />,
+);
 export const PERSON_ICON = svg(
   <>
     <circle cx="12" cy="8" r="4" />
