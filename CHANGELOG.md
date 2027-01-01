@@ -3,6 +3,12 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 3.1.0
+
+### Minor Changes
+
+- Tour: a guided tour in one popover that moves from one part of the page to the next, a step at a time. It starts only when a control is pressed, leaves the page under it usable, skips a step whose target is not on the page, and ends on Done, Skip, or Esc. `capsomer/react/tour` gives `Tour` and `tourAvailable`; `capsomer/tour.css` its styles.
+
 ## 3.0.0
 
 ### Major Changes

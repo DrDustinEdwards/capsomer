@@ -18,7 +18,7 @@ test("a tour starts only when asked, and each step names its part of the page", 
   page,
 }) => {
   await visitStates(page, "tour", "light");
-  await expect(page.locator(".cap-tour")).toBeHidden();
+  await expect(page.locator(".cap-tour:popover-open")).toHaveCount(0);
   await page.getByRole("button", { name: "Show Me How" }).click();
   await expect(tour(page)).toHaveAccessibleName("Fees");
   await expect(tour(page)).toHaveAccessibleDescription(
@@ -46,7 +46,7 @@ test("Next and Back move between steps, and the last step's button ends the tour
   await press(page, "Next");
   await expect(tour(page).locator("[data-tour-count]")).toHaveText("3 of 3");
   await press(page, "Done");
-  await expect(page.locator(".cap-tour")).toBeHidden();
+  await expect(page.locator(".cap-tour:popover-open")).toHaveCount(0);
   await expect(target(page)).toHaveCount(0);
   await expect(starter).toBeFocused();
 });
@@ -61,12 +61,34 @@ test("Skip and Esc end the tour and return focus; the page under it stays usable
   await page.getByRole("button", { name: "Add Fee" }).click();
   await expect(tour(page)).toBeVisible();
   await press(page, "Skip");
-  await expect(page.locator(".cap-tour")).toBeHidden();
+  await expect(page.locator(".cap-tour:popover-open")).toHaveCount(0);
   await expect(starter).toBeFocused();
   await starter.click();
   await expect(tour(page)).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.locator(".cap-tour")).toBeHidden();
+  await expect(page.locator(".cap-tour:popover-open")).toHaveCount(0);
   await expect(starter).toBeFocused();
   await expect(target(page)).toHaveCount(0);
+});
+
+test("in React the tour keeps its place through a render, reports how it ended, and says when it has nothing to show", async ({
+  page,
+}) => {
+  await visitStates(page, "tour", "light");
+  const said = page.locator("#react-said");
+  await expect(said).toContainText("A tour of nothing is available: false.");
+  await page.getByRole("button", { name: "Start the React Tour" }).click();
+  await press(page, "Next");
+  await expect(tour(page)).toHaveAccessibleName("Check-In");
+  // The open step may lie over the button; the press is sent straight to it.
+  await page.getByRole("button", { name: "Render Again" }).dispatchEvent("click");
+  await expect(said).toContainText("Rendered 1 more times.");
+  await expect(tour(page)).toHaveAccessibleName("Check-In");
+  await press(page, "Done");
+  await expect(page.locator(".cap-tour:popover-open")).toHaveCount(0);
+  await expect(said).toContainText("Ended: done at step 2.");
+  // None of its steps is on the page: nothing opens, and onEnd says so, so `open` does not stay true.
+  await page.getByRole("button", { name: "Start a Tour of Nothing" }).dispatchEvent("click");
+  await expect(said).toContainText("Ended: skipped at step 1.");
+  await expect(page.locator(".cap-tour:popover-open")).toHaveCount(0);
 });

@@ -28,7 +28,7 @@ function present(steps: TourStep[]): Array<TourStep & { el: HTMLElement }> {
 
 /**
  * Starts a tour in `popup` (the markup in tour.md) and returns a function that stops it without calling onEnd.
- * Nothing happens, and onEnd is not called, when no step's target is on the page.
+ * When no step's target is on the page nothing opens, and onEnd is called at once with "skipped".
  */
 export function start(
   popup: HTMLElement,
