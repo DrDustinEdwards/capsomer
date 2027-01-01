@@ -31,6 +31,7 @@ import { SwitchWithReason } from "../dist/components/switch-reason/switch-reason
 import { Switch } from "../dist/components/switch/switch.react.js";
 import { ThemeButton, ThemeSwitch } from "../dist/components/theme-switch/theme-switch.react.js";
 import { Tooltip } from "../dist/components/tooltip/tooltip.react.js";
+import { Tour } from "../dist/components/tour/tour.react.js";
 import { UsageMeter } from "../dist/components/usage-meter/usage-meter.react.js";
 
 // More wrapper fixtures, from the same rule (sweep-fixtures-a.ts).
@@ -215,6 +216,12 @@ export const FIXTURES_B: Record<string, () => ReactElement> = {
     h(Tooltip, {
       tip: "3 failed checks",
       children: (t) => h("button", { ...t, type: "button", className: "cap-btn" }, "example.com"),
+    }),
+  tour: () =>
+    h(Tour, {
+      steps: [{ target: "#checks", title: "Checks", text: "Every check the watcher ran." }],
+      open: false,
+      onEnd: noop,
     }),
   "usage-meter": () =>
     h(UsageMeter, {

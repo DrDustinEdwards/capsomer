@@ -8,7 +8,7 @@
     ]
   },
   "baseline": {
-    "measured_at": "cb0e5d2",
+    "measured_at": "f45450c",
     "knip": {},
     "jscpd": {
       "clones": 32,
@@ -25,12 +25,12 @@
       "site/frame-heights.css": 3109
     },
     "tests": {
-      "files": 264,
-      "cases": 1718
+      "files": 265,
+      "cases": 1723
     },
     "comments": {
-      "lines": 10593,
-      "code": 152824,
+      "lines": 10620,
+      "code": 153162,
       "percentage": 6.48
     }
   }

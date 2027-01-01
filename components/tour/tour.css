@@ -1,0 +1,26 @@
+/* Layer order repeated so this file is safe in any import order: the first statement fixes it (css/layers.css). */
+@layer cap.reset, cap.tokens, cap.base, cap.components, cap.utilities;
+
+/* A guided tour's one popover (popover.css gives the surface and its placement) and the ring around the part of the
+   page the step is about. The page under it stays usable: there is no backdrop. */
+@layer cap.components {
+  .cap-tour {
+    inline-size: min(22rem, calc(100vw - 16px));
+  }
+  .cap-tour-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .cap-tour-count {
+    margin-inline-end: auto;
+    color: var(--muted);
+    font-size: var(--fs-detail);
+    font-variant-numeric: tabular-nums;
+  }
+  [data-tour-target] {
+    outline: var(--focus-width) solid var(--accent);
+    outline-offset: var(--focus-offset);
+    border-radius: var(--radius-s);
+  }
+}
