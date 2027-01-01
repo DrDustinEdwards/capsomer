@@ -26,6 +26,7 @@ replaces:
     <h2 class="cap-popover-title" id="tour-checks-title" data-tour-title></h2>
     <p class="cap-popover-description" id="tour-checks-text" data-tour-text></p>
   </div>
+  <span class="cap-popover-arrow" aria-hidden="true"></span>
   <div class="cap-tour-foot">
     <span class="cap-tour-count" data-tour-count aria-live="polite"></span>
     <button type="button" class="cap-btn" data-variant="quiet" data-size="sm" data-tour-skip>Skip</button>

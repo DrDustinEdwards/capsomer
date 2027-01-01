@@ -3,6 +3,14 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 3.3.0
+
+### Minor Changes
+
+- - Tour: the card is a bold dark surface (the sign color, in both themes) with a caret at the part it describes, so it stands apart from the page and its white cards. Read from the leaders' own code: Atlassian's Spotlight and Fluent's teaching bubble draw a bold card with a caret and do not dim the page.
+  - Tour: movement between steps is smooth. A ring around the part glides to the next one in 400 ms, and the card goes out of sight and comes back at the new place with the new words (driver.js's order). The page scrolls only when the next part is out of view or near an edge. With reduced motion everything lands at once.
+    - The markup gains `<span class="cap-popover-arrow" aria-hidden="true"></span>` inside the card; the React `Tour` has it already. `isOpen` is now exported from `capsomer/behavior/popover`.
+
 ## 3.2.0
 
 ### Minor Changes

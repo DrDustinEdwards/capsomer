@@ -20,7 +20,7 @@ export const GROUP_MS = 400;
 
 let anchors = 0;
 
-function isOpen(popup: HTMLElement): boolean {
+export function isOpen(popup: HTMLElement): boolean {
   try {
     return popup.matches(":popover-open");
   } catch {
