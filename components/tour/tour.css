@@ -1,11 +1,69 @@
 /* Layer order repeated so this file is safe in any import order: the first statement fixes it (css/layers.css). */
 @layer cap.reset, cap.tokens, cap.base, cap.components, cap.utilities;
 
-/* A guided tour's one popover (popover.css gives the surface and its placement) and the ring around the part of the
-   page the step is about. The page under it stays usable: there is no backdrop. */
+/* A guided tour's one card (popover.css gives the surface and its placement) and the ring on the part of the page the
+   step is about. How the best do it, read from their code (2027-01-01): Atlassian's Spotlight and Fluent's teaching
+   bubble draw the card as a bold surface the opposite of the page, with a caret at the part and no dimming, so the
+   page stays usable; driver.js glides its highlight to the next part in 400 ms and brings the card in at the new
+   place, it does not slide the card across the page. This does both: the card is the dark sign surface in either
+   theme, the ring glides, and the card fades out, moves, and fades in. */
 @layer cap.components {
-  .cap-tour {
+  /* Named twice over, so it outranks the popover surface whichever file comes first. */
+  .cap-popover.cap-tour {
+    --_line: var(--sign-edge);
     inline-size: min(22rem, calc(100vw - 16px));
+    background: var(--sign);
+    color: var(--on-sign);
+    box-shadow:
+      0 0 0 var(--line-w) var(--_line),
+      var(--shadow-l);
+
+    & .cap-popover-title {
+      color: inherit;
+      font-size: var(--fs-lead);
+    }
+    & .cap-popover-description {
+      color: inherit;
+    }
+    /* Its buttons, for the dark surface: Next is the light one, Back and Skip plain words that light up. */
+    & .cap-btn {
+      --cap-btn-fg: var(--on-sign);
+      --cap-btn-bg: transparent;
+      --cap-btn-line: transparent;
+      --cap-btn-hover: var(--sign-here);
+      --cap-btn-press: var(--sign-here);
+
+      &:focus-visible {
+        outline-color: var(--on-sign-here);
+      }
+      &[data-variant="primary"] {
+        --cap-btn-fg: var(--sign);
+        --cap-btn-bg: var(--on-sign);
+        --cap-btn-line: var(--on-sign);
+        --cap-btn-hover: var(--on-sign-here);
+        --cap-btn-press: var(--on-sign-here);
+      }
+    }
+  }
+  /* A pointer big enough to read at a glance (Atlassian's caret is 15px a side): the popover's turned square, twice
+     its size, half of it behind the card. tour.ts leaves it the room. [popover] is there to outrank the popover's
+     own rule for each side. */
+  .cap-popover.cap-tour > .cap-popover-arrow {
+    --_half: var(--space-3);
+    inline-size: calc(2 * var(--_half));
+    block-size: calc(2 * var(--_half));
+  }
+  .cap-popover.cap-tour[popover][data-placed="bottom"] > .cap-popover-arrow {
+    top: calc(-1 * var(--_half));
+  }
+  .cap-popover.cap-tour[popover][data-placed="top"] > .cap-popover-arrow {
+    bottom: calc(-1 * var(--_half));
+  }
+  .cap-popover.cap-tour[popover][data-placed="left"] > .cap-popover-arrow {
+    right: calc(-1 * var(--_half));
+  }
+  .cap-popover.cap-tour[popover][data-placed="right"] > .cap-popover-arrow {
+    left: calc(-1 * var(--_half));
   }
   .cap-tour-foot {
     display: flex;
@@ -14,13 +72,42 @@
   }
   .cap-tour-count {
     margin-inline-end: auto;
-    color: var(--muted);
+    color: inherit;
     font-size: var(--fs-detail);
     font-variant-numeric: tabular-nums;
   }
-  [data-tour-target] {
+  .cap-tour-spot {
+    --_pad: var(--space-2);
+    position: absolute;
+    z-index: var(--z-overlay);
+    top: calc(var(--cap-tour-y, 0px) - var(--_pad));
+    left: calc(var(--cap-tour-x, 0px) - var(--_pad));
+    inline-size: calc(var(--cap-tour-w, 0px) + 2 * var(--_pad));
+    block-size: calc(var(--cap-tour-h, 0px) + 2 * var(--_pad));
+    border-radius: var(--radius-m);
     outline: var(--focus-width) solid var(--accent);
-    outline-offset: var(--focus-offset);
-    border-radius: var(--radius-s);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cap-tour-spot {
+      transition: opacity var(--dur-base) var(--ease-out);
+      @starting-style {
+        opacity: 0;
+      }
+      &[data-tour-moving] {
+        transition-property: top, left, inline-size, block-size;
+        transition-duration: var(--dur-slow);
+      }
+    }
+    /* Between steps the card is out of sight while the ring travels; tour.ts moves it and lets it back in. */
+    .cap-tour[popover][data-tour-moving] {
+      opacity: 0;
+    }
+  }
+  @media (forced-colors: active) {
+    .cap-tour-spot {
+      outline-color: Highlight;
+    }
   }
 }

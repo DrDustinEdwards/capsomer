@@ -47,6 +47,7 @@ export function Tour({ steps, open, onEnd, labels = {} }: TourProps) {
           {steps[0]?.text}
         </p>
       </div>
+      <span className="cap-popover-arrow" aria-hidden="true" />
       <div className="cap-tour-foot">
         <span className="cap-tour-count" data-tour-count="" aria-live="polite" />
         <button

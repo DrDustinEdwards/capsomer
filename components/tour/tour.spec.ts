@@ -92,3 +92,33 @@ test("in React the tour keeps its place through a render, reports how it ended, 
   await expect(said).toContainText("Ended: skipped at step 1.");
   await expect(page.locator(".cap-tour:popover-open")).toHaveCount(0);
 });
+
+test("a ring surrounds the step's part and follows it to the next; it is gone when the tour ends", async ({
+  page,
+}) => {
+  await visitStates(page, "tour", "light");
+  await page.getByRole("button", { name: "Show Me How" }).click();
+  const ring = page.locator(".cap-tour-spot");
+  const around = async (id: string) => {
+    const part = (await page.locator(`#${id}`).boundingBox())!;
+    await expect
+      .poll(async () => {
+        const box = (await ring.boundingBox())!;
+        return (
+          box.x < part.x &&
+          box.y < part.y &&
+          box.x + box.width > part.x + part.width &&
+          box.y + box.height > part.y + part.height &&
+          box.width < part.width + 40
+        );
+      })
+      .toBe(true);
+  };
+  await around("sample-first");
+  await tour(page).getByRole("button", { name: "Next" }).click();
+  // The card comes back with the next step's words once the ring has arrived.
+  await expect(tour(page)).toHaveAccessibleName("Categories");
+  await around("sample-second");
+  await page.keyboard.press("Escape");
+  await expect(ring).toHaveCount(0);
+});
