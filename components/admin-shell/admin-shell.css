@@ -13,6 +13,12 @@
 @import "./admin-shell-strip.css";
 
 @layer cap.components {
+  /* Every page keeps the scrollbar's room, so moving from a short page to one that scrolls does not shift the header
+     and the page sideways (Dustin, 2027-01-01). */
+  :root:has(.cap-admin) {
+    scrollbar-gutter: stable;
+  }
+
   /* A control's name tip is Capsomer's tooltip (popover.css, the tooltip variant), in the top
      layer. A menu link's tip shows only while the menu is collapsed; open, its label is in view. */
   .cap-admin:not([data-menu="collapsed"]) .cap-admin-menu .cap-admin-tip {

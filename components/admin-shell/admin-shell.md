@@ -5,7 +5,7 @@ summary: "The shared structure of every admin area and dashboard, with a side me
 group: pattern
 parts: [css, behavior, react]
 tool: native + own JavaScript
-states: [expanded, current app tile, badge on another app, menu collapsed to icons, collapsed name shown, name shown, account menu open, user variant, user variant collapsed, reading column, comfortable density, page transitions, Title Case labels, phone tab bar, phone sheet, phone count past 99, folding groups]
+states: [expanded, current app tile, badge on another app, menu collapsed to icons, collapsed name shown, name shown, account menu open, help menu, user variant, user variant collapsed, reading column, comfortable density, page transitions, Title Case labels, phone tab bar, phone sheet, phone count past 99, folding groups]
 added: 0.4.0
 updated: 0.173.0
 source: Dustin's pick of 2026-10-06 (capsomer/research/admin-shell-findings.md); the flagship design canvas "Flagship Shell: Capsid Portal"; the Portal's own App.tsx

@@ -316,6 +316,7 @@ export function AdminShell(props: AdminShellProps) {
         themeInitial={themeInitial}
         themeAction={themeAction}
         hydrate={hydrate}
+        help={props.help}
         account={account}
         skipTo="#cap-main"
         renderLink={renderLink}

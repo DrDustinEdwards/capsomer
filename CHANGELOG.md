@@ -3,6 +3,14 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 3.2.0
+
+### Minor Changes
+
+- Site header and admin shell: `help`, a Help menu. A question mark, first of the header's tools so nothing else moves, opens the site's help rows in groups, as the account menu opens its own, so Help is in the same place on every site that has one.
+  - `HeaderHelp` is `{ label?, groups }`; a row is a link (`href`) or a button (`onClick`).
+- Admin shell: every page keeps the scrollbar's room (`scrollbar-gutter: stable`), so moving from a short page to one that scrolls no longer shifts the header and the page sideways.
+
 ## 3.1.0
 
 ### Minor Changes

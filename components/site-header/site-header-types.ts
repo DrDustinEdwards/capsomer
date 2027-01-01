@@ -116,6 +116,14 @@ export interface HeaderAccountLink extends HeaderDoes {
   current?: boolean;
 }
 
+// The Help menu: a question mark, first of the header's tools so nothing else moves, that opens the site's help rows in groups, as the account
+// menu opens its own. It is in the same place on every site that has one.
+export interface HeaderHelp {
+  // The control's name. Default "Help".
+  label?: string;
+  groups: Array<{ label?: string; links: HeaderAccountLink[] }>;
+}
+
 // The account menu: who you are, the site's rows in groups, Sign out last. A site that draws its own
 // panel passes `panel` and the same `groups` for the sheet.
 export interface HeaderAccount {
@@ -157,6 +165,7 @@ export interface SiteHeaderProps {
   themeInitial?: ThemeChoice;
   // The site's theme route: the theme control becomes a no-script form posting there.
   themeAction?: string;
+  help?: HeaderHelp;
   account?: HeaderAccount;
   signIn?: { href: string; label?: string };
   variant?: "letterhead";

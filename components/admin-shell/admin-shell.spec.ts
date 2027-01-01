@@ -304,6 +304,37 @@ eachTheme((theme) => {
     await expect(tip).toBeHidden();
   });
   test(
+    "accessibility: the header's Help menu opens from its question mark and holds the site's rows in groups",
+    { tag: "@markup" },
+    async ({ page }) => {
+      await visitStates(page, "admin-shell", theme, "help");
+      const help = page.getByRole("button", { name: "Help", exact: true });
+      await help.focus();
+      await page.keyboard.press("Enter");
+      const panel = page.getByRole("group", { name: "Help" });
+      await expect(panel).toBeVisible();
+      await expect(help).toHaveAttribute("aria-expanded", "true");
+      await expect(panel).toMatchAriaSnapshot(`
+      - group "Help":
+        - text: This Page
+        - list:
+          - listitem:
+            - button "Show Me How"
+        - separator
+        - text: Guides
+        - list:
+          - listitem:
+            - link "Set Up the Meeting"
+          - listitem:
+            - link "Build the Program"
+    `);
+      await expectNoAxeViolations(page);
+      await page.keyboard.press("Escape");
+      await expect(panel).toBeHidden();
+      await expect(help).toBeFocused();
+    },
+  );
+  test(
     "accessibility: the header's account menu holds this app, View site and Help, and Sign out last",
     { tag: "@markup" },
     async ({ page }) => {
