@@ -254,7 +254,7 @@
     "@dagrejs/dagre": "3.1.5",
     "@drdustinedwards/site-helpers": "github:DrDustinEdwards/prelum#v1.2.3",
     "@dustinedwards/devkit": "github:DrDustinEdwards/devkit#v1.1.2",
-    "@dustinedwards/site-runtime": "github:DrDustinEdwards/site-runtime#v1.7.0",
+    "@dustinedwards/site-runtime": "github:DrDustinEdwards/site-runtime#v1.7.1",
     "@fontsource-variable/source-serif-4": "6.0.0",
     "@handlewithcare/prosemirror-suggest-changes": "0.1.8",
     "@lezer/highlight": "1.2.5",
