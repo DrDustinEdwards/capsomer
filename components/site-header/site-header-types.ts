@@ -116,7 +116,7 @@ export interface HeaderAccountLink extends HeaderDoes {
   current?: boolean;
 }
 
-// The Help menu: a question mark beside the theme control that opens the site's help rows in groups, as the account
+// The Help menu: a question mark, first of the header's tools so nothing else moves, that opens the site's help rows in groups, as the account
 // menu opens its own. It is in the same place on every site that has one.
 export interface HeaderHelp {
   // The control's name. Default "Help".

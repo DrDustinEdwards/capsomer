@@ -271,6 +271,24 @@ export function SiteHeader(props: SiteHeaderProps) {
           </nav>
         ) : null}
         <div className="cap-site-header-tools">
+          {/* First of the tools, so adding Help moves nothing else: search and the rest keep their places. */}
+          {help ? (
+            <Disclosure
+              id={`${id}-help`}
+              className="cap-site-header-icon cap-site-header-help"
+              name={help.label ?? "Help"}
+              label={help.label ?? "Help"}
+              align="end"
+              button={
+                <>
+                  {HELP_ICON}
+                  <HeaderTip text={help.label ?? "Help"} />
+                </>
+              }
+            >
+              <PanelGroups groups={help.groups} renderLink={renderLink} />
+            </Disclosure>
+          ) : null}
           {ownSearch ? renderExtra(ownSearch, renderLink) : null}
           {icons.length > 0 || cta ? (
             <div className="cap-site-header-extras" data-phone={cta?.phone}>
@@ -315,23 +333,6 @@ export function SiteHeader(props: SiteHeaderProps) {
                 </form>
               </div>
             </div>
-          ) : null}
-          {help ? (
-            <Disclosure
-              id={`${id}-help`}
-              className="cap-site-header-icon cap-site-header-help"
-              name={help.label ?? "Help"}
-              label={help.label ?? "Help"}
-              align="end"
-              button={
-                <>
-                  {HELP_ICON}
-                  <HeaderTip text={help.label ?? "Help"} />
-                </>
-              }
-            >
-              <PanelGroups groups={help.groups} renderLink={renderLink} />
-            </Disclosure>
           ) : null}
           {theme ? (
             themeAction ? (
