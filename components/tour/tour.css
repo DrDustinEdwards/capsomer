@@ -45,6 +45,26 @@
       }
     }
   }
+  /* A pointer big enough to read at a glance (Atlassian's caret is 15px a side): the popover's turned square, twice
+     its size, half of it behind the card. tour.ts leaves it the room. [popover] is there to outrank the popover's
+     own rule for each side. */
+  .cap-popover.cap-tour > .cap-popover-arrow {
+    --_half: var(--space-3);
+    inline-size: calc(2 * var(--_half));
+    block-size: calc(2 * var(--_half));
+  }
+  .cap-popover.cap-tour[popover][data-placed="bottom"] > .cap-popover-arrow {
+    top: calc(-1 * var(--_half));
+  }
+  .cap-popover.cap-tour[popover][data-placed="top"] > .cap-popover-arrow {
+    bottom: calc(-1 * var(--_half));
+  }
+  .cap-popover.cap-tour[popover][data-placed="left"] > .cap-popover-arrow {
+    right: calc(-1 * var(--_half));
+  }
+  .cap-popover.cap-tour[popover][data-placed="right"] > .cap-popover-arrow {
+    left: calc(-1 * var(--_half));
+  }
   .cap-tour-foot {
     display: flex;
     align-items: center;

@@ -22,6 +22,12 @@ const SCROLL_EDGE = 96;
 /** How long the ring takes to reach the next part, after which the card comes back: tour.css's --dur-slow. */
 const GLIDE_MS = 400;
 
+/** The card's distance from the part, in px: clear of the ring, with room for the pointer between them. */
+const CARD_GAP = 16;
+
+/** Where the pointer stands along a card that sits under or over a part wider than itself, in px from its left. */
+const POINTER_INSET = 40;
+
 const visible = (el: Element) => el.getClientRects().length > 0;
 
 /** The steps whose target is on the page and showing, each with the element found. */
@@ -80,7 +86,17 @@ export function start(
   };
   const card = () => {
     const step = found[at]!;
-    if (isOpen(popup)) place(step.el, popup, { side: step.side ?? "bottom", align: "start" });
+    if (!isOpen(popup)) return;
+    const { side } = place(step.el, popup, {
+      side: step.side ?? "bottom",
+      align: "start",
+      offset: CARD_GAP,
+    });
+    // A part wider than the card has its middle past the card's far corner: the pointer stands near the card's
+    // start instead, over the part, where the eye begins.
+    const wide = step.el.getBoundingClientRect().width > popup.offsetWidth;
+    if (wide && (side === "top" || side === "bottom"))
+      popup.style.setProperty("--cap-arrow-x", `${POINTER_INSET}px`);
   };
   const put = () => {
     ring();
