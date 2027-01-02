@@ -92,7 +92,18 @@
         inline-size: 100% !important;
         block-size: var(--cap-narrow-height) !important;
       }
+      /* A drawing that fills its column waits at the phone drawing's shape, not its height. */
+      .cap-chart[data-keep-shape="fill"] .enarratio-frame-wide > svg {
+        block-size: auto !important;
+        aspect-ratio: var(--cap-narrow-ratio);
+      }
     }
+  }
+
+  /* A place map is drawn once for each width and has no redraw, so it grows to its column (data-keep-shape="fill"):
+        Enarratio's base rules only let a drawing shrink. The frame gives --cap-narrow-ratio, the phone drawing's width / height. */
+  .cap-chart[data-keep-shape="fill"] .enarratio-frame > svg {
+    inline-size: 100%;
   }
 
   .cap-chart [data-out-of-range] {
