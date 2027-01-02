@@ -3,6 +3,12 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 3.3.2
+
+### Patch Changes
+
+- Enarratio 0.20.0 is allowed: place maps (`placeMap`), which draw in these tokens with no new rule. Water on a map is the line color unless a site sets `--enarratio-water`.
+
 ## 3.3.1
 
 ### Patch Changes
