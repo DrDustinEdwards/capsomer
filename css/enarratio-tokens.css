@@ -93,7 +93,6 @@
     --enarratio-padding-control: 0 calc(var(--pad-x) - 1px);
     --enarratio-radius-control: var(--radius-m);
     --enarratio-gap-controls: var(--space-2);
-    --enarratio-gap-icon: var(--space-2);
     --enarratio-padding-panel: var(--space-2);
     --enarratio-panel-shadow: var(--shadow-m);
 
