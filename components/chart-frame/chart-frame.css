@@ -95,7 +95,7 @@
       /* A drawing that fills its column waits at the phone drawing's shape, not its height. */
       .cap-chart[data-keep-shape="fill"] .enarratio-frame-wide > svg {
         block-size: auto !important;
-        aspect-ratio: var(--cap-narrow-ratio);
+        aspect-ratio: var(--cap-narrow-ratio, auto);
       }
     }
   }
