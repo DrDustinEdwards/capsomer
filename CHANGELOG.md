@@ -3,6 +3,12 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 3.3.1
+
+### Patch Changes
+
+- Enarratio 0.19.0: the chart toolbar's controls show as icons alone, and the `--enarratio-gap-icon` bridge is removed with the property.
+
 ## 3.3.0
 
 ### Minor Changes
