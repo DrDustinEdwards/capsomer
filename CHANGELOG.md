@@ -3,6 +3,12 @@
 Each release names every removed or renamed token or class, and every changed HTML contract. A pull request adds its entry as a
 changeset (`npx changeset`, `.changeset/README.md`); the release pull request writes them here.
 
+## 3.3.3
+
+### Patch Changes
+
+- Chart frame: a drawing with no redraw (a place map) fills its column with `data-keep-shape="fill"`, and waits for its phone drawing at that drawing's shape (`--cap-narrow-ratio`), so the swap moves nothing.
+
 ## 3.3.2
 
 ### Patch Changes
